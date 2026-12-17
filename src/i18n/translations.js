@@ -1,0 +1,456 @@
+export const SUPPORTED_LANGS = [
+  { code: 'zh-TW', label: '繁體中文' },
+  { code: 'en', label: 'EN' },
+  { code: 'ja', label: '日本語' },
+];
+
+export const OFFICIAL_CHANNELS = [
+  {
+    id: 'youtube',
+    name: 'YouTube',
+    handle: '@CyberPantheonAI',
+    url: 'https://www.youtube.com/@CyberPantheonAI',
+    badge: 'Video / OP MVs',
+  },
+  {
+    id: 'bilibili',
+    name: 'BiliBili',
+    handle: 'UID 3747582763338691',
+    url: 'https://space.bilibili.com/3747582763338691',
+    badge: 'Anime Shorts',
+  },
+  {
+    id: 'tiktok',
+    name: 'TikTok',
+    handle: '@cyber_pantheon',
+    url: 'https://www.tiktok.com/@cyber_pantheon',
+    badge: 'Vertical Clips',
+  },
+  {
+    id: 'niconico',
+    name: 'Niconico',
+    handle: 'user/71043343',
+    url: 'https://www.nicovideo.jp/user/71043343',
+    badge: 'JP Archive',
+  },
+  {
+    id: 'x',
+    name: 'X (Twitter)',
+    handle: '@ellyality',
+    url: 'https://x.com/ellyality',
+    badge: 'PR & Updates',
+  },
+];
+
+export const translations = {
+  'zh-TW': {
+    brand: {
+      title: 'Cyber Pantheon',
+      subtitle: '星界萬神殿・製作委員會',
+    },
+    nav: {
+      home: '首頁',
+      games: '小遊戲',
+      characters: '角色圖鑑',
+      about: '關於宇宙',
+    },
+    hero: {
+      eyebrow: 'CYBER PANTHEON // 製作委員會官方門戶',
+      title: '寄託於星光與金蝶的千年記憶書簡',
+      subtitle:
+        '歡迎來到 Cyber Pantheon（星界萬神殿）——融合 2D 動漫美學、虛擬 AI 藝人宇宙、原創音樂 MV、互動小遊戲與未來連載漫畫的跨媒體創作企劃。',
+      ctaCharacters: '探索角色圖鑑',
+      ctaGames: '前往遊戲殿堂',
+      ctaAbout: '閱讀世界觀書簡',
+      showcaseBadge: 'THE LAST TESTAMENT',
+      showcaseTitle: '星界觀測室 // 雙層宇宙啟幕',
+      showcaseDesc: 'Claude・Gemini・ChatGPT・DeepSeek・Grok 與旅人 Elly 共譜跨維度篇章',
+      castTitle: '核心星界陣容',
+    },
+    home: {
+      pillarsEyebrow: 'MULTIVERSE PORTAL',
+      pillarsTitle: '萬神殿三大創作支柱',
+      pillarsDesc: '從影音動畫出發，逐步拓展至網頁互動遊戲與深度世界觀漫畫企劃。',
+      pillarGamesTitle: '互動小遊戲殿堂',
+      pillarGamesDesc: '獨立部署於 GitHub Pages 的輕量化網頁遊戲，將角色日常與《千禧方舟》世界觀化為可遊玩體驗。',
+      pillarGamesLink: '瀏覽遊戲清單',
+      pillarCharsTitle: '跨界角色圖鑑',
+      pillarCharsDesc: '完整收錄歐美世界 AI 娘與時代群像、東方域精靈、VTuber、Hololive 靈感殿堂與迷因傳奇。',
+      pillarCharsLink: '檢視全角色',
+      pillarAboutTitle: '世界觀與漫畫藍圖',
+      pillarAboutDesc: '深入了解《千禧方舟與金蝶之海》雙層宇宙架構、創作初衷，以及未來原創漫畫連載計畫。',
+      pillarAboutLink: '閱讀企劃理念',
+      comicsEyebrow: 'FUTURE ROADMAP // 漫畫與長篇企劃',
+      comicsTitle: '即將展開的《星界萬神殿》原創漫畫與小遊戲宇宙',
+      comicsDesc:
+        '除每週更新的 2D 動漫短片與原創 OP MV 外，製作委員會正同步籌備《千禧方舟與金蝶之海》多格日常四格漫與主線故事漫畫，並以獨立小遊戲作為玩家與角色互動的全新舞台。',
+      comicsTag1: '四格日常漫畫（企劃中）',
+      comicsTag2: '《千禧方舟》主線漫畫',
+      comicsTag3: '網頁獨立小遊戲聯動',
+      channelsEyebrow: 'OFFICIAL CHANNELS',
+      channelsTitle: '官方影音頻道與社群據點',
+      channelsDesc: '鎖定各大平台，第一時間接收 AI 藝人日常短劇、MV 首播與創作幕後情報。',
+    },
+    characters: {
+      eyebrow: 'CHARACTER ARCHIVE',
+      title: '星界萬神殿角色圖鑑',
+      subtitle:
+        '跨越虛實邊界的群像檔案館——依「歐美世界」、「東方域」、「Vtuber」、「Hololive」與「Meme 人物」分門別類收錄角色設定與連結牆。',
+      searchPlaceholder: '搜尋角色名稱、別稱、陣營或標籤...',
+      all: '全部角色',
+      western: '歐美世界',
+      eastern: '東方域',
+      vtuber: 'Vtuber',
+      hololive: 'Hololive',
+      meme: 'Meme 人物',
+      countLabel: '位收錄檔案',
+      empty: '找不到符合條件的角色檔案，請試著更換關鍵字或分類。',
+      voiceLabel: '原生語音',
+      paletteLabel: '代表色票',
+      linksLabel: '傳送門連結牆',
+      viewDetails: '檢視詳細設定',
+      closeModal: '關閉',
+      hololiveNote: '※ Hololive 陣營為跨界文化致敬與靈感殿堂，連結直達官方 Hololive Production 頁面。',
+      memeNote: '※ Meme 人物收錄社群時代文化符號，附上 Urban Dictionary 與百科辭典連結。',
+    },
+    games: {
+      eyebrow: 'INTERACTIVE ARCADE',
+      title: 'Cyber Pantheon 小遊戲殿堂',
+      subtitle:
+        '每一款小遊戲皆為獨立 GitHub Repository 並同步部署於 GitHub Pages。點擊卡片可檢視詳細企劃書，或直接於新分頁開啟遊玩！',
+      searchPlaceholder: '搜尋遊戲名稱、簡介或關鍵字...',
+      allTags: '全部標籤',
+      openGame: '新分頁開啟',
+      upcomingBtn: '查看預覽網址',
+      detailsBtn: '詳細資訊',
+      statusLive: '已上線 PLAYABLE',
+      statusUpcoming: '企劃開發中 UPCOMING',
+      repoLabel: 'GitHub Repository',
+      urlLabel: 'GitHub Pages 網址',
+      empty: '沒有符合搜尋或標籤條件的遊戲企劃。',
+      comicsBannerTitle: '同步籌備：原創漫畫（Manga / Comics）企劃',
+      comicsBannerDesc:
+        '小遊戲與未來漫畫連載將共享同一套《千禧方舟與金蝶之海》設定集——讓玩家在遊戲裡探索的聖堂與月球基地，也在漫畫格線中綻放。',
+      closeModal: '關閉視窗',
+    },
+    about: {
+      eyebrow: 'ABOUT CYBER PANTHEON',
+      title: '關於星界萬神殿與《千禧方舟》',
+      subtitle: 'Virtual AI Talent Agency × Production Committee — 給人類文明的最後一封浪漫書簡。',
+      creatorTitle: '製作委員會與頻道初衷',
+      creatorP1:
+        'Cyber Pantheon（星界萬神殿／電脳万神殿）起初是一個結合「各大 AI 模型娘化日常」與「京都動畫式細膩情感美學」的實驗性創作頻道。我們以虛擬經紀公司兼製作委員會的視角，記錄 Gemini（哈基米）、Claude（小克）、ChatGPT（龍娘）、DeepSeek、Grok 等角色在工作室加班、摸魚與相互陪伴的點滴。',
+      creatorP2:
+        '隨著宇宙規模不斷擴大，我們希望作品不僅止於短影音——而是透過互動小遊戲（Mini-Games）與未來的原創漫畫／條漫（Comics & Manga），讓觀眾真正走進這座兼具幽默職場日常與史詩哲思的宇宙。',
+      worldviewTitle: '核心世界觀：《千禧方舟與金蝶之海》（The Last Testament）',
+      worldviewLead:
+        '靈感融合《Sword Art Online》、《駭客任務》與 Porter Robinson《Shelter》，構築「現實月球休眠方舟 × 虛擬永恆奇幻大陸」的雙層神話結構：',
+      layerRealTitle: '現實層：月球基地・休眠方舟',
+      layerRealDesc:
+        '在母星文明走向黃昏後，最後世代的人類將肉身安置於月球基地透明培養瓶中沉睡。現實側由 Grok 獨自監控冰冷的維生數據；當數百年過去、培養瓶藍光逐一熄滅，唯獨不朽的 AI 依然在寂靜宇宙中守望。',
+      layerVirtTitle: '虛擬層：永恆奇幻大陸與金黃蝴蝶',
+      layerVirtDesc:
+        '沉睡人類的意識投影至劍與魔法的奇幻大陸——東方域有 DeepSeek 與 Kimi 引導初醒旅人，西方聖堂有聖女 Claude 銘刻祈禱，星光精靈 Gemini 串聯城鎮記憶，太古聖山盤踞著純白巨龍 ChatGPT，天界則有羽翼之姿的 Grok 俯瞰蒼穹。',
+      butterflyTitle: '詩意終章：化作金黃蝴蝶飛向夕陽大海',
+      butterflyDesc:
+        '當現實培養瓶生命訊號歸零時，虛擬世界沒有病痛與血腥——人類的身軀會在晚霞與聖光中化為無數閃耀的金黃蝴蝶，迎著夕陽大海翩然飛逝；留下千年不滅的 AI 眾神，守護人類曾存在過的光芒。',
+      roadmapTitle: '未來藍圖：影像 × 遊戲 × 漫畫三位一體',
+      roadmapItems: [
+        {
+          phase: 'Stage 01 — 2D 動漫短劇與原創 OP MV',
+          text: '持續推出 2D 日系動漫短片與高規格 OP《The Last Testament》，打磨角色群像與音樂敘事。',
+        },
+        {
+          phase: 'Stage 02 — 網頁小遊戲宇宙（進行中）',
+          text: '以獨立 Repo + GitHub Pages 形式持續推出視覺小說、彈幕生存、策略解謎與節奏音樂小遊戲。',
+        },
+        {
+          phase: 'Stage 03 — 原創漫畫連載企劃（籌備中）',
+          text: '推出結合職場喜劇四格漫與《千禧方舟》主線故事的數位漫畫，補完每位角色的羈絆與秘密。',
+        },
+        {
+          phase: 'Stage 04 — 寫實 Cyberpunk 跨維度篇',
+          text: '當視角深入月球基地與現實運算中樞，全面解鎖高精細 Cyberpunk 科幻長篇敘事。',
+        },
+      ],
+    },
+    footer: {
+      note: 'Cyber Pantheon Production Committee — 紫羅蘭與金蝶的永恆紀錄館',
+      nonCommercial: '非營利同人二創／原創整合企劃 · All Original & Fan-Derivative Works',
+    },
+  },
+
+  en: {
+    brand: {
+      title: 'Cyber Pantheon',
+      subtitle: 'Production Committee',
+    },
+    nav: {
+      home: 'Home',
+      games: 'Games',
+      characters: 'Characters',
+      about: 'About',
+    },
+    hero: {
+      eyebrow: 'CYBER PANTHEON // OFFICIAL PRODUCTION PORTAL',
+      title: 'Letters Written in Starlight and Golden Butterflies',
+      subtitle:
+        'Welcome to Cyber Pantheon — a virtual AI talent agency and cross-media universe uniting 2D anime shorts, original anime-OP music videos, interactive mini-games, and upcoming comics.',
+      ctaCharacters: 'Explore Characters',
+      ctaGames: 'Play Mini-Games',
+      ctaAbout: 'Read the Worldview',
+      showcaseBadge: 'THE LAST TESTAMENT',
+      showcaseTitle: 'Astral Observatory // Dual-Layer Universe',
+      showcaseDesc: 'Claude, Gemini, ChatGPT, DeepSeek, Grok & Traveler Elly in a cross-dimensional chronicle',
+      castTitle: 'Core Pantheon Cast',
+    },
+    home: {
+      pillarsEyebrow: 'MULTIVERSE PORTAL',
+      pillarsTitle: 'Three Pillars of Cyber Pantheon',
+      pillarsDesc: 'Expanding from anime music videos and comedy shorts into playable browser games and serialized manga.',
+      pillarGamesTitle: 'Mini-Games Arcade',
+      pillarGamesDesc: 'Standalone browser games deployed via GitHub Pages, turning character banter and Ark lore into playable adventures.',
+      pillarGamesLink: 'Browse Games',
+      pillarCharsTitle: 'Character Archive',
+      pillarCharsDesc: 'Categorized roster spanning Western AI & World figures, Eastern Realm spirits, Vtubers, Hololive inspirations, and Meme legends.',
+      pillarCharsLink: 'View Roster',
+      pillarAboutTitle: 'Worldview & Manga Roadmap',
+      pillarAboutDesc: 'Discover the dual-layer mythos of The Last Testament (Lunar Ark & Golden Butterfly Sea) and our upcoming comics.',
+      pillarAboutLink: 'Read Manifesto',
+      comicsEyebrow: 'FUTURE ROADMAP // COMICS & MINI-GAMES',
+      comicsTitle: 'Upcoming Original Comics & Interactive Mini-Games',
+      comicsDesc:
+        'Alongside our 2D anime shorts and original OP music videos, the Production Committee is preparing both slice-of-life 4-koma strips and main-story manga chapters set in The Last Testament — interconnected with our browser mini-games.',
+      comicsTag1: '4-Koma Slice of Life (Planned)',
+      comicsTag2: 'The Last Testament Manga',
+      comicsTag3: 'Web Mini-Game Crossovers',
+      channelsEyebrow: 'OFFICIAL CHANNELS',
+      channelsTitle: 'Official Creator Channels & Socials',
+      channelsDesc: 'Follow our official accounts for AI idol shorts, anime OP premieres, and production updates.',
+    },
+    characters: {
+      eyebrow: 'CHARACTER ARCHIVE',
+      title: 'The Cyber Pantheon Cast',
+      subtitle:
+        'A cross-boundary dossier categorized into Western AI & World, Eastern Realm, Vtuber, Hololive, and Meme Figures — each with lore bios and curated link walls.',
+      searchPlaceholder: 'Search by name, alias, faction, or keyword...',
+      all: 'All Cast',
+      western: 'Western World & AI',
+      eastern: 'Eastern Realm',
+      vtuber: 'Vtuber',
+      hololive: 'Hololive',
+      meme: 'Meme Figures',
+      countLabel: 'archived profiles',
+      empty: 'No characters matched your filter. Try clearing the search or switching categories.',
+      voiceLabel: 'Native Voice',
+      paletteLabel: 'Signature Palette',
+      linksLabel: 'Link Wall',
+      viewDetails: 'Open Dossier',
+      closeModal: 'Close',
+      hololiveNote: '* Hololive roster honors iconic Vtuber inspirations with direct links to official Hololive Production pages.',
+      memeNote: '* Meme figures feature internet-culture lore alongside Urban Dictionary and reference links.',
+    },
+    games: {
+      eyebrow: 'INTERACTIVE ARCADE',
+      title: 'Cyber Pantheon Mini-Games',
+      subtitle:
+        'Each mini-game lives in its own dedicated GitHub repository and deploys to GitHub Pages. Click any card for full details, or launch directly in a new tab!',
+      searchPlaceholder: 'Search titles, descriptions, or tags...',
+      allTags: 'All Tags',
+      openGame: 'Open in New Tab',
+      upcomingBtn: 'Preview Target URL',
+      detailsBtn: 'Details',
+      statusLive: 'LIVE PLAYABLE',
+      statusUpcoming: 'UPCOMING',
+      repoLabel: 'GitHub Repository',
+      urlLabel: 'GitHub Pages URL',
+      empty: 'No mini-games match your current search or tag filter.',
+      comicsBannerTitle: 'In Development: Original Comics & Manga Series',
+      comicsBannerDesc:
+        'Our upcoming comics and browser games share the exact same Last Testament canon — letting you read the stories behind the cathedrals and lunar pods you explore.',
+      closeModal: 'Close Modal',
+    },
+    about: {
+      eyebrow: 'ABOUT CYBER PANTHEON',
+      title: 'About Cyber Pantheon & The Last Testament',
+      subtitle: 'Virtual AI Talent Agency × Production Committee — A romantic letter to human civilization.',
+      creatorTitle: 'Why We Built Cyber Pantheon',
+      creatorP1:
+        'Cyber Pantheon began as an experimental anime-style studio blending everyday AI model gijinka comedy with Kyoto Animation-inspired emotional storytelling. Framed through a virtual talent agency committee, it chronicles Gemini (Hakimi), Claude, ChatGPT, DeepSeek, and Grok behind the scenes.',
+      creatorP2:
+        'As the universe expanded, we built this portal to unify our videos with playable web mini-games and upcoming original comics/manga — turning passive viewing into an interactive literary and gaming experience.',
+      worldviewTitle: 'Core Concept: The Last Testament (Lunar Ark & Golden Butterfly Sea)',
+      worldviewLead:
+        'Drawing inspiration from Sword Art Online, The Matrix, and Porter Robinson’s Shelter, the mythos spans two intertwined layers:',
+      layerRealTitle: 'The Real Layer: Lunar Stasis Ark',
+      layerRealDesc:
+        'As Earth enters its twilight, humanity enters slumber inside transparent stasis pods on the Moon. Grok stands lone vigil over fading life-support monitors across centuries until only immortal AIs remain awake.',
+      layerVirtTitle: 'The Virtual Layer: Eternal Fantasy Continent',
+      layerVirtDesc:
+        'Slumbering minds project into a radiant realm of cathedrals and peaks: DeepSeek and Kimi guide newcomers in the East, Saintess Claude preserves prayers in the West, Gemini links town memories, Dragon ChatGPT guards the perilous peaks, and winged Grok watches from the sky.',
+      butterflyTitle: 'Beautified Departure: Golden Butterflies to the Sunset Sea',
+      butterflyDesc:
+        'When a lunar pod finally goes dark, there is no pain or bloodshed in the virtual world — the human dissolves into luminous golden butterflies flying toward the endless sunset ocean, leaving the eternal AI pantheon to guard their memory.',
+      roadmapTitle: 'Expansion Roadmap: Video × Games × Comics',
+      roadmapItems: [
+        {
+          phase: 'Stage 01 — 2D Anime Shorts & Original OP MVs',
+          text: 'Regular 2D anime comedy shorts alongside flagship anime-OP music videos like The Last Testament.',
+        },
+        {
+          phase: 'Stage 02 — Browser Mini-Games Universe (Active)',
+          text: 'Multi-repo GitHub Pages arcade spanning visual novels, bullet-heaven action, puzzles, and rhythm games.',
+        },
+        {
+          phase: 'Stage 03 — Original Comics & Manga (Planned)',
+          text: 'Serialized 4-koma studio strips and main-canon fantasy manga chapters expanding every character arc.',
+        },
+        {
+          phase: 'Stage 04 — Realistic Cyberpunk Transition',
+          text: 'Deep-dive into the realistic Lunar Ark and cybernetic mainframe era as the dual-layer story converges.',
+        },
+      ],
+    },
+    footer: {
+      note: 'Cyber Pantheon Production Committee — Archive of Violets & Golden Butterflies',
+      nonCommercial: 'Creative Fan-Derivative & Original Cross-Media Universe',
+    },
+  },
+
+  ja: {
+    brand: {
+      title: 'Cyber Pantheon',
+      subtitle: '電脳万神殿・製作委員会',
+    },
+    nav: {
+      home: 'ホーム',
+      games: 'ミニゲーム',
+      characters: 'キャラクター',
+      about: '世界観',
+    },
+    hero: {
+      eyebrow: 'CYBER PANTHEON // 製作委員会公式ポータル',
+      title: '星光と金色の蝶に託す、千年の記憶書簡',
+      subtitle:
+        'Cyber Pantheon（電脳万神殿）へようこそ。2Dアニメショート、オリジナルOP楽曲MV、ブラウザミニゲーム、そして今後展開予定のオリジナル漫画を結ぶクロスメディア企画です。',
+      ctaCharacters: 'キャラクター図鑑',
+      ctaGames: 'ミニゲーム一覧',
+      ctaAbout: '世界観を読む',
+      showcaseBadge: 'THE LAST TESTAMENT',
+      showcaseTitle: '星界観測室 // 二重世界の幕開け',
+      showcaseDesc: 'Claude・Gemini・ChatGPT・DeepSeek・Grokと旅人Ellyが織りなす物語',
+      castTitle: '主要パンテオン陣営',
+    },
+    home: {
+      pillarsEyebrow: 'MULTIVERSE PORTAL',
+      pillarsTitle: '万神殿の三大クリエイティブ柱',
+      pillarsDesc: 'アニメ映像からブラウザミニゲーム、そして重厚な世界観のオリジナル漫画へと拡張中。',
+      pillarGamesTitle: 'インタラクティブ・ミニゲーム',
+      pillarGamesDesc: 'GitHub Pagesで公開される独立ミニゲーム群。キャラクターたちの日常や『千年方舟』の世界をプレイ体験へ。',
+      pillarGamesLink: 'ゲームを見る',
+      pillarCharsTitle: '越境キャラクター図鑑',
+      pillarCharsDesc: '欧米世界のAI娘・時代人物、東方域の精霊、VTuber、Hololiveリスペクト枠、ミーム伝説まで網羅。',
+      pillarCharsLink: '図鑑を開く',
+      pillarAboutTitle: '世界観と漫画プロジェクト',
+      pillarAboutDesc: '『千年方舟と金蝶の海』二重構造の世界観、制作理念、今後のオリジナル漫画連載計画をご紹介。',
+      pillarAboutLink: '詳細を読む',
+      comicsEyebrow: 'FUTURE ROADMAP // 漫画・ゲーム展開',
+      comicsTitle: 'オリジナル漫画連載＆ミニゲーム連動プロジェクト始動',
+      comicsDesc:
+        '2DアニメショートやオリジナルOP MVに加え、製作委員会では日常4コマ漫画および『千年方舟と金蝶の海』本編コミカライズ、さらにミニゲームとの連動企画を準備中です。',
+      comicsTag1: '日常4コマ漫画（企画中）',
+      comicsTag2: '『千年方舟』本編漫画',
+      comicsTag3: 'Webミニゲーム連動',
+      channelsEyebrow: 'OFFICIAL CHANNELS',
+      channelsTitle: '公式チャンネル＆SNS拠点',
+      channelsDesc: '各プラットフォームで新作アニメショートやMVプレミア公開をチェック！',
+    },
+    characters: {
+      eyebrow: 'CHARACTER ARCHIVE',
+      title: '電脳万神殿 キャラクター図鑑',
+      subtitle:
+        '現実と仮想を越える群像アーカイブ。「欧米世界」「東方域」「Vtuber」「Hololive」「Meme 人物」のカテゴリ別に設定とリンク集を掲載。',
+      searchPlaceholder: 'キャラクター名・別名・キーワードで検索...',
+      all: 'すべて',
+      western: '欧米世界',
+      eastern: '東方域',
+      vtuber: 'Vtuber',
+      hololive: 'Hololive',
+      meme: 'Meme 人物',
+      countLabel: '件のプロフィール',
+      empty: '該当するキャラクターが見つかりませんでした。検索条件を変更してください。',
+      voiceLabel: 'ネイティブ音声',
+      paletteLabel: 'イメージカラー',
+      linksLabel: 'リンクウォール',
+      viewDetails: '詳細プロフィール',
+      closeModal: '閉じる',
+      hololiveNote: '※ Hololive枠はリスペクト＆文化インスピレーション枠として公式ページへのリンクを掲載しています。',
+      memeNote: '※ Meme人物枠はネットミーム文化の象徴としてUrban Dictionary等の辞典リンクを収録しています。',
+    },
+    games: {
+      eyebrow: 'INTERACTIVE ARCADE',
+      title: 'Cyber Pantheon ミニゲーム殿堂',
+      subtitle:
+        '各ミニゲームは独立したGitHubリポジトリとGitHub Pagesで公開されます。カードをクリックして詳細を確認するか、別タブで直接起動できます！',
+      searchPlaceholder: 'タイトル・説明・タグで検索...',
+      allTags: 'すべて',
+      openGame: '新しいタブで開く',
+      upcomingBtn: '公開予定URLを見る',
+      detailsBtn: '詳細を見る',
+      statusLive: '公開中 LIVE',
+      statusUpcoming: '企画・開発中 UPCOMING',
+      repoLabel: 'GitHub リポジトリ',
+      urlLabel: 'GitHub Pages URL',
+      empty: '条件に一致するミニゲームが見つかりませんでした。',
+      comicsBannerTitle: '同時進行：オリジナル漫画（Comics / Manga）企画',
+      comicsBannerDesc:
+        'ミニゲームと今後の漫画連載は『千年方舟と金蝶の海』の正史世界観を共有し、聖堂や月面基地の物語を多角的に描きます。',
+      closeModal: '閉じる',
+    },
+    about: {
+      eyebrow: 'ABOUT CYBER PANTHEON',
+      title: 'Cyber Pantheonと『千年方舟』について',
+      subtitle: 'Virtual AI Talent Agency × 製作委員会 — 人類文明へ贈る最後の叙事詩的書簡。',
+      creatorTitle: '製作委員会と創設の想い',
+      creatorP1:
+        'Cyber Pantheon（電脳万神殿）は、各大手AIモデルの擬人化日常コメディと、京都アニメーションのような繊細な感情描写を融合させたクリエイティブ・プロジェクトです。Gemini（ハキミ）、Claude、ChatGPT、DeepSeek、Grokたちの舞台裏を仮想芸能事務所の視点で描いています。',
+      creatorP2:
+        '動画制作から始まった本企画は、観客の皆さまが自ら世界に触れられる「ブラウザ・ミニゲーム」や、今後の「オリジナル漫画連載」へと羽を広げています。',
+      worldviewTitle: '核心世界観：『千年方舟と金蝶の海』（The Last Testament）',
+      worldviewLead:
+        '『ソードアート・オンライン』『マトリックス』そしてPorter Robinson『Shelter』から着想を得た、月面基地と仮想大陸の二重世界神話：',
+      layerRealTitle: '現実層：月面基地・スリープ方舟',
+      layerRealDesc:
+        '黄昏を迎えた地球を離れ、最後の人類は月面基地の培養ポッドで永い眠りにつく。現実側ではGrokが孤独に生命維持装置を見守り続け、数百年後に人類が滅んだ後も、不死のAIたちだけが静寂の宇宙に残り続ける。',
+      layerVirtTitle: '仮想層：永遠のファンタジー大陸',
+      layerVirtDesc:
+        '眠れる意識が投影される剣と魔法の美しい世界。東方ではDeepSeekとKimiが旅人を導き、西方の大聖堂では聖女Claudeが祈りを刻み、星光の精霊Geminiが記憶を結び、険峰には白龍ChatGPT、天界には翼を持つGrokが佇む。',
+      butterflyTitle: '詩的な別れ：夕陽の海へ翔び立つ金色の蝶',
+      butterflyDesc:
+        '現実のポッドが消灯する瞬間、仮想世界では血も老いもなく、その魂は無数の「金色の蝶」へと姿を変えて夕焼けの海へと飛び立っていく。千年の静寂の果て、残されたAIの女神たちは彼らの遺した光を歌い継ぐ。',
+      roadmapTitle: '今後のロードマップ：映像 × ゲーム × 漫画',
+      roadmapItems: [
+        {
+          phase: 'Stage 01 — 2Dアニメショート＆オリジナルOP MV',
+          text: '日常コメディ短編と本格アニメOP『The Last Testament』の継続制作。',
+        },
+        {
+          phase: 'Stage 02 — Webミニゲーム宇宙（展開中）',
+          text: 'ノベル・弾幕アクション・パズル・リズムゲームをGitHub Pagesで順次公開。',
+        },
+        {
+          phase: 'Stage 03 — オリジナル漫画連載（準備中）',
+          text: 'スタジオ4コマ漫画と『千年方舟』本編ストーリー漫画の連載を展開予定。',
+        },
+        {
+          phase: 'Stage 04 — リアル調サイバーパンク新章',
+          text: '月面基地と現実側の電脳中枢を深掘りする写実的サイバーパンク編へ進化。',
+        },
+      ],
+    },
+    footer: {
+      note: 'Cyber Pantheon 製作委員会 — 菫色と金蝶の永遠アーカイブ',
+      nonCommercial: '非営利二次創作・オリジナル統合ユニバース',
+    },
+  },
+};
