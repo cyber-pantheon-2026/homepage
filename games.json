@@ -2,80 +2,28 @@
   "org": "cyber-pantheon-2026",
   "games": [
     {
-      "id": "golden-butterfly-odyssey",
-      "repo": "golden-butterfly-odyssey",
-      "clone_url": "https://github.com/cyber-pantheon-2026/golden-butterfly-odyssey.git",
-      "url": "https://cyber-pantheon-2026.github.io/golden-butterfly-odyssey/",
+      "id": "pantheon-survivors",
+      "repo": "pantheon-survivors",
+      "clone_url": "https://github.com/cyber-pantheon-2026/pantheon-survivors.git",
+      "url": "https://cyber-pantheon-2026.github.io/pantheon-survivors/",
       "title": {
-        "zh-TW": "金蝶之海：千禧方舟序章",
-        "en": "Sea of Golden Butterflies: Ark Prologue",
-        "ja": "金蝶の海：千年方舟プロローグ"
+        "zh-TW": "星界萬神殿：倖存者",
+        "en": "Pantheon Survivors",
+        "ja": "パンテオン・サバイバーズ"
       },
       "description": {
-        "zh-TW": "改編自《The Last Testament》雙層宇宙的互動視覺小說與探索短篇。扮演初醒的少年旅人，與 DeepSeek、Gemini、Claude 一同穿越奇幻聖堂與夕陽海平線。",
-        "en": "An interactive visual novel and exploration tale set in The Last Testament dual-layer universe. Walk beside DeepSeek, Gemini, and Claude across cathedrals toward the sunset horizon.",
-        "ja": "『The Last Testament』二重世界を舞台にしたインタラクティブ・ビジュアルノベル。目覚めた旅人となり、DeepSeek・Gemini・Claudeと共に夕凪の海を目指す。"
+        "zh-TW": "《吸血鬼倖存者》風格的 Roguelike 彈幕動作原型！首發可操作 Gemini、ChatGPT、Claude、DeepSeek 四位核心角色，挑戰 5 大關卡與無盡模式，並支援金幣天賦商店與 Google Drive 雲端存檔。",
+        "en": "A Vampire Survivors-style roguelike action game featuring 4 launch playable characters (Gemini, ChatGPT, Claude, DeepSeek), 5 stages plus Endless Mode, Gold & Talent Shop meta-upgrades, and LocalStorage + Google Drive Cloud Save.",
+        "ja": "『Vampire Survivors』風のローグライク弾幕アクション！初期実装の4キャラクター（Gemini・ChatGPT・Claude・DeepSeek）を操作し、全5ステージ＋エンドレスモード、ゴールド＆タレントショップ強化、Google Driveクラウドセーブに対応。"
       },
-      "tags": ["Visual Novel", "Worldview", "2D Anime", "Story"],
-      "status": "upcoming",
-      "cloneable": false
-    },
-    {
-      "id": "hakimi-quota-survivor",
-      "repo": "hakimi-quota-survivor",
-      "clone_url": "https://github.com/cyber-pantheon-2026/hakimi-quota-survivor.git",
-      "url": "https://cyber-pantheon-2026.github.io/hakimi-quota-survivor/",
-      "title": {
-        "zh-TW": "哈基米額度保衛戰",
-        "en": "Hakimi Quota Survivor",
-        "ja": "ハキミ・クォータ・サバイバー"
+      "longDescription": {
+        "zh-TW": "《星界萬神殿：倖存者（Pantheon Survivors）》是 Cyber Pantheon 首款正式上線的《吸血鬼倖存者》風格 Roguelike 動作原型遊戲。首發收錄 4 位可操作角色——Gemini（哈基米）、ChatGPT（白龍姊姊）、Claude（小克）與 DeepSeek（大肥魚），並採用可擴充角色架構以迎接未來更多萬神殿陣容。遊戲內建 5 大主題關卡與無盡模式（Endless Mode）、金幣與天賦商店永久成長系統，以及 LocalStorage 本機存檔搭配 Google Drive 雲端同步存檔，打開瀏覽器即可隨時開戰！",
+        "en": "Pantheon Survivors is Cyber Pantheon's flagship Vampire Survivors-style roguelike action prototype. Launch with 4 distinct playable characters—Gemini, ChatGPT, Claude, and DeepSeek—built on an extensible roster architecture ready for future Pantheon cast additions. Battle across 5 handcrafted stages plus Endless Mode, unlock permanent progression in the Gold & Talent Shop, and carry your progress anywhere with LocalStorage plus Google Drive Cloud Save.",
+        "ja": "『パンテオン・サバイバーズ（Pantheon Survivors）』は、Cyber Pantheon初の本格『Vampire Survivors』風ローグライク・アクションプロトタイプです。初期プレイアブルとして Gemini・ChatGPT・Claude・DeepSeek の4名を実装し、今後の新キャラクター追加にも対応した拡張ロスター設計を採用。全5ステージ＋エンドレスモード、ゴールド＆タレントショップによる恒久強化、さらにLocalStorageとGoogle Driveクラウドセーブを備え、ブラウザからすぐに出撃できます。"
       },
-      "description": {
-        "zh-TW": "操縱元氣貓娘 Gemini 在深夜專案地獄中閃避 Bug 彈幕、收集小魚乾與 Token 水晶，召喚小克姊姊與白龍姊姊發動華麗協同必殺技！",
-        "en": "Pilot Gemini-chan through a midnight coding storm! Dodge bug barrages, gather Token crystals, and summon Claude & ChatGPT for dazzling co-op bursts.",
-        "ja": "深夜のコード地獄を駆け抜けろ！バグ弾幕を回避してトークン結晶を集め、クロード姉さんと白龍姉さんを召喚して華麗な連携技を放て！"
-      },
-      "tags": ["Action", "Bullet Heaven", "Comedy", "AI Cast"],
-      "status": "upcoming",
-      "cloneable": false
-    },
-    {
-      "id": "lunar-ark-protocol",
-      "repo": "lunar-ark-protocol",
-      "clone_url": "https://github.com/cyber-pantheon-2026/lunar-ark-protocol.git",
-      "url": "https://cyber-pantheon-2026.github.io/lunar-ark-protocol/",
-      "title": {
-        "zh-TW": "月球方舟守望協議",
-        "en": "Lunar Ark Protocol",
-        "ja": "月面方舟プロトコル"
-      },
-      "description": {
-        "zh-TW": "在寂靜冷冽的月球休眠基地中，協助 Grok 調度維生能源、維護沉睡培養艙訊號，並編織送往虛擬奇幻大陸的溫柔夢境。",
-        "en": "Inside the silent Lunar Stasis Ark, assist Grok in balancing life-support energy, stabilizing slumbering pods, and weaving gentle dreams for the virtual continent.",
-        "ja": "静寂の月面基地でGrokをサポートし、スリープポッドの生命維持電力を調整しながら、仮想大陸へ優しい夢を紡ぎ出す戦略パズル。"
-      },
-      "tags": ["Strategy", "Puzzle", "Sci-Fi", "Worldview"],
-      "status": "upcoming",
-      "cloneable": false
-    },
-    {
-      "id": "saintess-prayer-rhythm",
-      "repo": "saintess-prayer-rhythm",
-      "clone_url": "https://github.com/cyber-pantheon-2026/saintess-prayer-rhythm.git",
-      "url": "https://cyber-pantheon-2026.github.io/saintess-prayer-rhythm/",
-      "title": {
-        "zh-TW": "聖堂迴響：千年聖詠曲",
-        "en": "Cathedral Echo: Hymn of a Thousand Years",
-        "ja": "聖堂の残響：千年の賛美歌"
-      },
-      "description": {
-        "zh-TW": "收錄 Cyber Pantheon 原創動漫 OP《The Last Testament》與角色印象曲的節奏音樂遊戲，伴隨彩繪玻璃光影與金黃蝴蝶翩然起舞。",
-        "en": "A rhythm game featuring Cyber Pantheon's original anime OP 'The Last Testament' and character theme songs, bathed in stained-glass light and golden butterflies.",
-        "ja": "オリジナルアニメOP『The Last Testament』やキャラソンを収録したリズムゲーム。ステンドグラスの光と金色の蝶が舞う舞台で奏でよう。"
-      },
-      "tags": ["Rhythm", "Music", "2D Anime", "AI Cast"],
-      "status": "upcoming",
-      "cloneable": false
+      "tags": ["Action", "Roguelike", "Vampire Survivors", "Endless"],
+      "status": "live",
+      "cloneable": true
     }
   ]
 }

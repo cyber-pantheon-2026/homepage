@@ -220,7 +220,7 @@ export default function Games() {
               </h2>
 
               <p style={{ margin: '0 0 1.25rem', color: 'var(--parchment-soft)', fontSize: '0.98rem', lineHeight: 1.75 }}>
-                {selectedGame.description[lang] || selectedGame.description['zh-TW']}
+                {selectedGame.longDescription?.[lang] || selectedGame.description[lang] || selectedGame.description['zh-TW']}
               </p>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '1.4rem' }}>
