@@ -6,6 +6,7 @@
       "repo": "pantheon-survivors",
       "clone_url": "https://github.com/cyber-pantheon-2026/pantheon-survivors.git",
       "url": "https://cyber-pantheon-2026.github.io/pantheon-survivors/",
+      "thumbnail": "images/games/pantheon-survivors-thumb.webp",
       "title": {
         "zh-TW": "星界萬神殿：倖存者",
         "en": "Pantheon Survivors",
@@ -21,7 +22,7 @@
         "en": "Pantheon Survivors is Cyber Pantheon's flagship Vampire Survivors-style roguelike action prototype. Launch with 4 distinct playable characters—Gemini, ChatGPT, Claude, and DeepSeek—built on an extensible roster architecture ready for future Pantheon cast additions. Battle across 5 handcrafted stages plus Endless Mode, unlock permanent progression in the Gold & Talent Shop, and carry your progress anywhere with LocalStorage plus Google Drive Cloud Save.",
         "ja": "『パンテオン・サバイバーズ（Pantheon Survivors）』は、Cyber Pantheon初の本格『Vampire Survivors』風ローグライク・アクションプロトタイプです。初期プレイアブルとして Gemini・ChatGPT・Claude・DeepSeek の4名を実装し、今後の新キャラクター追加にも対応した拡張ロスター設計を採用。全5ステージ＋エンドレスモード、ゴールド＆タレントショップによる恒久強化、さらにLocalStorageとGoogle Driveクラウドセーブを備え、ブラウザからすぐに出撃できます。"
       },
-      "tags": ["Action", "Roguelike", "Vampire Survivors", "Endless"],
+      "tags": ["Action"],
       "status": "live",
       "cloneable": true
     }

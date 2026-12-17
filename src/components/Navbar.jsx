@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Github, Menu, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -15,6 +15,15 @@ export default function Navbar() {
     { to: '/characters', label: t.nav.characters },
     { to: '/about', label: t.nav.about },
   ];
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   return (
     <header className="navbar-wrap">
@@ -46,15 +55,24 @@ export default function Navbar() {
 
         <div className="nav-actions">
           <div className="lang-switcher" role="group" aria-label="Language Switcher">
-            {SUPPORTED_LANGS.map((l) => (
-              <button
-                key={l.code}
-                type="button"
-                className={`lang-btn${lang === l.code ? ' active' : ''}`}
-                onClick={() => setLang(l.code)}
-              >
-                {l.label}
-              </button>
+            {SUPPORTED_LANGS.map((l, idx) => (
+              <React.Fragment key={l.code}>
+                {idx > 0 && (
+                  <span className="lang-sep" aria-hidden="true">
+                    ·
+                  </span>
+                )}
+                <button
+                  type="button"
+                  className={`lang-btn${lang === l.code ? ' active' : ''}`}
+                  aria-pressed={lang === l.code}
+                  aria-label={l.fullLabel}
+                  title={l.fullLabel}
+                  onClick={() => setLang(l.code)}
+                >
+                  {l.label}
+                </button>
+              </React.Fragment>
             ))}
           </div>
 
@@ -66,22 +84,23 @@ export default function Navbar() {
             aria-label="Cyber Pantheon GitHub Organization"
             title="GitHub: cyber-pantheon-2026"
           >
-            <Github size={17} />
+            <Github size={16} aria-hidden="true" />
           </a>
 
           <button
             type="button"
             className="mobile-menu-btn"
             aria-label="Toggle Menu"
+            aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
         </div>
       </nav>
 
       {menuOpen && (
-        <div className="mobile-drawer">
+        <div className="mobile-drawer paper" role="dialog" aria-label="Navigation Menu">
           {navItems.map((item) => (
             <NavLink
               key={item.to}

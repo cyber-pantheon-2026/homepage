@@ -1,5 +1,4 @@
 import React from 'react';
-import { ExternalLink, Sparkles } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { OFFICIAL_CHANNELS } from '../i18n/translations';
 
@@ -8,30 +7,40 @@ export default function Footer() {
 
   return (
     <footer className="footer">
-      <div className="container footer-inner">
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--gold-bright)', fontWeight: 700 }}>
-            <Sparkles size={16} />
-            <span>{t.footer.note}</span>
+      <div className="container">
+        <hr className="rule-chapter" />
+        <div className="footer-grid">
+          <div>
+            <p className="t-meta" style={{ margin: '0 0 0.35rem' }}>
+              {t.footer.colophon}
+            </p>
+            <p className="t-meta" style={{ margin: 0 }}>
+              {t.footer.nonCommercial}
+            </p>
           </div>
-          <p style={{ margin: '0.35rem 0 0', fontSize: '0.84rem', color: 'var(--parchment-muted)' }}>
-            {t.footer.nonCommercial}
-          </p>
+
+          <nav className="footer-links" aria-label="Official Channels">
+            {OFFICIAL_CHANNELS.map((ch, idx) => (
+              <React.Fragment key={ch.id}>
+                {idx > 0 && <span aria-hidden="true">·</span>}
+                <a
+                  href={ch.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ink-link"
+                >
+                  {ch.name}
+                </a>
+              </React.Fragment>
+            ))}
+          </nav>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-          {OFFICIAL_CHANNELS.map((ch) => (
-            <a
-              key={ch.id}
-              href={ch.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="char-link-chip"
-            >
-              <span>{ch.name}</span>
-              <ExternalLink size={12} />
-            </a>
-          ))}
+        <hr className="fleuron" />
+        <div className="footer-colophon-center">
+          <p className="t-meta" style={{ margin: 0 }}>
+            {t.footer.note}
+          </p>
         </div>
       </div>
     </footer>

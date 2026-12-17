@@ -1,5 +1,4 @@
 import React from 'react';
-import { BookOpen, ExternalLink, Feather, Globe2, Moon, Sparkles } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { OFFICIAL_CHANNELS } from '../i18n/translations';
 
@@ -7,126 +6,130 @@ export default function About() {
   const { t } = useLanguage();
 
   return (
-    <section className="section" style={{ paddingTop: '2.2rem' }}>
+    <section className="section">
       <div className="container">
-        <div className="section-header">
-          <div className="eyebrow">{t.about.eyebrow}</div>
-          <h1 className="section-title">{t.about.title}</h1>
-          <p className="section-desc">{t.about.subtitle}</p>
-        </div>
+        <header className="section-head">
+          <p className="eyebrow">{t.about.eyebrow}</p>
+          <h1 className="hero-title" style={{ fontSize: 'var(--fs-2xl)' }}>
+            {t.about.title}
+          </h1>
+          <p className="t-lead">{t.about.subtitle}</p>
+        </header>
 
-        {/* Creator Intro Letter */}
-        <div className="letter-box" style={{ marginBottom: '2.4rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: 'var(--gold-bright)', marginBottom: '0.9rem' }}>
-            <Feather size={20} />
-            <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.85rem' }}>
+        {/* Parchment Manifesto Letter */}
+        <div className="about-letter-wrap">
+          <article className="paper">
+            <p className="letter-salutation">{t.about.salutation}</p>
+            <h2 className="letterpress-on-paper" style={{ fontSize: 'var(--fs-xl)', marginBottom: '1rem' }}>
               {t.about.creatorTitle}
             </h2>
-          </div>
-          <p style={{ margin: '0 0 1rem', color: 'var(--parchment-soft)', lineHeight: 1.8 }}>
-            {t.about.creatorP1}
-          </p>
-          <p style={{ margin: 0, color: 'var(--parchment-soft)', lineHeight: 1.8 }}>
-            {t.about.creatorP2}
+            <p className="dropcap">{t.about.creatorP1}</p>
+            <p>{t.about.creatorP2}</p>
+
+            <div className="letter-signoff">
+              <div>
+                <div className="signature-script" lang="en">
+                  Cyber Pantheon
+                </div>
+                <p className="meta" style={{ margin: '0.3rem 0 0' }}>
+                  C.P. Production Committee · 2026
+                </p>
+              </div>
+              <span className="wax-seal" aria-hidden="true">
+                <span>C.P.</span>
+              </span>
+            </div>
+          </article>
+
+          <p className="tategaki" lang="zh-Hant" aria-hidden="true">
+            {t.about.marginNote}
           </p>
         </div>
 
-        {/* Worldview Dual-Layer Lore */}
-        <div style={{ marginBottom: '2.8rem' }}>
-          <div style={{ marginBottom: '1.4rem' }}>
-            <h2 style={{ margin: '0 0 0.5rem', fontFamily: 'var(--font-display)', fontSize: '2rem', color: 'var(--gold-bright)' }}>
-              {t.about.worldviewTitle}
-            </h2>
-            <p style={{ margin: 0, color: 'var(--parchment-muted)', fontSize: '1rem' }}>
-              {t.about.worldviewLead}
-            </p>
+        <hr className="fleuron" />
+
+        {/* Worldview Field Notes */}
+        <section style={{ marginBottom: 'var(--sp-7)' }}>
+          <div className="section-head">
+            <h2 className="section-title">{t.about.worldviewTitle}</h2>
+            <p className="t-lead">{t.about.worldviewLead}</p>
           </div>
 
-          <div className="grid-2" style={{ marginBottom: '1.4rem' }}>
-            <div className="ve-card feature-card">
-              <div className="feature-icon">
-                <Moon size={22} />
-              </div>
-              <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.5rem', color: 'var(--gold-bright)' }}>
+          <div className="field-notes">
+            <div className="field-note-col">
+              <h3 className="t-card-title" style={{ marginBottom: '0.75rem' }}>
                 {t.about.layerRealTitle}
               </h3>
-              <p style={{ margin: 0, color: 'var(--parchment-muted)', fontSize: '0.94rem', lineHeight: 1.75 }}>
-                {t.about.layerRealDesc}
-              </p>
+              <p style={{ margin: 0, color: 'var(--text-2)' }}>{t.about.layerRealDesc}</p>
             </div>
 
-            <div className="ve-card feature-card">
-              <div className="feature-icon">
-                <Globe2 size={22} />
-              </div>
-              <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.5rem', color: 'var(--gold-bright)' }}>
+            <div className="field-note-col">
+              <h3 className="t-card-title" style={{ marginBottom: '0.75rem' }}>
                 {t.about.layerVirtTitle}
               </h3>
-              <p style={{ margin: 0, color: 'var(--parchment-muted)', fontSize: '0.94rem', lineHeight: 1.75 }}>
-                {t.about.layerVirtDesc}
-              </p>
+              <p style={{ margin: 0, color: 'var(--text-2)' }}>{t.about.layerVirtDesc}</p>
             </div>
           </div>
 
-          <div className="ve-card feature-card" style={{ borderColor: 'rgba(247, 223, 164, 0.42)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', color: 'var(--gold-bright)' }}>
-              <Sparkles size={20} />
-              <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.55rem' }}>
-                {t.about.butterflyTitle}
-              </h3>
-            </div>
-            <p style={{ margin: 0, color: 'var(--parchment-soft)', fontSize: '0.96rem', lineHeight: 1.75 }}>
+          <div className="ve-card field-note-wide">
+            <h3 className="t-card-title" style={{ marginBottom: '0.65rem' }}>
+              {t.about.butterflyTitle}
+            </h3>
+            <p style={{ margin: 0, color: 'var(--parchment-50)', maxWidth: 'var(--measure)' }}>
               {t.about.butterflyDesc}
             </p>
           </div>
-        </div>
+        </section>
 
-        {/* Roadmap (including Games & Comics) */}
-        <div style={{ marginBottom: '2.8rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: 'var(--gold-bright)', marginBottom: '1.2rem' }}>
-            <BookOpen size={20} />
-            <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.9rem' }}>
-              {t.about.roadmapTitle}
-            </h2>
-          </div>
-
-          <div className="grid-2">
+        {/* Horizontal Brass Timeline */}
+        <section style={{ marginBottom: 'var(--sp-7)' }}>
+          <h2 className="section-title">{t.about.roadmapTitle}</h2>
+          <div className="timeline">
             {t.about.roadmapItems.map((item) => (
-              <div key={item.phase} className="ve-card" style={{ padding: '1.5rem' }}>
-                <div style={{ fontWeight: 700, color: 'var(--gold-bright)', fontSize: '1.02rem', marginBottom: '0.45rem' }}>
+              <div key={item.phase} className="timeline-node">
+                <span
+                  className={`timeline-diamond${item.active ? '' : ' is-future'}`}
+                  aria-hidden="true"
+                >
+                  {item.active ? '◆' : '◇'}
+                </span>
+                <p className="t-meta" style={{ margin: '0 0 0.35rem', color: 'var(--brass-400)' }}>
+                  {item.date}
+                </p>
+                <h3 className="t-card-title" style={{ fontSize: 'var(--fs-lg)', marginBottom: '0.45rem' }}>
                   {item.phase}
-                </div>
-                <p style={{ margin: 0, color: 'var(--parchment-muted)', fontSize: '0.92rem', lineHeight: 1.65 }}>
+                </h3>
+                <p style={{ margin: 0, color: 'var(--text-2)', fontSize: 'var(--fs-sm)' }}>
                   {item.text}
                 </p>
               </div>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* Official Channels */}
-        <div>
-          <h2 style={{ margin: '0 0 1rem', fontFamily: 'var(--font-display)', fontSize: '1.8rem', color: 'var(--gold-bright)' }}>
-            {t.home.channelsTitle}
-          </h2>
-          <div className="channel-grid">
+        {/* Official Channels Ledger Table */}
+        <section>
+          <h2 className="section-title">{t.home.channelsTitle}</h2>
+          <div className="ledger-table" role="list">
             {OFFICIAL_CHANNELS.map((ch) => (
               <a
                 key={ch.id}
                 href={ch.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="channel-pill"
+                className="ledger-row"
+                role="listitem"
               >
-                <div>
-                  <div style={{ fontWeight: 700, color: 'var(--gold-bright)' }}>{ch.name}</div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--parchment-muted)' }}>{ch.handle}</div>
-                </div>
-                <ExternalLink size={16} style={{ color: 'var(--gold)' }} />
+                <span className="ledger-platform">{ch.name}</span>
+                <span className="ledger-handle">{ch.handle}</span>
+                <span className="ledger-badge">{ch.badge}</span>
+                <span className="ledger-arrow" aria-hidden="true">
+                  ↗
+                </span>
               </a>
             ))}
           </div>
-        </div>
+        </section>
       </div>
     </section>
   );

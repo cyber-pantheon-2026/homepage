@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { LanguageProvider } from './i18n/LanguageContext';
+import PaperDefs from './components/PaperDefs';
 import VioletCanvas from './components/VioletCanvas';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -9,23 +10,28 @@ import Games from './pages/Games';
 import Characters from './pages/Characters';
 import About from './pages/About';
 
-function ScrollToTop() {
+function ScrollToTop({ mainRef }) {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [pathname]);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
+    mainRef.current?.focus({ preventScroll: true });
+  }, [pathname, mainRef]);
   return null;
 }
 
 export default function App() {
+  const mainRef = useRef(null);
+
   return (
     <LanguageProvider>
       <BrowserRouter basename={import.meta.env.BASE_URL}>
-        <ScrollToTop />
+        <ScrollToTop mainRef={mainRef} />
+        <PaperDefs />
         <VioletCanvas />
         <div className="app-shell">
           <Navbar />
-          <main className="main-content">
+          <main ref={mainRef} id="main-content" className="main-content" tabIndex={-1}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/games" element={<Games />} />

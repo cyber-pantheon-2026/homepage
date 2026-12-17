@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ExternalLink, Search, Sparkles, X } from 'lucide-react';
+import { ChevronDown, ExternalLink, Search, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { CHARACTER_CATEGORIES, CHARACTERS } from '../data/characters';
 
@@ -10,6 +10,7 @@ export default function Characters() {
   const [category, setCategory] = useState('all');
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(null);
+  const dialogRef = useRef(null);
   const base = import.meta.env.BASE_URL;
 
   useEffect(() => {
@@ -19,6 +20,16 @@ export default function Characters() {
       if (found) setSelected(found);
     }
   }, [searchParams]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (selected && !dialog.open) {
+      dialog.showModal();
+    } else if (!selected && dialog.open) {
+      dialog.close();
+    }
+  }, [selected]);
 
   const closeModal = () => {
     setSelected(null);
@@ -36,6 +47,16 @@ export default function Characters() {
     hololive: t.characters.hololive,
     meme: t.characters.meme,
   };
+
+  const categoryCounts = useMemo(() => {
+    const counts = { all: CHARACTERS.length };
+    CHARACTER_CATEGORIES.forEach((cat) => {
+      if (cat !== 'all') {
+        counts[cat] = CHARACTERS.filter((c) => c.category === cat).length;
+      }
+    });
+    return counts;
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -60,289 +81,267 @@ export default function Characters() {
     });
   }, [category, query, lang]);
 
+  const getSealGlyph = (char) => {
+    const alias = char.aliases?.[0] || char.name.ja || char.name.en || 'C';
+    return Array.from(alias)[0];
+  };
+
   return (
-    <section className="section" style={{ paddingTop: '2.2rem' }}>
-      <div className="container">
-        <div className="section-header">
-          <div className="eyebrow">{t.characters.eyebrow}</div>
-          <h1 className="section-title">{t.characters.title}</h1>
-          <p className="section-desc">{t.characters.subtitle}</p>
-        </div>
+    <section className="library container">
+      {/* Left Ledger Sidebar */}
+      <aside className="lib-sidebar" aria-label={t.characters.eyebrow}>
+        <label className="lib-search" htmlFor="characters-search">
+          <Search size={15} aria-hidden="true" />
+          <input
+            id="characters-search"
+            name="characters-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t.characters.searchPlaceholder}
+            aria-label={t.characters.searchPlaceholder}
+          />
+        </label>
 
-        {/* Filter & Search Toolbar */}
-        <div className="toolbar">
-          <div className="search-box">
-            <Search size={17} />
-            <input
-              id="characters-search"
-              name="characters-search"
-              type="search"
-              className="search-input"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t.characters.searchPlaceholder}
-              aria-label={t.characters.searchPlaceholder}
-            />
-          </div>
-
-          <div className="filter-tabs" role="tablist" aria-label="Character Categories">
+        <details className="lib-group" open>
+          <summary>
+            <span>{t.characters.eyebrow}</span>
+            <ChevronDown size={14} aria-hidden="true" />
+          </summary>
+          <ul role="list">
             {CHARACTER_CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                role="tab"
-                aria-selected={category === cat}
-                className={`filter-tab${category === cat ? ' active' : ''}`}
-                onClick={() => setCategory(cat)}
-              >
-                {categoryLabels[cat]}
-              </button>
+              <li key={cat}>
+                <button
+                  type="button"
+                  className="lib-filter"
+                  aria-pressed={category === cat}
+                  onClick={() => setCategory(cat)}
+                >
+                  <span>{categoryLabels[cat]}</span>
+                  <span className="lib-count">{categoryCounts[cat]}</span>
+                </button>
+              </li>
             ))}
+          </ul>
+        </details>
+      </aside>
+
+      {/* Main Archive */}
+      <div className="lib-main">
+        <header className="lib-head">
+          <p className="eyebrow">{t.characters.eyebrow}</p>
+          <h1 className="lib-title">{t.characters.title}</h1>
+          <p className="lib-meta" aria-live="polite">
+            {filtered.length} {t.characters.countLabel} · {t.characters.subtitle}
+          </p>
+        </header>
+
+        {(category === 'hololive' || category === 'meme') && (
+          <div className="paper" style={{ padding: 'var(--sp-4) var(--sp-5)', marginBottom: 'var(--sp-5)' }}>
+            <p className="meta" style={{ margin: 0 }}>
+              {category === 'hololive' ? t.characters.hololiveNote : t.characters.memeNote}
+            </p>
           </div>
-        </div>
+        )}
 
-        {/* Context Note & Count */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '1.4rem' }}>
-          <span className="tag-pill gold">
-            <Sparkles size={13} />
-            {filtered.length} {t.characters.countLabel}
-          </span>
-          {category === 'hololive' && (
-            <span style={{ fontSize: '0.84rem', color: 'var(--parchment-muted)' }}>{t.characters.hololiveNote}</span>
-          )}
-          {category === 'meme' && (
-            <span style={{ fontSize: '0.84rem', color: 'var(--parchment-muted)' }}>{t.characters.memeNote}</span>
-          )}
-        </div>
-
-        {/* Characters Grid */}
         {filtered.length === 0 ? (
-          <div className="ve-card" style={{ padding: '3rem', textAlign: 'center', color: 'var(--parchment-muted)' }}>
-            {t.characters.empty}
-          </div>
+          <p className="lib-empty">{t.characters.empty}</p>
         ) : (
-          <div className="characters-grid">
-            {filtered.map((char) => (
-              <article
-                key={char.id}
-                className="ve-card char-card"
-                style={{ cursor: 'pointer' }}
-                onClick={() => setSelected(char)}
-              >
-                <div className="char-portrait-wrap">
-                  {char.image ? (
-                    <img
-                      src={`${base}${char.image}`}
-                      alt={char.name[lang] || char.name['zh-TW']}
-                      loading="lazy"
-                      className="char-portrait"
-                    />
-                  ) : (
-                    <div
-                      className="char-monogram"
-                      style={{
-                        background: `radial-gradient(circle, ${char.palette?.[0] || '#8b5cf6'}33, rgba(16,10,30,0.92))`,
-                      }}
-                    >
-                      <span>{char.monogram || '✦'}</span>
-                    </div>
-                  )}
-                  <span
-                    className="tag-pill gold"
-                    style={{ position: 'absolute', top: '12px', left: '12px', backdropFilter: 'blur(8px)' }}
-                  >
-                    {categoryLabels[char.category]}
-                  </span>
-                  {char.voice && char.voice !== 'N/A' && (
-                    <span
-                      className="tag-pill"
-                      style={{ position: 'absolute', top: '12px', right: '12px', backdropFilter: 'blur(8px)' }}
-                    >
-                      {char.voice}
-                    </span>
-                  )}
-                </div>
-
-                <div className="char-body">
-                  <div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--gold)', fontWeight: 600 }}>
-                      {char.faction[lang] || char.faction['zh-TW']}
-                    </div>
-                    <h2 style={{ margin: '0.2rem 0 0', fontFamily: 'var(--font-display)', fontSize: '1.45rem', color: 'var(--parchment)', lineHeight: 1.25 }}>
-                      {char.name[lang] || char.name['zh-TW']}
-                    </h2>
+          <ul className="characters-grid" role="list">
+            {filtered.map((char) => {
+              const charName = char.name[lang] || char.name['zh-TW'];
+              const accent = char.palette?.[0] || '#24395a';
+              return (
+                <li key={char.id} className="ve-card char-card">
+                  <div className="char-portrait-wrap" style={{ '--char-accent': accent }}>
+                    {char.image ? (
+                      <img
+                        src={`${base}${char.image}`}
+                        alt={charName}
+                        loading="lazy"
+                        className="char-portrait"
+                      />
+                    ) : (
+                      <div className="wax-seal" style={{ '--s': '5.5rem' }} aria-hidden="true">
+                        <span>{getSealGlyph(char)}</span>
+                      </div>
+                    )}
+                    {char.voice && char.voice !== 'N/A' && (
+                      <span className="char-voice-chip">{char.voice}</span>
+                    )}
                   </div>
 
-                  <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--parchment-muted)', lineHeight: 1.6 }}>
-                    {char.bio[lang] || char.bio['zh-TW']}
-                  </p>
+                  <div className="char-body">
+                    <p className="t-meta" style={{ margin: 0 }}>
+                      {categoryLabels[char.category]} · {char.faction[lang] || char.faction['zh-TW']}
+                    </p>
 
-                  {char.palette && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.2rem' }}>
-                      {char.palette.map((hex) => (
-                        <span
-                          key={hex}
-                          title={hex}
-                          style={{
-                            width: '14px',
-                            height: '14px',
-                            borderRadius: '50%',
-                            background: hex,
-                            border: '1px solid rgba(255,255,255,0.35)',
-                          }}
-                        />
+                    <h2 style={{ margin: 0 }}>
+                      <button
+                        type="button"
+                        className="char-card-hit"
+                        onClick={() => setSelected(char)}
+                      >
+                        {charName}
+                      </button>
+                    </h2>
+
+                    <p className="char-bio">{char.bio[lang] || char.bio['zh-TW']}</p>
+
+                    {char.palette && (
+                      <div className="swatch-strip" aria-label={t.characters.paletteLabel}>
+                        {char.palette.map((hex) => (
+                          <span
+                            key={hex}
+                            title={hex}
+                            className="swatch-chip"
+                            style={{ backgroundColor: hex }}
+                          />
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="char-links">
+                      {char.links.map((lk) => (
+                        <a
+                          key={lk.url}
+                          href={lk.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="char-link-chip"
+                        >
+                          <span>{lk.label}</span>
+                          <ExternalLink size={11} aria-hidden="true" />
+                        </a>
                       ))}
                     </div>
-                  )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
 
-                  {/* Link Wall */}
-                  <div className="char-links" onClick={(e) => e.stopPropagation()}>
-                    {char.links.map((lk) => (
+        {/* Parchment Archive Colophon */}
+        <article className="paper lib-comics-note" style={{ padding: 'var(--sp-5) var(--sp-6)' }}>
+          <p className="meta" style={{ marginBottom: '0.35rem' }}>
+            {t.characters.eyebrow} · ARCHIVE NOTE
+          </p>
+          <p style={{ margin: 0 }}>
+            {t.characters.hololiveNote} {t.characters.memeNote}
+          </p>
+        </article>
+      </div>
+
+      {/* Native <dialog> Parchment Character Dossier */}
+      <dialog
+        ref={dialogRef}
+        className="dossier-dialog"
+        aria-labelledby="char-dossier-title"
+        onClose={closeModal}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) closeModal();
+        }}
+      >
+        {selected && (
+          <div className="paper dossier-sheet">
+            <button
+              type="button"
+              className="dossier-close"
+              onClick={closeModal}
+              aria-label={t.characters.closeModal}
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
+
+            <div className="dossier-grid">
+              <div className="dossier-portrait-frame">
+                {selected.image ? (
+                  <img
+                    src={`${base}${selected.image}`}
+                    alt={selected.name[lang] || selected.name['zh-TW']}
+                  />
+                ) : (
+                  <div className="wax-seal" style={{ '--s': '5.5rem' }} aria-hidden="true">
+                    <span>{getSealGlyph(selected)}</span>
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <p className="meta" style={{ marginBottom: '0.35rem' }}>
+                  {categoryLabels[selected.category]} ·{' '}
+                  {selected.faction[lang] || selected.faction['zh-TW']}
+                  {selected.voice && selected.voice !== 'N/A'
+                    ? ` · ${t.characters.voiceLabel}: ${selected.voice}`
+                    : ''}
+                </p>
+
+                <h2
+                  id="char-dossier-title"
+                  className="letterpress-on-paper"
+                  style={{ marginBottom: '0.35rem' }}
+                >
+                  {selected.name[lang] || selected.name['zh-TW']}
+                </h2>
+
+                <p className="meta" style={{ marginBottom: '0.9rem' }}>
+                  {selected.vendor}
+                  {selected.aliases?.length ? ` · ${selected.aliases.join(' / ')}` : ''}
+                </p>
+
+                <p className="dropcap">{selected.bio[lang] || selected.bio['zh-TW']}</p>
+
+                {selected.palette && (
+                  <div style={{ margin: '1rem 0' }}>
+                    <p className="meta" style={{ marginBottom: '0.4rem' }}>
+                      {t.characters.paletteLabel}
+                    </p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                      {selected.palette.map((hex) => (
+                        <span key={hex} className="tag-pill">
+                          <span
+                            className="swatch-chip"
+                            style={{ backgroundColor: hex, width: '12px', height: '10px' }}
+                          />
+                          {hex}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div style={{ marginTop: '1.1rem' }}>
+                  <p className="meta" style={{ marginBottom: '0.45rem' }}>
+                    {t.characters.linksLabel}
+                  </p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+                    {selected.links.map((lk) => (
                       <a
                         key={lk.url}
                         href={lk.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="char-link-chip"
+                        className="btn-secondary"
+                        style={{ padding: '0.45rem 0.9rem', fontSize: 'var(--fs-xs)' }}
                       >
                         <span>{lk.label}</span>
-                        <ExternalLink size={11} />
+                        <ExternalLink size={12} aria-hidden="true" />
                       </a>
                     ))}
                   </div>
                 </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Character Dossier Modal */}
-      {selected && (
-        <div className="modal-backdrop" onClick={closeModal} role="dialog" aria-modal="true">
-          <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
-            <div style={{ position: 'relative', padding: '1.75rem' }}>
-              <button
-                type="button"
-                onClick={closeModal}
-                aria-label={t.characters.closeModal}
-                style={{
-                  position: 'absolute',
-                  top: '16px',
-                  right: '16px',
-                  width: '36px',
-                  height: '36px',
-                  borderRadius: '50%',
-                  border: '1px solid var(--border-filigree)',
-                  background: 'rgba(255,255,255,0.06)',
-                  color: 'var(--gold-bright)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <X size={18} />
-              </button>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.4rem', alignItems: 'center' }}>
-                <div
-                  style={{
-                    width: '150px',
-                    height: '180px',
-                    borderRadius: '16px',
-                    border: '1px solid var(--border-filigree)',
-                    background: 'radial-gradient(circle, rgba(167,139,250,0.22), rgba(15,10,28,0.9))',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    overflow: 'hidden',
-                    flexShrink: 0,
-                  }}
-                >
-                  {selected.image ? (
-                    <img
-                      src={`${base}${selected.image}`}
-                      alt={selected.name[lang] || selected.name['zh-TW']}
-                      style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '0.4rem' }}
-                    />
-                  ) : (
-                    <div className="char-monogram" style={{ width: '96px', height: '96px', fontSize: '2rem' }}>
-                      {selected.monogram || '✦'}
-                    </div>
-                  )}
-                </div>
-
-                <div style={{ flex: 1, minWidth: '220px' }}>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '0.5rem' }}>
-                    <span className="tag-pill gold">{categoryLabels[selected.category]}</span>
-                    <span className="tag-pill">{selected.faction[lang] || selected.faction['zh-TW']}</span>
-                    {selected.voice && selected.voice !== 'N/A' && (
-                      <span className="tag-pill rose">
-                        {t.characters.voiceLabel}: {selected.voice}
-                      </span>
-                    )}
-                  </div>
-                  <h2 style={{ margin: '0 0 0.35rem', fontFamily: 'var(--font-display)', fontSize: '1.9rem', color: 'var(--gold-bright)' }}>
-                    {selected.name[lang] || selected.name['zh-TW']}
-                  </h2>
-                  <div style={{ fontSize: '0.85rem', color: 'var(--parchment-muted)', marginBottom: '0.6rem' }}>
-                    {selected.vendor}
-                    {selected.aliases?.length ? ` · ${selected.aliases.join(' / ')}` : ''}
-                  </div>
-                  <p style={{ margin: 0, color: 'var(--parchment-soft)', fontSize: '0.96rem', lineHeight: 1.7 }}>
-                    {selected.bio[lang] || selected.bio['zh-TW']}
-                  </p>
-                </div>
               </div>
 
-              {selected.palette && (
-                <div style={{ marginTop: '1.4rem' }}>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--gold)', fontWeight: 600, marginBottom: '0.5rem' }}>
-                    {t.characters.paletteLabel}
-                  </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                    {selected.palette.map((hex) => (
-                      <span key={hex} className="tag-pill" style={{ gap: '0.45rem' }}>
-                        <span
-                          style={{
-                            width: '12px',
-                            height: '12px',
-                            borderRadius: '50%',
-                            background: hex,
-                            border: '1px solid rgba(255,255,255,0.4)',
-                          }}
-                        />
-                        {hex}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+              {selected.aliases?.[0] && (
+                <p className="tategaki" aria-hidden="true" style={{ color: 'var(--ink-sepia)' }}>
+                  {selected.aliases[0]}
+                </p>
               )}
-
-              <div style={{ marginTop: '1.4rem' }}>
-                <div style={{ fontSize: '0.8rem', color: 'var(--gold)', fontWeight: 600, marginBottom: '0.55rem' }}>
-                  {t.characters.linksLabel}
-                </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
-                  {selected.links.map((lk) => (
-                    <a
-                      key={lk.url}
-                      href={lk.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-secondary"
-                      style={{ padding: '0.52rem 1.05rem', fontSize: '0.86rem' }}
-                    >
-                      <span>{lk.label}</span>
-                      <ExternalLink size={14} />
-                    </a>
-                  ))}
-                </div>
-              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </section>
   );
 }

@@ -1,283 +1,317 @@
-import React, { useMemo, useState } from 'react';
-import { BookOpen, ExternalLink, Gamepad2, GitBranch, Search, Sparkles, X } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown, ExternalLink, GitBranch, Search, X } from 'lucide-react';
 import gamesManifest from '../../games.json';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Games() {
   const { lang, t } = useLanguage();
-  const [query, setQuery] = useState('');
-  const [activeTag, setActiveTag] = useState('ALL');
-  const [selectedGame, setSelectedGame] = useState(null);
-
+  const base = import.meta.env.BASE_URL;
   const games = gamesManifest.games || [];
 
-  const allTags = useMemo(() => {
-    const set = new Set();
-    games.forEach((g) => (g.tags || []).forEach((tag) => set.add(tag)));
-    return ['ALL', ...Array.from(set)];
+  const [query, setQuery] = useState('');
+  const [genre, setGenre] = useState('ALL');
+  const [status, setStatus] = useState('ALL');
+  const [selectedGame, setSelectedGame] = useState(null);
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (selectedGame && !dialog.open) {
+      dialog.showModal();
+    } else if (!selectedGame && dialog.open) {
+      dialog.close();
+    }
+  }, [selectedGame]);
+
+  const genreLabel = (tag) => t.games.genreNames?.[tag] || tag;
+
+  const genreCounts = useMemo(() => {
+    const m = new Map();
+    games.forEach((g) => (g.tags || []).forEach((tag) => m.set(tag, (m.get(tag) || 0) + 1)));
+    return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }, [games]);
 
-  const filteredGames = useMemo(() => {
+  const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return games.filter((g) => {
-      if (activeTag !== 'ALL' && !(g.tags || []).includes(activeTag)) return false;
+      if (genre !== 'ALL' && !(g.tags || []).includes(genre)) return false;
+      if (status !== 'ALL' && g.status !== status) return false;
       if (!q) return true;
       const haystack = [
         g.id,
         g.repo,
-        g.title['zh-TW'],
-        g.title.en,
-        g.title.ja,
-        g.description['zh-TW'],
-        g.description.en,
-        g.description.ja,
+        g.title?.['zh-TW'],
+        g.title?.en,
+        g.title?.ja,
+        g.description?.['zh-TW'],
+        g.description?.en,
+        g.description?.ja,
         ...(g.tags || []),
+        ...(g.tags || []).map((tag) => genreLabel(tag)),
       ]
         .join(' ')
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [games, query, activeTag]);
+  }, [games, query, genre, status, lang]);
+
+  const FilterBtn = ({ active, onClick, label, count }) => (
+    <li>
+      <button type="button" className="lib-filter" aria-pressed={active} onClick={onClick}>
+        <span>{label}</span>
+        <span className="lib-count">{count}</span>
+      </button>
+    </li>
+  );
 
   return (
-    <section className="section" style={{ paddingTop: '2.2rem' }}>
-      <div className="container">
-        <div className="section-header">
-          <div className="eyebrow">{t.games.eyebrow}</div>
-          <h1 className="section-title">{t.games.title}</h1>
-          <p className="section-desc">{t.games.subtitle}</p>
-        </div>
+    <section className="library container">
+      {/* Steam Library-style Left Sidebar */}
+      <aside className="lib-sidebar" aria-label={t.games.libraryLabel}>
+        <label className="lib-search" htmlFor="games-search">
+          <Search size={15} aria-hidden="true" />
+          <input
+            id="games-search"
+            name="games-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t.games.searchPlaceholder}
+            aria-label={t.games.searchPlaceholder}
+          />
+        </label>
 
-        {/* Search & Tag Filter */}
-        <div className="toolbar">
-          <div className="search-box">
-            <Search size={17} />
-            <input
-              id="games-search"
-              name="games-search"
-              type="search"
-              className="search-input"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t.games.searchPlaceholder}
-              aria-label={t.games.searchPlaceholder}
+        <details className="lib-group" open>
+          <summary>
+            <span>{t.games.genres}</span>
+            <ChevronDown size={14} aria-hidden="true" />
+          </summary>
+          <ul role="list">
+            <FilterBtn
+              active={genre === 'ALL'}
+              onClick={() => setGenre('ALL')}
+              label={t.games.allTags}
+              count={games.length}
             />
-          </div>
-
-          <div className="filter-tabs" role="tablist" aria-label="Game Tag Filters">
-            {allTags.map((tag) => (
-              <button
+            {genreCounts.map(([tag, n]) => (
+              <FilterBtn
                 key={tag}
-                type="button"
-                role="tab"
-                aria-selected={activeTag === tag}
-                className={`filter-tab${activeTag === tag ? ' active' : ''}`}
-                onClick={() => setActiveTag(tag)}
-              >
-                {tag === 'ALL' ? t.games.allTags : tag}
-              </button>
+                active={genre === tag}
+                onClick={() => setGenre(tag)}
+                label={genreLabel(tag)}
+                count={n}
+              />
             ))}
-          </div>
-        </div>
+          </ul>
+        </details>
 
-        {/* Games Grid */}
-        {filteredGames.length === 0 ? (
-          <div className="ve-card" style={{ padding: '3rem', textAlign: 'center', color: 'var(--parchment-muted)' }}>
-            {t.games.empty}
-          </div>
+        <details className="lib-group" open>
+          <summary>
+            <span>{t.games.status}</span>
+            <ChevronDown size={14} aria-hidden="true" />
+          </summary>
+          <ul role="list">
+            {['ALL', 'live', 'upcoming'].map((s) => (
+              <FilterBtn
+                key={s}
+                active={status === s}
+                onClick={() => setStatus(s)}
+                label={
+                  s === 'ALL'
+                    ? t.games.allTags
+                    : s === 'live'
+                      ? t.games.statusLive
+                      : t.games.statusUpcoming
+                }
+                count={
+                  s === 'ALL' ? games.length : games.filter((g) => g.status === s).length
+                }
+              />
+            ))}
+          </ul>
+        </details>
+      </aside>
+
+      {/* Main Shelf */}
+      <div className="lib-main">
+        <header className="lib-head">
+          <p className="eyebrow">{t.games.eyebrow}</p>
+          <h1 className="lib-title">{t.games.title}</h1>
+          <p className="lib-meta" aria-live="polite">
+            {t.games.resultCount.replace('{n}', String(filtered.length))} · {t.games.subtitle}
+          </p>
+        </header>
+
+        {filtered.length === 0 ? (
+          <p className="lib-empty">{t.games.empty}</p>
         ) : (
-          <div className="games-grid">
-            {filteredGames.map((game, idx) => {
-              const isLive = game.status === 'live';
-              const bannerGradients = [
-                'linear-gradient(135deg, rgba(109,40,217,0.48), rgba(223,192,123,0.22))',
-                'linear-gradient(135deg, rgba(79,172,254,0.34), rgba(139,92,246,0.45))',
-                'linear-gradient(135deg, rgba(243,184,208,0.28), rgba(49,28,92,0.75))',
-                'linear-gradient(135deg, rgba(223,192,123,0.32), rgba(28,18,54,0.8))',
-              ];
+          <ul className="lib-grid" role="list">
+            {filtered.map((g) => {
+              const title = g.title[lang] || g.title['zh-TW'];
+              const live = g.status === 'live';
+              const thumbPath = g.thumbnail || g.thumb;
               return (
-                <article
-                  key={game.id}
-                  className="ve-card game-card"
-                  onClick={() => setSelectedGame(game)}
-                >
-                  <div
-                    className="game-card-banner"
-                    style={{ background: bannerGradients[idx % bannerGradients.length] }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                      <span className={`tag-pill ${isLive ? 'gold' : 'rose'}`}>
-                        <Sparkles size={12} />
-                        {isLive ? t.games.statusLive : t.games.statusUpcoming}
-                      </span>
-                      <Gamepad2 size={22} style={{ color: 'var(--gold-bright)', opacity: 0.85 }} />
-                    </div>
-
-                    <div>
-                      <div style={{ fontSize: '0.75rem', letterSpacing: '0.12em', color: 'var(--parchment-muted)', textTransform: 'uppercase' }}>
-                        {gamesManifest.org}/{game.repo}
+                <li key={g.id} className="lib-card">
+                  <figure className="lib-art">
+                    {thumbPath ? (
+                      <img
+                        src={`${base}${thumbPath}`}
+                        alt=""
+                        loading="lazy"
+                        width="1600"
+                        height="900"
+                      />
+                    ) : (
+                      <div className="lib-art-fallback" aria-hidden="true">
+                        {title}
                       </div>
-                      <h2 style={{ margin: '0.2rem 0 0', fontFamily: 'var(--font-display)', fontSize: '1.6rem', color: 'var(--parchment)', lineHeight: 1.2 }}>
-                        {game.title[lang] || game.title['zh-TW']}
-                      </h2>
-                    </div>
-                  </div>
+                    )}
+                    <span className={`wax-seal lib-seal${live ? '' : ' is-draft'}`} aria-hidden="true">
+                      <span>{live ? 'live' : 'soon'}</span>
+                    </span>
+                  </figure>
 
-                  <div className="game-card-body">
-                    <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--parchment-muted)', lineHeight: 1.65 }}>
-                      {game.description[lang] || game.description['zh-TW']}
-                    </p>
-
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-                      {(game.tags || []).map((tag) => (
-                        <span key={tag} className="tag-pill">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="game-card-footer">
+                  <div className="lib-body">
+                    <h2 className="lib-card-title">
                       <button
                         type="button"
-                        className="btn-secondary"
-                        style={{ padding: '0.48rem 0.95rem', fontSize: '0.82rem' }}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedGame(game);
-                        }}
+                        className="lib-card-trigger"
+                        onClick={() => setSelectedGame(g)}
                       >
-                        {t.games.detailsBtn}
+                        {title}
                       </button>
+                    </h2>
 
+                    <p className="lib-genres">
+                      {(g.tags || []).map((tag) => genreLabel(tag)).join(' · ')}
+                    </p>
+
+                    <p className="lib-desc">{g.description[lang] || g.description['zh-TW']}</p>
+
+                    <div className="lib-actions">
                       <a
-                        href={game.url}
+                        href={g.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-primary"
-                        style={{ padding: '0.5rem 1.05rem', fontSize: '0.82rem' }}
-                        onClick={(e) => e.stopPropagation()}
+                        className="btn-primary lib-play-btn"
                       >
-                        <span>{isLive ? t.games.openGame : t.games.upcomingBtn}</span>
-                        <ExternalLink size={14} />
+                        <span>{t.games.playInBrowser}</span>
+                        <ExternalLink size={13} aria-hidden="true" />
+                      </a>
+
+                      <a
+                        className="lib-src"
+                        href={`https://github.com/${gamesManifest.org}/${g.repo}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${t.games.viewSource}: ${title}`}
+                        title={t.games.viewSource}
+                      >
+                        <GitBranch size={14} aria-hidden="true" />
                       </a>
                     </div>
                   </div>
-                </article>
+                </li>
               );
             })}
-          </div>
+          </ul>
         )}
 
-        {/* Comics / Manga Companion Banner */}
-        <div className="ve-card" style={{ marginTop: '2.8rem', padding: '1.8rem 2rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1.2rem' }}>
-          <div style={{ maxWidth: '720px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--gold-bright)', fontWeight: 700, marginBottom: '0.4rem' }}>
-              <BookOpen size={18} />
-              <span>{t.games.comicsBannerTitle}</span>
-            </div>
-            <p style={{ margin: 0, color: 'var(--parchment-muted)', fontSize: '0.93rem' }}>
-              {t.games.comicsBannerDesc}
-            </p>
-          </div>
-          <span className="tag-pill gold">{t.home.comicsTag2}</span>
-        </div>
+        {/* Parchment Companion Note for Comics / Manga */}
+        <article className="paper lib-comics-note">
+          <p className="meta" style={{ marginBottom: '0.4rem' }}>
+            {t.home.comicsEyebrow}
+          </p>
+          <h2 className="letterpress-on-paper" style={{ fontSize: 'var(--fs-xl)', marginBottom: '0.6rem' }}>
+            {t.games.comicsBannerTitle}
+          </h2>
+          <p style={{ marginBottom: 0 }}>{t.games.comicsBannerDesc}</p>
+        </article>
       </div>
 
-      {/* Detailed Popup Modal */}
-      {selectedGame && (
-        <div className="modal-backdrop" onClick={() => setSelectedGame(null)} role="dialog" aria-modal="true">
-          <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
-            <div style={{ padding: '1.85rem', position: 'relative' }}>
-              <button
-                type="button"
-                onClick={() => setSelectedGame(null)}
-                aria-label={t.games.closeModal}
-                style={{
-                  position: 'absolute',
-                  top: '16px',
-                  right: '16px',
-                  width: '36px',
-                  height: '36px',
-                  borderRadius: '50%',
-                  border: '1px solid var(--border-filigree)',
-                  background: 'rgba(255,255,255,0.06)',
-                  color: 'var(--gold-bright)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <X size={18} />
-              </button>
+      {/* Native <dialog> Parchment Dossier Modal */}
+      <dialog
+        ref={dialogRef}
+        className="dossier-dialog"
+        aria-labelledby="game-dossier-title"
+        onClose={() => setSelectedGame(null)}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) setSelectedGame(null);
+        }}
+      >
+        {selectedGame && (
+          <div className="paper dossier-sheet">
+            <button
+              type="button"
+              className="dossier-close"
+              onClick={() => setSelectedGame(null)}
+              aria-label={t.games.closeModal}
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
 
-              <span className={`tag-pill ${selectedGame.status === 'live' ? 'gold' : 'rose'}`} style={{ marginBottom: '0.75rem' }}>
-                <Sparkles size={12} />
-                {selectedGame.status === 'live' ? t.games.statusLive : t.games.statusUpcoming}
-              </span>
+            {(selectedGame.thumbnail || selectedGame.thumb) && (
+              <img
+                src={`${base}${selectedGame.thumbnail || selectedGame.thumb}`}
+                alt=""
+                className="dossier-game-thumb"
+              />
+            )}
 
-              <h2 style={{ margin: '0 0 0.75rem', fontFamily: 'var(--font-display)', fontSize: '2.1rem', color: 'var(--gold-bright)', lineHeight: 1.2 }}>
-                {selectedGame.title[lang] || selectedGame.title['zh-TW']}
-              </h2>
+            <p className="meta" style={{ marginBottom: '0.35rem' }}>
+              {selectedGame.status === 'live' ? t.games.statusLive : t.games.statusUpcoming} ·{' '}
+              {(selectedGame.tags || []).map((tag) => genreLabel(tag)).join(' · ')}
+            </p>
 
-              <p style={{ margin: '0 0 1.25rem', color: 'var(--parchment-soft)', fontSize: '0.98rem', lineHeight: 1.75 }}>
-                {selectedGame.longDescription?.[lang] || selectedGame.description[lang] || selectedGame.description['zh-TW']}
-              </p>
+            <h2
+              id="game-dossier-title"
+              className="letterpress-on-paper"
+              style={{ marginBottom: '0.9rem' }}
+            >
+              {selectedGame.title[lang] || selectedGame.title['zh-TW']}
+            </h2>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '1.4rem' }}>
-                {(selectedGame.tags || []).map((tag) => (
-                  <span key={tag} className="tag-pill">{tag}</span>
-                ))}
+            <p className="dropcap">
+              {selectedGame.longDescription?.[lang] ||
+                selectedGame.description[lang] ||
+                selectedGame.description['zh-TW']}
+            </p>
+
+            <div className="meta" style={{ margin: '1.25rem 0 1.4rem', display: 'grid', gap: '0.35rem' }}>
+              <div>
+                <strong>{t.games.repoLabel}: </strong>
+                https://github.com/{gamesManifest.org}/{selectedGame.repo}
               </div>
-
-              <div
-                style={{
-                  padding: '1rem 1.2rem',
-                  borderRadius: '14px',
-                  background: 'rgba(12, 8, 24, 0.7)',
-                  border: '1px solid var(--border-filigree)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.55rem',
-                  fontSize: '0.86rem',
-                  marginBottom: '1.5rem',
-                }}
-              >
-                <div>
-                  <strong style={{ color: 'var(--gold)' }}>{t.games.repoLabel}: </strong>
-                  <span style={{ color: 'var(--parchment-muted)' }}>
-                    https://github.com/{gamesManifest.org}/{selectedGame.repo}
-                  </span>
-                </div>
-                <div>
-                  <strong style={{ color: 'var(--gold)' }}>{t.games.urlLabel}: </strong>
-                  <span style={{ color: 'var(--parchment-muted)' }}>{selectedGame.url}</span>
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem', justifyContent: 'flex-end' }}>
-                <a
-                  href={`https://github.com/${gamesManifest.org}/${selectedGame.repo}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary"
-                >
-                  <GitBranch size={16} />
-                  <span>GitHub</span>
-                </a>
-                <a
-                  href={selectedGame.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary"
-                >
-                  <span>{selectedGame.status === 'live' ? t.games.openGame : t.games.upcomingBtn}</span>
-                  <ExternalLink size={16} />
-                </a>
+              <div>
+                <strong>{t.games.urlLabel}: </strong>
+                {selectedGame.url}
               </div>
             </div>
+
+            <div className="hero-cta-row">
+              <a
+                href={selectedGame.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                <span>{t.games.openGame}</span>
+                <ExternalLink size={15} aria-hidden="true" />
+              </a>
+              <a
+                href={`https://github.com/${gamesManifest.org}/${selectedGame.repo}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+              >
+                <GitBranch size={15} aria-hidden="true" />
+                <span>GitHub</span>
+              </a>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, ExternalLink, Gamepad2, Sparkles, Users } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
+import gamesManifest from '../../games.json';
 import { useLanguage } from '../i18n/LanguageContext';
 import { OFFICIAL_CHANNELS } from '../i18n/translations';
 import { CHARACTERS } from '../data/characters';
@@ -11,78 +12,88 @@ export default function Home() {
   const { lang, t } = useLanguage();
   const base = import.meta.env.BASE_URL;
   const featuredCast = FEATURED_CAST_IDS.map((id) => CHARACTERS.find((c) => c.id === id)).filter(Boolean);
+  const featuredGame = (gamesManifest.games || []).find((g) => g.status === 'live') || gamesManifest.games?.[0];
+
+  const chapters = [
+    {
+      num: 'I.',
+      to: '/games',
+      title: t.home.pillarGamesTitle,
+      desc: t.home.pillarGamesDesc,
+    },
+    {
+      num: 'II.',
+      to: '/characters',
+      title: t.home.pillarCharsTitle,
+      desc: t.home.pillarCharsDesc,
+    },
+    {
+      num: 'III.',
+      to: '/about',
+      title: t.home.pillarAboutTitle,
+      desc: t.home.pillarAboutDesc,
+    },
+  ];
 
   return (
     <div>
-      {/* Hero Section */}
+      {/* Asymmetric Editorial Hero */}
       <section className="hero-section">
         <div className="container">
           <div className="hero-grid">
             <div>
-              <div className="eyebrow">{t.hero.eyebrow}</div>
-              <h1 className="hero-title">{t.hero.title}</h1>
+              <p className="eyebrow">{t.hero.eyebrow}</p>
+              <h1 className="hero-title">
+                {t.hero.titleLead}
+                <em className="display-em">{t.hero.titleEm}</em>
+                {t.hero.titleTail}
+              </h1>
               <p className="hero-subtitle">{t.hero.subtitle}</p>
 
               <div className="hero-cta-row">
-                <Link to="/characters" className="btn-primary">
-                  <Users size={17} />
-                  <span>{t.hero.ctaCharacters}</span>
+                <Link to="/games" className="btn-primary">
+                  {t.hero.ctaGames}
                 </Link>
-                <Link to="/games" className="btn-secondary">
-                  <Gamepad2 size={17} />
-                  <span>{t.hero.ctaGames}</span>
+                <Link to="/characters" className="btn-secondary">
+                  {t.hero.ctaCharacters}
                 </Link>
                 <Link to="/about" className="btn-secondary">
-                  <BookOpen size={17} />
-                  <span>{t.hero.ctaAbout}</span>
+                  {t.hero.ctaAbout}
                 </Link>
               </div>
             </div>
 
-            <div className="hero-showcase">
-              <img
-                src={`${base}images/branding/hero_cover.webp`}
-                alt="Cyber Pantheon Observatory"
-                className="hero-showcase-img"
-              />
-              <div className="hero-showcase-caption">
-                <div>
-                  <span className="tag-pill gold" style={{ marginBottom: '0.45rem' }}>
-                    <Sparkles size={12} />
-                    {t.hero.showcaseBadge}
-                  </span>
-                  <div style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--parchment)' }}>
-                    {t.hero.showcaseTitle}
-                  </div>
-                  <div style={{ fontSize: '0.84rem', color: 'var(--parchment-muted)' }}>
-                    {t.hero.showcaseDesc}
-                  </div>
+            <div className="hero-figure-wrap">
+              <p className="tategaki" lang="zh-Hant" aria-hidden="true">
+                星界萬神殿・製作委員會 <span className="tcy">2026</span>
+              </p>
+              <figure className="hero-figure">
+                <div className="hero-photo-frame">
+                  <img
+                    src={`${base}images/branding/hero_cover.webp`}
+                    alt="Cyber Pantheon Observatory"
+                    width="1280"
+                    height="800"
+                  />
                 </div>
-              </div>
+                <figcaption className="t-meta hero-figcaption">{t.hero.figCaption}</figcaption>
+              </figure>
             </div>
           </div>
 
-          {/* Core Cast Strip */}
-          <div style={{ marginTop: '2.6rem' }}>
-            <div style={{ fontSize: '0.82rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '0.8rem', fontWeight: 600 }}>
-              ✦ {t.hero.castTitle}
-            </div>
-            <div className="hero-cast-strip">
+          {/* Dramatis Personae Cast Strip */}
+          <div className="dramatis-wrap">
+            <p className="eyebrow">{t.hero.castTitle}</p>
+            <div className="dramatis-row">
               {featuredCast.map((char) => (
-                <Link key={char.id} to={`/characters?focus=${char.id}`} className="ve-card cast-mini-card">
+                <Link key={char.id} to={`/characters?focus=${char.id}`} className="dramatis-item">
                   <img
                     src={`${base}${char.image}`}
                     alt={char.name[lang] || char.name['zh-TW']}
-                    className="cast-mini-avatar"
+                    className="dramatis-portrait"
                   />
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontWeight: 700, fontSize: '0.94rem', color: 'var(--gold-bright)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {char.name[lang] || char.name['zh-TW']}
-                    </div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--parchment-muted)' }}>
-                      {char.faction[lang] || char.faction['zh-TW']}
-                    </div>
-                  </div>
+                  <span className="dramatis-name">{char.name[lang] || char.name['zh-TW']}</span>
+                  <span className="dramatis-role">{char.faction[lang] || char.faction['zh-TW']}</span>
                 </Link>
               ))}
             </div>
@@ -90,130 +101,147 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Three Pillars */}
+      {/* Featured Live Game Spotlight */}
+      {featuredGame && (
+        <section className="section">
+          <div className="container">
+            <div className="section-head">
+              <p className="eyebrow">{t.home.featuredEyebrow}</p>
+              <h2 className="section-title">{t.home.featuredTitle}</h2>
+            </div>
+
+            <div className="ve-card featured-game">
+              <figure className="featured-game-art">
+                <img
+                  src={`${base}${featuredGame.thumbnail || featuredGame.thumb}`}
+                  alt=""
+                  loading="lazy"
+                  width="1600"
+                  height="900"
+                />
+                <span className="wax-seal lib-seal" aria-hidden="true">
+                  <span>live</span>
+                </span>
+              </figure>
+
+              <div>
+                <p className="t-meta" style={{ margin: '0 0 0.4rem' }}>
+                  {(featuredGame.tags || [])
+                    .map((tag) => t.games.genreNames?.[tag] || tag)
+                    .join(' · ')}
+                </p>
+                <h3 className="t-card-title" style={{ marginBottom: '0.75rem' }}>
+                  {featuredGame.title[lang] || featuredGame.title['zh-TW']}
+                </h3>
+                <p className="t-lead" style={{ fontSize: 'var(--fs-md)', marginBottom: '1.35rem' }}>
+                  {featuredGame.description[lang] || featuredGame.description['zh-TW']}
+                </p>
+                <div className="hero-cta-row">
+                  <a
+                    href={featuredGame.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary"
+                  >
+                    <span>{t.games.playInBrowser}</span>
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                  <Link to="/games" className="btn-secondary">
+                    {t.hero.ctaGames}
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Table of Contents Pillars */}
       <section className="section">
         <div className="container">
-          <div className="section-header">
-            <div className="eyebrow">{t.home.pillarsEyebrow}</div>
+          <div className="section-head">
+            <p className="eyebrow">{t.home.pillarsEyebrow}</p>
             <h2 className="section-title">{t.home.pillarsTitle}</h2>
-            <p className="section-desc">{t.home.pillarsDesc}</p>
+            <p className="t-lead">{t.home.pillarsDesc}</p>
           </div>
 
-          <div className="grid-3">
-            <Link to="/games" className="ve-card feature-card">
-              <div className="feature-icon">
-                <Gamepad2 size={22} />
-              </div>
-              <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.55rem', color: 'var(--gold-bright)' }}>
-                {t.home.pillarGamesTitle}
-              </h3>
-              <p style={{ margin: 0, color: 'var(--parchment-muted)', fontSize: '0.94rem', flex: 1 }}>
-                {t.home.pillarGamesDesc}
-              </p>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--gold)', fontWeight: 600, fontSize: '0.9rem' }}>
-                <span>{t.home.pillarGamesLink}</span>
-                <ArrowRight size={15} />
-              </div>
-            </Link>
-
-            <Link to="/characters" className="ve-card feature-card">
-              <div className="feature-icon">
-                <Users size={22} />
-              </div>
-              <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.55rem', color: 'var(--gold-bright)' }}>
-                {t.home.pillarCharsTitle}
-              </h3>
-              <p style={{ margin: 0, color: 'var(--parchment-muted)', fontSize: '0.94rem', flex: 1 }}>
-                {t.home.pillarCharsDesc}
-              </p>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--gold)', fontWeight: 600, fontSize: '0.9rem' }}>
-                <span>{t.home.pillarCharsLink}</span>
-                <ArrowRight size={15} />
-              </div>
-            </Link>
-
-            <Link to="/about" className="ve-card feature-card">
-              <div className="feature-icon">
-                <BookOpen size={22} />
-              </div>
-              <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.55rem', color: 'var(--gold-bright)' }}>
-                {t.home.pillarAboutTitle}
-              </h3>
-              <p style={{ margin: 0, color: 'var(--parchment-muted)', fontSize: '0.94rem', flex: 1 }}>
-                {t.home.pillarAboutDesc}
-              </p>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--gold)', fontWeight: 600, fontSize: '0.9rem' }}>
-                <span>{t.home.pillarAboutLink}</span>
-                <ArrowRight size={15} />
-              </div>
-            </Link>
-          </div>
+          <ul className="toc-list">
+            {chapters.map((ch) => (
+              <li key={ch.to}>
+                <Link to={ch.to} className="toc-row">
+                  <span className="toc-num" aria-hidden="true">
+                    {ch.num}
+                  </span>
+                  <span className="toc-body">
+                    <span className="toc-title-line">
+                      <span className="toc-title">{ch.title}</span>
+                      <span className="toc-leader" aria-hidden="true" />
+                    </span>
+                    <span className="toc-desc">{ch.desc}</span>
+                  </span>
+                  <span className="toc-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* Comics / Manga & Mini-Games Teaser */}
-      <section className="section" style={{ paddingTop: '1.5rem' }}>
-        <div className="container">
-          <div className="ve-card comics-banner">
-            <div>
-              <div className="eyebrow" style={{ marginBottom: '0.5rem' }}>{t.home.comicsEyebrow}</div>
-              <h2 style={{ margin: '0 0 0.85rem', fontFamily: 'var(--font-display)', fontSize: 'clamp(1.7rem, 3vw, 2.35rem)', color: 'var(--gold-bright)', lineHeight: 1.2 }}>
-                {t.home.comicsTitle}
-              </h2>
-              <p style={{ margin: '0 0 1.35rem', color: 'var(--parchment-soft)', fontSize: '0.98rem' }}>
-                {t.home.comicsDesc}
-              </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
-                <span className="tag-pill gold">{t.home.comicsTag1}</span>
-                <span className="tag-pill">{t.home.comicsTag2}</span>
-                <span className="tag-pill rose">{t.home.comicsTag3}</span>
-              </div>
-            </div>
+      <hr className="fleuron" />
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem', alignItems: 'flex-start' }}>
-              <Link to="/about" className="btn-primary" style={{ width: '100%' }}>
-                <BookOpen size={17} />
-                <span>{t.hero.ctaAbout}</span>
-              </Link>
-              <Link to="/games" className="btn-secondary" style={{ width: '100%' }}>
-                <Gamepad2 size={17} />
-                <span>{t.hero.ctaGames}</span>
-              </Link>
+      {/* Comics / Manga Parchment Letter */}
+      <section className="section" style={{ paddingTop: 'var(--sp-4)' }}>
+        <div className="container">
+          <article className="paper comics-letter">
+            <span className="wax-seal comics-seal" aria-hidden="true">
+              <span>C.P.</span>
+            </span>
+            <p className="meta" style={{ marginBottom: '0.6rem' }}>
+              {t.home.comicsEyebrow}
+            </p>
+            <h2 className="letterpress-on-paper" style={{ marginBottom: '1rem', paddingRight: '3.5rem' }}>
+              {t.home.comicsTitle}
+            </h2>
+            <p className="dropcap">{t.home.comicsDesc}</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', margin: '1.25rem 0 1.4rem' }}>
+              <span className="tag-pill">{t.home.comicsTag1}</span>
+              <span className="tag-pill">{t.home.comicsTag2}</span>
+              <span className="tag-pill">{t.home.comicsTag3}</span>
             </div>
-          </div>
+            <Link to="/about" className="ink-link">
+              {t.home.comicsReadMore} →
+            </Link>
+          </article>
         </div>
       </section>
 
-      {/* Official Channels */}
-      <section className="section" style={{ paddingTop: '1.5rem' }}>
+      {/* Official Channels Ledger Table */}
+      <section className="section">
         <div className="container">
-          <div className="section-header">
-            <div className="eyebrow">{t.home.channelsEyebrow}</div>
+          <div className="section-head">
+            <p className="eyebrow">{t.home.channelsEyebrow}</p>
             <h2 className="section-title">{t.home.channelsTitle}</h2>
-            <p className="section-desc">{t.home.channelsDesc}</p>
+            <p className="t-lead">{t.home.channelsDesc}</p>
           </div>
 
-          <div className="channel-grid">
+          <div className="ledger-table" role="list">
             {OFFICIAL_CHANNELS.map((ch) => (
               <a
                 key={ch.id}
                 href={ch.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="channel-pill"
+                className="ledger-row"
+                role="listitem"
               >
-                <div>
-                  <div style={{ fontWeight: 700, color: 'var(--gold-bright)', fontSize: '1rem' }}>
-                    {ch.name}
-                  </div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--parchment-muted)' }}>
-                    {ch.handle}
-                  </div>
-                  <span className="tag-pill" style={{ marginTop: '0.45rem', fontSize: '0.7rem' }}>
-                    {ch.badge}
-                  </span>
-                </div>
-                <ExternalLink size={17} style={{ color: 'var(--gold)', flexShrink: 0 }} />
+                <span className="ledger-platform">{ch.name}</span>
+                <span className="ledger-handle">{ch.handle}</span>
+                <span className="ledger-badge">{ch.badge}</span>
+                <span className="ledger-arrow" aria-hidden="true">
+                  ↗
+                </span>
               </a>
             ))}
           </div>
