@@ -10,7 +10,7 @@ Live Portal: **https://cyber-pantheon-2026.github.io/homepage/**
 - **Routes**:
   - `/` — Observatory Hero, Core Cast Strip, Creative Pillars, Upcoming Comics/Manga Teaser & Official Channel Links.
   - `/games` — Searchable & tag-filterable Mini-Games showcase powered by root `games.json`, with detail modals and direct new-tab launch links.
-  - `/characters` — Categorized Character Archive (`歐美世界`, `東方域`, `Vtuber`, `Hololive`, `Meme 人物`) with curated link walls (including Urban Dictionary for Meme legends).
+  - `/characters` — Categorized Character Archive (`AI 娘`, `歐美世界`, `Vtuber`, `Hololive`, `Meme 人物`) with curated link walls (including Urban Dictionary for Meme legends).
   - `/about` — Production Committee introduction, *The Last Testament (千禧方舟與金蝶之海)* dual-layer worldview, and Video × Games × Comics roadmap.
 
 ## Local Development

@@ -30,8 +30,8 @@ export default function Characters() {
 
   const categoryLabels = {
     all: t.characters.all,
+    ai: t.characters.ai,
     western: t.characters.western,
-    eastern: t.characters.eastern,
     vtuber: t.characters.vtuber,
     hololive: t.characters.hololive,
     meme: t.characters.meme,

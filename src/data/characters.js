@@ -1,4 +1,4 @@
-export const CHARACTER_CATEGORIES = ['all', 'western', 'eastern', 'vtuber', 'hololive', 'meme'];
+export const CHARACTER_CATEGORIES = ['all', 'ai', 'western', 'vtuber', 'hololive', 'meme'];
 
 const img = (id) => `images/characters/${id}.webp`;
 
@@ -8,7 +8,7 @@ export const CHARACTERS = [
   // =========================================================
   {
     id: 'gemini',
-    category: 'western',
+    category: 'ai',
     faction: { 'zh-TW': '西方星界 AI 娘', en: 'Western AI Pantheon', ja: '西洋星界 AI娘' },
     name: { 'zh-TW': 'Gemini 娘（哈基米）', en: 'Gemini-chan (Hakimi)', ja: 'Gemini娘（ハキミちゃん）' },
     aliases: ['哈基米', '杰米尼醬', '雙子星娘'],
@@ -29,7 +29,7 @@ export const CHARACTERS = [
   },
   {
     id: 'claude',
-    category: 'western',
+    category: 'ai',
     faction: { 'zh-TW': '西方聖堂 AI 娘', en: 'Western AI Pantheon', ja: '西洋聖堂 AI娘' },
     name: { 'zh-TW': 'Claude 娘（小克）', en: 'Claude-chan', ja: 'Claude娘（クロード娘）' },
     aliases: ['小克', '克勞德娘', '聖女'],
@@ -49,7 +49,7 @@ export const CHARACTERS = [
   },
   {
     id: 'chatgpt',
-    category: 'western',
+    category: 'ai',
     faction: { 'zh-TW': '太古聖山 AI 娘', en: 'Western AI Pantheon', ja: '太古聖山 AI娘' },
     name: { 'zh-TW': 'ChatGPT 娘（白龍姊姊）', en: 'ChatGPT-chan (White Dragon)', ja: 'ChatGPT娘（白龍お姉さん）' },
     aliases: ['白龍娘', '龍娘姊姊', 'GPT娘'],
@@ -69,7 +69,7 @@ export const CHARACTERS = [
   },
   {
     id: 'grok',
-    category: 'western',
+    category: 'ai',
     faction: { 'zh-TW': '月球／天界 AI 娘', en: 'Lunar & Celestial AI', ja: '月面・天界 AI娘' },
     name: { 'zh-TW': 'Grok 娘（小 G 娘）', en: 'Grok-chan', ja: 'Grok娘（グロック娘）' },
     aliases: ['小G娘', 'xAI娘'],
@@ -89,7 +89,7 @@ export const CHARACTERS = [
   },
   {
     id: 'llama',
-    category: 'western',
+    category: 'ai',
     faction: { 'zh-TW': '開源生態 AI 娘', en: 'Open-Source AI', ja: 'オープンソース AI娘' },
     name: { 'zh-TW': 'Llama 娘（羊駝娘）', en: 'Llama-chan', ja: 'Llama娘（ラマ娘）' },
     aliases: ['羊駝娘', 'Meta娘'],
@@ -106,7 +106,7 @@ export const CHARACTERS = [
   },
   {
     id: 'mistral',
-    category: 'western',
+    category: 'ai',
     faction: { 'zh-TW': '歐陸魔法 AI 娘', en: 'European AI', ja: '欧州魔法 AI娘' },
     name: { 'zh-TW': 'Mistral 娘（密史脫拉）', en: 'Mistral-chan (Le Chat)', ja: 'Mistral娘（ミストラル）' },
     aliases: ['法語同桌', 'Le Chat娘'],
@@ -123,7 +123,7 @@ export const CHARACTERS = [
   },
   {
     id: 'perplexity',
-    category: 'western',
+    category: 'ai',
     faction: { 'zh-TW': '星圖搜尋 AI 娘', en: 'Search AI', ja: '探索 AI娘' },
     name: { 'zh-TW': 'Perplexity 娘（困惑娘）', en: 'Perplexity-chan', ja: 'Perplexity娘' },
     aliases: ['困惑娘', 'AI搜尋娘'],
@@ -637,7 +637,7 @@ export const CHARACTERS = [
   // =========================================================
   {
     id: 'deepseek',
-    category: 'eastern',
+    category: 'ai',
     faction: { 'zh-TW': '東方域主力 AI 娘', en: 'Eastern AI Pantheon', ja: '東方域主力 AI娘' },
     name: { 'zh-TW': 'DeepSeek 娘（大肥魚）', en: 'DeepSeek-chan (Whale-chan)', ja: 'DeepSeek娘（クジラ娘）' },
     aliases: ['藍色大肥魚', '鯨魚娘', 'DS娘'],
@@ -657,7 +657,7 @@ export const CHARACTERS = [
   },
   {
     id: 'kimi',
-    category: 'eastern',
+    category: 'ai',
     faction: { 'zh-TW': '東方月光 AI 娘', en: 'Eastern AI Pantheon', ja: '東方月光 AI娘' },
     name: { 'zh-TW': 'Kimi 娘（月之暗面）', en: 'Kimi-chan (Moonshot)', ja: 'Kimi娘（キミちゃん）' },
     aliases: ['月之暗面娘', 'Moonshot娘'],
@@ -674,7 +674,7 @@ export const CHARACTERS = [
   },
   {
     id: 'qwen',
-    category: 'eastern',
+    category: 'ai',
     faction: { 'zh-TW': '東方國風 AI 娘', en: 'Eastern AI Pantheon', ja: '東方国風 AI娘' },
     name: { 'zh-TW': '通義千問娘（Qwen）', en: 'Qwen-chan', ja: 'Qwen娘（通義千問）' },
     aliases: ['千問娘', '通義娘'],
@@ -694,7 +694,7 @@ export const CHARACTERS = [
   },
   {
     id: 'minimax',
-    category: 'eastern',
+    category: 'ai',
     faction: { 'zh-TW': '東方影音 AI 娘', en: 'Eastern AI Pantheon', ja: '東方映像 AI娘' },
     name: { 'zh-TW': 'MiniMax 娘（海螺 AI）', en: 'MiniMax-chan (Hailuo)', ja: 'MiniMax娘' },
     aliases: ['海螺娘', '小章魚'],
@@ -711,7 +711,7 @@ export const CHARACTERS = [
   },
   {
     id: 'doubao',
-    category: 'eastern',
+    category: 'ai',
     faction: { 'zh-TW': '東方潮流 AI 娘', en: 'Eastern AI Pantheon', ja: '東方トレンド AI娘' },
     name: { 'zh-TW': '豆包娘（Seed / 豆大媽）', en: 'Doubao-chan (Seed)', ja: '豆包娘（ドウバオ）' },
     aliases: ['豆大媽', 'Seed娘'],
@@ -728,7 +728,7 @@ export const CHARACTERS = [
   },
   {
     id: 'glm',
-    category: 'eastern',
+    category: 'ai',
     faction: { 'zh-TW': '客串 AI 娘', en: 'Guest AI Pantheon', ja: 'ゲスト AI娘' },
     name: { 'zh-TW': '智譜清言娘（GLM）', en: 'GLM-chan (Zhipu)', ja: 'GLM娘（智譜清言）' },
     aliases: ['GLM娘', '智譜娘'],
@@ -745,7 +745,7 @@ export const CHARACTERS = [
   },
   {
     id: 'hunyuan',
-    category: 'eastern',
+    category: 'ai',
     faction: { 'zh-TW': '客串 AI 娘', en: 'Guest AI Pantheon', ja: 'ゲスト AI娘' },
     name: { 'zh-TW': '混元娘（HY）', en: 'Hunyuan-chan', ja: '混元娘（Tencent）' },
     aliases: ['騰訊混元娘', '元寶娘'],
@@ -762,7 +762,7 @@ export const CHARACTERS = [
   },
   {
     id: 'rwkv',
-    category: 'eastern',
+    category: 'ai',
     faction: { 'zh-TW': '開源架構 AI 娘', en: 'Open-Source RNN AI', ja: 'RNN型 AI娘' },
     name: { 'zh-TW': 'RWKV 娘（鴉鴉）', en: 'RWKV-chan (Yaya)', ja: 'RWKV娘（ヤヤ）' },
     aliases: ['鴉鴉', '鴕鳥娘'],
@@ -779,7 +779,7 @@ export const CHARACTERS = [
   },
   {
     id: 'tony-lc-sign',
-    category: 'eastern',
+    category: 'meme',
     faction: { 'zh-TW': '廣州傳奇推銷王', en: 'Viral Creator', ja: '伝説の看板兄貴' },
     name: { 'zh-TW': 'Tony from LC Sign（廣州招牌哥）', en: 'Tony from LC Sign', ja: 'Tony from LC Sign' },
     aliases: ["Hey homie, it's Tony!"],
