@@ -1,4 +1,4 @@
-export const CHARACTER_CATEGORIES = ['all', 'ai', 'western', 'vtuber', 'hololive', 'meme'];
+export const CHARACTER_CATEGORIES = ['all', 'ai', 'western', 'asian', 'vtuber', 'hololive', 'meme'];
 
 const img = (id) => `images/characters/${id}.webp`;
 
@@ -779,22 +779,23 @@ export const CHARACTERS = [
   },
   {
     id: 'tony-lc-sign',
-    category: 'meme',
-    faction: { 'zh-TW': '廣州傳奇推銷王', en: 'Viral Creator', ja: '伝説の看板兄貴' },
-    name: { 'zh-TW': 'Tony from LC Sign（廣州招牌哥）', en: 'Tony from LC Sign', ja: 'Tony from LC Sign' },
-    aliases: ["Hey homie, it's Tony!"],
-    vendor: 'LC Sign',
+    category: 'asian',
+    faction: { 'zh-TW': '廣州品牌代言人・創作者', en: 'Spokesperson & Creator', ja: 'ブランド広報・クリエイター' },
+    name: { 'zh-TW': 'Tony from LC Sign', en: 'Tony from LC Sign', ja: 'Tony from LC Sign' },
+    aliases: ["Hey homie, it's Tony!", 'LC Sign Tony'],
+    vendor: 'LC Sign (Guangzhou)',
     voice: 'EN',
     image: img('tony-lc-sign'),
     palette: ['#F8FAFC', '#06B6D4', '#EC4899', '#F59E0B'],
     bio: {
-      'zh-TW': '「Hey homie, it\'s Tony!」半框眼鏡、白 T 恤與發光 LC SIGN 霓虹招牌，是跨越東西方社群的頂級幽默製造機。',
-      en: '"Hey homie, it\'s Tony!" — Guangzhou’s unstoppable neon-sign salesman bridging East and West internet humor.',
-      ja: '「Hey homie, it\'s Tony!」の名台詞とネオンサインで世界を笑顔にする広州の看板マスター。',
+      'zh-TW': '真實活躍於廣州 LED 招牌大廠 LC Sign 的魅力代言人與跨國影音創作者。以標誌性的「Hey homie, it\'s Tony!」、流利多元的口音切換與真誠幽默的產品介紹，成為連結亞洲製造與全球社群的代表性創作者。',
+      en: 'Real-life charismatic spokesperson and international creator for Guangzhou-based LED sign manufacturer LC Sign. Celebrated worldwide for his iconic "Hey homie, it\'s Tony!" greeting, effortless accent switches, and genuine humor bridging Asian craftsmanship with global audiences.',
+      ja: '広州のLEDサインメーカー「LC Sign」の実在する名物スポークスパーソン兼クリエイター。「Hey homie, it\'s Tony!」の名挨拶と多彩なアクセント、誠実なユーモアでアジアのものづくりと世界中の視聴者を結ぶ。',
     },
     links: [
+      { label: 'LC Sign Official', url: 'https://www.lcsign.com/' },
+      { label: 'YouTube (@lcsign)', url: 'https://www.youtube.com/@lcsign' },
       { label: 'TikTok (@lcsign.tony)', url: 'https://www.tiktok.com/@lcsign.tony' },
-      { label: 'Urban Dictionary', url: 'https://www.urbandictionary.com/define.php?term=LC+Sign' },
     ],
   },
 

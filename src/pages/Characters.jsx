@@ -43,6 +43,7 @@ export default function Characters() {
     all: t.characters.all,
     ai: t.characters.ai,
     western: t.characters.western,
+    asian: t.characters.asian,
     vtuber: t.characters.vtuber,
     hololive: t.characters.hololive,
     meme: t.characters.meme,
