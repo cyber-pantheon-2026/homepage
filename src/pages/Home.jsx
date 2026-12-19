@@ -78,9 +78,9 @@ export default function Home() {
                 <div className="hero-photo-frame">
                   <img
                     src={`${base}images/branding/hero_cover.webp`}
-                    alt="Cyber Pantheon Observatory"
-                    width="1280"
-                    height="800"
+                    alt="Cyber Pantheon Night Palace — 7-Character Cast"
+                    width="1600"
+                    height="900"
                   />
                 </div>
                 <figcaption className="t-meta hero-figcaption">{t.hero.figCaption}</figcaption>
