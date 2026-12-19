@@ -152,6 +152,7 @@ export const translations = {
       closeModal: '關閉視窗',
       genreNames: {
         Action: '動作遊戲',
+        Shooter: '彈幕射擊',
         Survival: '生存遊戲',
         RPG: '角色扮演',
         Strategy: '策略解謎',
@@ -362,6 +363,7 @@ export const translations = {
       closeModal: 'Close',
       genreNames: {
         Action: 'Action',
+        Shooter: 'Shooter',
         Survival: 'Survival',
         RPG: 'RPG',
         Strategy: 'Strategy',
@@ -572,6 +574,7 @@ export const translations = {
       closeModal: '閉じる',
       genreNames: {
         Action: 'アクション',
+        Shooter: 'シューティング',
         Survival: 'サバイバル',
         RPG: 'RPG',
         Strategy: 'ストラテジー',

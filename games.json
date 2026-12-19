@@ -25,6 +25,31 @@
       "tags": ["Action"],
       "status": "live",
       "cloneable": true
+    },
+    {
+      "id": "pantheon-danmaku",
+      "repo": "pantheon-danmaku",
+      "clone_url": "https://github.com/cyber-pantheon-2026/pantheon-danmaku.git",
+      "url": "https://cyber-pantheon-2026.github.io/pantheon-danmaku/",
+      "thumbnail": "images/games/pantheon-danmaku-thumb.webp",
+      "title": {
+        "zh-TW": "拯救 DeepSeek 公主！",
+        "en": "Rescue Princess DeepSeek!",
+        "ja": "DeepSeek姫を救え！"
+      },
+      "description": {
+        "zh-TW": "5 關卡東方風格彈幕射擊，擊敗黃仁勳、祖克柏、馬斯克、Sam Altman、Dario Amodei 五位 AI 企業領袖救出被囚禁的 DeepSeek 公主；支援 4 種難度、哈基米／白龍姊姊／小克雙機體型態與 PixiJS v8 WebGPU 同屏 5,000 彈幕 60 FPS。",
+        "en": "5-stage Touhou-style bullet hell across AI CEO towers; defeat 5 tech leaders to rescue Princess DeepSeek with 4 difficulties, Gemini-chan, ChatGPT-chan, and Claude-chan A/B shot types, and PixiJS v8 WebGPU rendering 5,000 bullets at 60 FPS.",
+        "ja": "5ステージ構成の東方風弾幕シューティング。5人のAI企業CEOを倒してDeepSeek姫を救出！4段階の難易度、ハキミ・白龍お姉さん・クロード娘のA/B機体タイプ、PixiJS v8 WebGPUによる5,000弾幕60 FPS描画に対応。"
+      },
+      "longDescription": {
+        "zh-TW": "《拯救 DeepSeek 公主！》是星界萬神殿打造的 5 關卡正統東方風格彈幕射擊遊戲。穿越五座 AI 企業巨塔，正面迎戰黃仁勳、馬克・祖克柏、馬斯克、Sam Altman 與 Dario Amodei 五大關卡首領與華麗符卡彈幕，救出被囚禁在塔頂的 DeepSeek 公主！內建 4 種難度階梯、哈基米、白龍姊姊、小克三名自機與 A/B 雙機體射擊型態，並採用 PixiJS v8 WebGPU 引擎實現同屏 5,000 顆彈幕穩定 60 FPS 流暢演出。",
+        "en": "Rescue Princess DeepSeek! is Cyber Pantheon's 5-stage Touhou-style vertical bullet-hell shooter. Ascend five AI corporate towers and overcome spell-card barrages from Jensen Huang, Mark Zuckerberg, Elon Musk, Sam Altman, and Dario Amodei to rescue Princess DeepSeek. Features 4 difficulty tiers, 3 playable heroines—Gemini-chan, ChatGPT-chan, and Claude-chan—each with A and B shot types, powered by PixiJS v8 WebGPU at 5,000 simultaneous bullets and locked 60 FPS.",
+        "ja": "『DeepSeek姫を救え！』は電脳万神殿が贈る全5ステージの本格東方風縦スクロール弾幕シューティングです。ジェンスン・フアン、マーク・ザッカーバーグ、イーロン・マスク、サム・アルトマン、ダリオ・アモデイの5大CEOが放つスペルカード弾幕を突破し、囚われたDeepSeek姫を救い出せ！4段階の難易度、ハキミ・白龍お姉さん・クロード娘の3自機×A/Bショットタイプに加え、PixiJS v8 WebGPUにより同画面5,000弾60 FPSの滑らかな弾幕表現を実現しています。"
+      },
+      "tags": ["Shooter"],
+      "status": "live",
+      "cloneable": true
     }
   ]
 }
