@@ -169,7 +169,7 @@ export default function Plugins() {
         }}
       >
         {lightbox && (
-          <div className="paper dossier-sheet">
+          <div className="paper plugin-lightbox-sheet">
             <button
               type="button"
               className="dossier-close"
@@ -178,10 +178,16 @@ export default function Plugins() {
             >
               <X size={18} aria-hidden="true" />
             </button>
-            <h2 id="plugin-lightbox-title" className="letterpress-on-paper" style={{ fontSize: 'var(--fs-xl)', marginBottom: '1rem' }}>
+            <h2
+              id="plugin-lightbox-title"
+              className="letterpress-on-paper"
+              style={{ fontSize: 'var(--fs-xl)', margin: '0 0 0.85rem', alignSelf: 'flex-start', paddingRight: '2.5rem' }}
+            >
               {lightbox.title}
             </h2>
-            <img src={lightbox.src} alt={lightbox.title} className="plugin-lightbox-img" />
+            <div className="plugin-lightbox-stage">
+              <img src={lightbox.src} alt={lightbox.title} className="plugin-lightbox-img" />
+            </div>
           </div>
         )}
       </dialog>
