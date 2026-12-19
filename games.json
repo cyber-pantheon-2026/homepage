@@ -13,14 +13,14 @@
         "ja": "パンテオン・サバイバーズ"
       },
       "description": {
-        "zh-TW": "《吸血鬼倖存者》風格的 Roguelike 彈幕動作原型！首發可操作 Gemini、ChatGPT、Claude、DeepSeek 四位核心角色，挑戰 5 大關卡與無盡模式，並支援金幣天賦商店與 Google Drive 雲端存檔。",
-        "en": "A Vampire Survivors-style roguelike action game featuring 4 launch playable characters (Gemini, ChatGPT, Claude, DeepSeek), 5 stages plus Endless Mode, Gold & Talent Shop meta-upgrades, and LocalStorage + Google Drive Cloud Save.",
-        "ja": "『Vampire Survivors』風のローグライク弾幕アクション！初期実装の4キャラクター（Gemini・ChatGPT・Claude・DeepSeek）を操作し、全5ステージ＋エンドレスモード、ゴールド＆タレントショップ強化、Google Driveクラウドセーブに対応。"
+        "zh-TW": "《吸血鬼倖存者》風格的 Roguelike 彈幕動作原型！首發可操作哈基米、白龍姊姊、小克、大肥魚四位核心角色，挑戰 5 大關卡與無盡模式，並支援金幣天賦商店與 Google Drive 雲端存檔。",
+        "en": "A Vampire Survivors-style roguelike action game featuring 4 launch playable characters: Gemini-chan, ChatGPT-chan, Claude-chan, and DeepSeek-chan, 5 stages plus Endless Mode, Gold & Talent Shop meta-upgrades, and LocalStorage plus Google Drive Cloud Save.",
+        "ja": "『Vampire Survivors』風のローグライク弾幕アクション！初期実装のハキミ、白龍お姉さん、クロード娘、クジラ娘を操作し、全5ステージとエンドレスモード、ゴールド＆タレントショップ強化、Google Driveクラウドセーブに対応。"
       },
       "longDescription": {
-        "zh-TW": "《星界萬神殿：倖存者（Pantheon Survivors）》是 Cyber Pantheon 首款正式上線的《吸血鬼倖存者》風格 Roguelike 動作原型遊戲。首發收錄 4 位可操作角色——Gemini（哈基米）、ChatGPT（白龍姊姊）、Claude（小克）與 DeepSeek（大肥魚），並採用可擴充角色架構以迎接未來更多萬神殿陣容。遊戲內建 5 大主題關卡與無盡模式（Endless Mode）、金幣與天賦商店永久成長系統，以及 LocalStorage 本機存檔搭配 Google Drive 雲端同步存檔，打開瀏覽器即可隨時開戰！",
-        "en": "Pantheon Survivors is Cyber Pantheon's flagship Vampire Survivors-style roguelike action prototype. Launch with 4 distinct playable characters—Gemini, ChatGPT, Claude, and DeepSeek—built on an extensible roster architecture ready for future Pantheon cast additions. Battle across 5 handcrafted stages plus Endless Mode, unlock permanent progression in the Gold & Talent Shop, and carry your progress anywhere with LocalStorage plus Google Drive Cloud Save.",
-        "ja": "『パンテオン・サバイバーズ（Pantheon Survivors）』は、Cyber Pantheon初の本格『Vampire Survivors』風ローグライク・アクションプロトタイプです。初期プレイアブルとして Gemini・ChatGPT・Claude・DeepSeek の4名を実装し、今後の新キャラクター追加にも対応した拡張ロスター設計を採用。全5ステージ＋エンドレスモード、ゴールド＆タレントショップによる恒久強化、さらにLocalStorageとGoogle Driveクラウドセーブを備え、ブラウザからすぐに出撃できます。"
+        "zh-TW": "《星界萬神殿：倖存者》是星界萬神殿首款正式上線的《吸血鬼倖存者》風格 Roguelike 動作原型遊戲。首發收錄 4 位可操作角色——哈基米、白龍姊姊、小克與大肥魚，並採用可擴充角色架構以迎接未來更多萬神殿陣容。遊戲內建 5 大主題關卡與無盡模式、金幣與天賦商店永久成長系統，以及本機存檔搭配 Google Drive 雲端同步存檔，打開瀏覽器即可隨時開戰！",
+        "en": "Pantheon Survivors is Cyber Pantheon's flagship Vampire Survivors-style roguelike action prototype. Launch with 4 distinct playable characters—Gemini-chan, ChatGPT-chan, Claude-chan, and DeepSeek-chan—built on an extensible roster architecture ready for future Pantheon cast additions. Battle across 5 handcrafted stages plus Endless Mode, unlock permanent progression in the Gold & Talent Shop, and carry your progress anywhere with LocalStorage plus Google Drive Cloud Save.",
+        "ja": "『パンテオン・サバイバーズ』は、電脳万神殿初の本格『Vampire Survivors』風ローグライク・アクションプロトタイプです。初期プレイアブルとしてハキミ、白龍お姉さん、クロード娘、クジラ娘の4名を実装し、今後の新キャラクター追加にも対応した拡張ロスター設計を採用。全5ステージとエンドレスモード、ゴールド＆タレントショップによる恒久強化、さらにLocalStorageとGoogle Driveクラウドセーブを備え、ブラウザからすぐに出撃できます。"
       },
       "tags": ["Action"],
       "status": "live",

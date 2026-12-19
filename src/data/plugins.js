@@ -25,11 +25,11 @@ export const PLUGINS = [
     highlights: {
       'zh-TW': [
         '即時 Subagent 像素動畫與多房間平面圖模擬',
-        '雙層 Token 遙測統計彈窗（零額外 Token 消耗）',
+        '雙層 Token 遙測統計彈窗，零額外 Token 消耗',
         '一鍵直達 Jump-to-Chat 對話跳轉',
         '可自訂編輯房間副標與部門說明',
-        '長按切換多工作區（Press-Hold Workspace Switcher）',
-        '完整支援 繁體中文 / EN / 日本語 三語介面',
+        '長按切換多工作區',
+        '完整支援繁體中文、英文、日文三語介面',
       ],
       en: [
         'Live subagent pixel animations across multi-room floorplans',
@@ -73,16 +73,16 @@ export const PLUGINS = [
     },
     summary: {
       'zh-TW':
-        '讓哈基米（Gemini）、小克（Claude）與白龍姊姊（ChatGPT）進駐你的 IDE 側邊欄！內建透明去背動漫立繪、星光粒子互動、摸摸頭與餵食小魚乾系統，並支援自動同步朗讀 AI 回覆語音。',
+        '讓哈基米、小克與白龍姊姊進駐你的 IDE 側邊欄！內建透明去背動漫立繪、星光粒子互動、摸摸頭與餵食小魚乾系統，並支援自動同步朗讀 AI 回覆語音。',
       en: 'Bring Hajimi (Gemini), Claude-chan, and Dragon-chan (ChatGPT) into your IDE sidebar as interactive anime desktop pets—complete with transparent anime sprites, particle effects, headpat interactions, and EN / Traditional Chinese / Japanese voice reading.',
-      ja: 'ハキミ（Gemini）、クロード娘（Claude）、白龍お姉さん（ChatGPT）がIDEサイドバーに常駐！透過アニメ立ち絵、パーティクル演出、なでなで交流、そしてEN・繁體中文・日本語の音声読み上げに対応。',
+      ja: 'ハキミ、クロード娘、白龍お姉さんがIDEサイドバーに常駐！透過アニメ立ち絵、パーティクル演出、なでなで交流、そして三言語音声読み上げに対応。',
     },
     highlights: {
       'zh-TW': [
-        '收錄哈基米（Gemini）、小克（Claude）、白龍姊姊（ChatGPT）三位互動夥伴',
+        '收錄哈基米、小克、白龍姊姊三位互動夥伴',
         '高精細透明去背二次元立繪與星塵粒子特效',
         '摸摸頭、小魚乾、逗貓棒與即時好感度養成',
-        'Prompt Reply 語音朗讀器，支援 EN / 繁體中文 / 日本語 聲線',
+        '回覆語音朗讀器，支援英文、繁體中文、日文聲線',
       ],
       en: [
         'Features Hajimi (Gemini), Claude-chan, and Dragon-chan (ChatGPT)',
@@ -91,7 +91,7 @@ export const PLUGINS = [
         'Built-in Prompt Reply Voice Reader supporting EN / ZH-TW / JA voices',
       ],
       ja: [
-        'ハキミ（Gemini）・クロード娘・白龍お姉さんの3キャラを収録',
+        'ハキミ・クロード娘・白龍お姉さんの3キャラを収録',
         '高精細な透過アニメ立ち絵＆星屑パーティクル演出',
         'なでなで・煮干し・猫じゃらしで絆を深める育成システム',
         'EN / 繁體中文 / 日本語ボイス対応の応答読み上げリーダー',

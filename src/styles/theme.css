@@ -1528,19 +1528,66 @@ dialog.dossier-dialog {
   padding: 0;
   border: 0;
   background: transparent;
-  width: min(720px, calc(100vw - 2rem));
-  max-height: 90vh;
-  overflow: visible;
+  width: min(760px, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  max-height: 88vh;
+  overflow: hidden;
   color: var(--ink-text);
 }
 
 dialog.dossier-dialog::backdrop {
-  background: rgba(8, 6, 12, 0.82);
+  background: rgba(8, 6, 12, 0.84);
 }
 
-.dossier-sheet {
-  max-height: 88vh;
+.dossier-frame {
+  display: flex;
+  flex-direction: column;
+  max-height: 86vh;
+  overflow: hidden;
+  padding: 0;
+}
+
+.dossier-frame::before {
+  transform: none;
+  inset: 0;
+}
+
+.dossier-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 0.85rem clamp(var(--sp-4), 4vw, var(--sp-6));
+  border-bottom: 1px solid rgba(158, 122, 60, 0.38);
+  flex-shrink: 0;
+}
+
+.dossier-close-inline {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: var(--radius-1);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--brass-500);
+  color: var(--ink-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color var(--dur-1), color var(--dur-1);
+}
+
+.dossier-close-inline:hover {
+  background: rgba(91, 70, 49, 0.14);
+  color: var(--ink-blue);
+}
+
+.dossier-scroll {
   overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--sp-5) clamp(var(--sp-4), 4vw, var(--sp-6)) var(--sp-6);
+  scrollbar-width: thin;
+  scrollbar-color: var(--brass-500) transparent;
 }
 
 .dossier-close {
@@ -1567,16 +1614,26 @@ dialog.dossier-dialog::backdrop {
 
 .dossier-grid {
   display: grid;
-  grid-template-columns: 170px 1fr auto;
-  gap: var(--sp-5);
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--sp-6);
   align-items: start;
 }
 
+.dossier-portrait-col,
+.dossier-info-col {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .dossier-portrait-frame {
-  width: 170px;
-  height: 210px;
+  width: 100%;
+  height: 270px;
   border-radius: var(--radius-1);
-  background: var(--ink-900);
+  background: radial-gradient(
+    120% 80% at 50% 100%,
+    color-mix(in srgb, var(--char-accent, #24395a) 26%, var(--ink-900)),
+    var(--ink-950) 75%
+  );
   box-shadow: var(--rule-double), var(--shadow-1);
   display: flex;
   align-items: center;
@@ -1588,11 +1645,61 @@ dialog.dossier-dialog::backdrop {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 0.45rem;
+  padding: 0.55rem;
+}
+
+.dossier-palette-box {
+  margin-top: var(--sp-4);
+}
+
+.dossier-swatch-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.dossier-swatch-pill {
+  font-size: 0.72rem;
+  min-height: 24px;
+  padding: 0.15rem 0.45rem;
+}
+
+.dossier-aliases {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.dossier-divider {
+  border: 0;
+  height: 1px;
+  background: rgba(158, 122, 60, 0.42);
+  margin: 0 0 var(--sp-4);
+}
+
+.dossier-bio-text {
+  margin: 0 0 var(--sp-5);
+  line-height: 1.85;
+}
+
+.dossier-links-block {
+  padding-top: var(--sp-4);
+  border-top: 1px solid rgba(158, 122, 60, 0.32);
+}
+
+.dossier-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dossier-link-btn {
+  padding: 0.45rem 0.9rem;
+  font-size: var(--fs-xs);
 }
 
 .dossier-game-thumb {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: var(--radius-1);

@@ -241,73 +241,76 @@ export default function Games() {
         }}
       >
         {selectedGame && (
-          <div className="paper dossier-sheet">
-            <button
-              type="button"
-              className="dossier-close"
-              onClick={() => setSelectedGame(null)}
-              aria-label={t.games.closeModal}
-            >
-              <X size={18} aria-hidden="true" />
-            </button>
-
-            {(selectedGame.thumbnail || selectedGame.thumb) && (
-              <img
-                src={`${base}${selectedGame.thumbnail || selectedGame.thumb}`}
-                alt=""
-                className="dossier-game-thumb"
-              />
-            )}
-
-            <p className="meta" style={{ marginBottom: '0.35rem' }}>
-              {selectedGame.status === 'live' ? t.games.statusLive : t.games.statusUpcoming} ·{' '}
-              {(selectedGame.tags || []).map((tag) => genreLabel(tag)).join(' · ')}
-            </p>
-
-            <h2
-              id="game-dossier-title"
-              className="letterpress-on-paper"
-              style={{ marginBottom: '0.9rem' }}
-            >
-              {selectedGame.title[lang] || selectedGame.title['zh-TW']}
-            </h2>
-
-            <p className="dropcap">
-              {selectedGame.longDescription?.[lang] ||
-                selectedGame.description[lang] ||
-                selectedGame.description['zh-TW']}
-            </p>
-
-            <div className="meta" style={{ margin: '1.25rem 0 1.4rem', display: 'grid', gap: '0.35rem' }}>
-              <div>
-                <strong>{t.games.repoLabel}: </strong>
-                https://github.com/{gamesManifest.org}/{selectedGame.repo}
-              </div>
-              <div>
-                <strong>{t.games.urlLabel}: </strong>
-                {selectedGame.url}
-              </div>
+          <div className="paper dossier-frame">
+            <div className="dossier-topbar">
+              <span className="meta">
+                {selectedGame.status === 'live' ? t.games.statusLive : t.games.statusUpcoming} ·{' '}
+                {(selectedGame.tags || []).map((tag) => genreLabel(tag)).join(' · ')}
+              </span>
+              <button
+                type="button"
+                className="dossier-close-inline"
+                onClick={() => setSelectedGame(null)}
+                aria-label={t.games.closeModal}
+              >
+                <X size={17} aria-hidden="true" />
+              </button>
             </div>
 
-            <div className="hero-cta-row">
-              <a
-                href={selectedGame.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
+            <div className="dossier-scroll">
+              {(selectedGame.thumbnail || selectedGame.thumb) && (
+                <img
+                  src={`${base}${selectedGame.thumbnail || selectedGame.thumb}`}
+                  alt=""
+                  className="dossier-game-thumb"
+                />
+              )}
+
+              <h2
+                id="game-dossier-title"
+                className="letterpress-on-paper"
+                style={{ marginBottom: '0.9rem' }}
               >
-                <span>{t.games.openGame}</span>
-                <ExternalLink size={15} aria-hidden="true" />
-              </a>
-              <a
-                href={`https://github.com/${gamesManifest.org}/${selectedGame.repo}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary"
-              >
-                <GitBranch size={15} aria-hidden="true" />
-                <span>GitHub</span>
-              </a>
+                {selectedGame.title[lang] || selectedGame.title['zh-TW']}
+              </h2>
+
+              <p className="dropcap">
+                {selectedGame.longDescription?.[lang] ||
+                  selectedGame.description[lang] ||
+                  selectedGame.description['zh-TW']}
+              </p>
+
+              <div className="meta dossier-aliases" style={{ margin: '1.25rem 0 1.4rem', display: 'grid', gap: '0.35rem' }}>
+                <div>
+                  <strong>{t.games.repoLabel}: </strong>
+                  https://github.com/{gamesManifest.org}/{selectedGame.repo}
+                </div>
+                <div>
+                  <strong>{t.games.urlLabel}: </strong>
+                  {selectedGame.url}
+                </div>
+              </div>
+
+              <div className="hero-cta-row">
+                <a
+                  href={selectedGame.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                >
+                  <span>{t.games.openGame}</span>
+                  <ExternalLink size={15} aria-hidden="true" />
+                </a>
+                <a
+                  href={`https://github.com/${gamesManifest.org}/${selectedGame.repo}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
+                  <GitBranch size={15} aria-hidden="true" />
+                  <span>GitHub</span>
+                </a>
+              </div>
             </div>
           </div>
         )}

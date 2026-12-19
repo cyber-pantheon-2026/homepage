@@ -245,100 +245,108 @@ export default function Characters() {
         }}
       >
         {selected && (
-          <div className="paper dossier-sheet">
-            <button
-              type="button"
-              className="dossier-close"
-              onClick={closeModal}
-              aria-label={t.characters.closeModal}
-            >
-              <X size={18} aria-hidden="true" />
-            </button>
+          <div className="paper dossier-frame">
+            <div className="dossier-topbar">
+              <span className="meta">
+                {t.characters.dossierHeader} · {categoryLabels[selected.category]}
+              </span>
+              <button
+                type="button"
+                className="dossier-close-inline"
+                onClick={closeModal}
+                aria-label={t.characters.closeModal}
+              >
+                <X size={17} aria-hidden="true" />
+              </button>
+            </div>
 
-            <div className="dossier-grid">
-              <div className="dossier-portrait-frame">
-                {selected.image ? (
-                  <img
-                    src={`${base}${selected.image}`}
-                    alt={selected.name[lang] || selected.name['zh-TW']}
-                  />
-                ) : (
-                  <div className="wax-seal" style={{ '--s': '5.5rem' }} aria-hidden="true">
-                    <span>{getSealGlyph(selected)}</span>
+            <div className="dossier-scroll">
+              <div className="dossier-grid">
+                <div className="dossier-portrait-col">
+                  <div
+                    className="dossier-portrait-frame"
+                    style={{ '--char-accent': selected.palette?.[0] || '#24395a' }}
+                  >
+                    {selected.image ? (
+                      <img
+                        src={`${base}${selected.image}`}
+                        alt={selected.name[lang] || selected.name['zh-TW']}
+                      />
+                    ) : (
+                      <div className="wax-seal" style={{ '--s': '5.5rem' }} aria-hidden="true">
+                        <span>{getSealGlyph(selected)}</span>
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
 
-              <div>
-                <p className="meta" style={{ marginBottom: '0.35rem' }}>
-                  {categoryLabels[selected.category]} ·{' '}
-                  {selected.faction[lang] || selected.faction['zh-TW']}
-                  {selected.voice && selected.voice !== 'N/A'
-                    ? ` · ${t.characters.voiceLabel}: ${selected.voice}`
-                    : ''}
-                </p>
+                  {selected.palette && (
+                    <div className="dossier-palette-box">
+                      <p className="meta" style={{ margin: '0 0 0.4rem' }}>
+                        {t.characters.paletteLabel}
+                      </p>
+                      <div className="dossier-swatch-list">
+                        {selected.palette.map((hex) => (
+                          <span key={hex} className="tag-pill dossier-swatch-pill">
+                            <span
+                              className="swatch-chip"
+                              style={{ backgroundColor: hex, width: '11px', height: '10px' }}
+                            />
+                            {hex}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
 
-                <h2
-                  id="char-dossier-title"
-                  className="letterpress-on-paper"
-                  style={{ marginBottom: '0.35rem' }}
-                >
-                  {selected.name[lang] || selected.name['zh-TW']}
-                </h2>
+                <div className="dossier-info-col">
+                  <p className="meta" style={{ margin: '0 0 0.35rem' }}>
+                    {selected.faction[lang] || selected.faction['zh-TW']}
+                    {selected.voice && selected.voice !== 'N/A'
+                      ? ` · ${t.characters.voiceLabel}：${selected.voice}`
+                      : ''}
+                  </p>
 
-                <p className="meta" style={{ marginBottom: '0.9rem' }}>
-                  {selected.vendor}
-                  {selected.aliases?.length ? ` · ${selected.aliases.join(' / ')}` : ''}
-                </p>
+                  <h2
+                    id="char-dossier-title"
+                    className="letterpress-on-paper"
+                    style={{ margin: '0 0 0.45rem' }}
+                  >
+                    {selected.name[lang] || selected.name['zh-TW']}
+                  </h2>
 
-                <p className="dropcap">{selected.bio[lang] || selected.bio['zh-TW']}</p>
+                  <p className="meta dossier-aliases" style={{ margin: '0 0 1rem' }}>
+                    {selected.vendor}
+                    {selected.aliases?.length ? ` · ${selected.aliases.join(' / ')}` : ''}
+                  </p>
 
-                {selected.palette && (
-                  <div style={{ margin: '1rem 0' }}>
-                    <p className="meta" style={{ marginBottom: '0.4rem' }}>
-                      {t.characters.paletteLabel}
+                  <hr className="dossier-divider" />
+
+                  <p className="dropcap dossier-bio-text">
+                    {selected.bio[lang] || selected.bio['zh-TW']}
+                  </p>
+
+                  <div className="dossier-links-block">
+                    <p className="meta" style={{ margin: '0 0 0.55rem' }}>
+                      {t.characters.linksLabel}
                     </p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-                      {selected.palette.map((hex) => (
-                        <span key={hex} className="tag-pill">
-                          <span
-                            className="swatch-chip"
-                            style={{ backgroundColor: hex, width: '12px', height: '10px' }}
-                          />
-                          {hex}
-                        </span>
+                    <div className="dossier-links-row">
+                      {selected.links.map((lk) => (
+                        <a
+                          key={lk.url}
+                          href={lk.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-secondary dossier-link-btn"
+                        >
+                          <span>{lk.label}</span>
+                          <ExternalLink size={12} aria-hidden="true" />
+                        </a>
                       ))}
                     </div>
                   </div>
-                )}
-
-                <div style={{ marginTop: '1.1rem' }}>
-                  <p className="meta" style={{ marginBottom: '0.45rem' }}>
-                    {t.characters.linksLabel}
-                  </p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
-                    {selected.links.map((lk) => (
-                      <a
-                        key={lk.url}
-                        href={lk.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-secondary"
-                        style={{ padding: '0.45rem 0.9rem', fontSize: 'var(--fs-xs)' }}
-                      >
-                        <span>{lk.label}</span>
-                        <ExternalLink size={12} aria-hidden="true" />
-                      </a>
-                    ))}
-                  </div>
                 </div>
               </div>
-
-              {selected.aliases?.[0] && (
-                <p className="tategaki" aria-hidden="true" style={{ color: 'var(--ink-sepia)' }}>
-                  {selected.aliases[0]}
-                </p>
-              )}
             </div>
           </div>
         )}
