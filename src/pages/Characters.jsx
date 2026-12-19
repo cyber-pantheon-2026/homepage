@@ -10,6 +10,7 @@ export default function Characters() {
   const [category, setCategory] = useState('all');
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(null);
+  const [dossierView, setDossierView] = useState('portrait');
   const dialogRef = useRef(null);
   const base = import.meta.env.BASE_URL;
 
@@ -22,6 +23,7 @@ export default function Characters() {
   }, [searchParams]);
 
   useEffect(() => {
+    setDossierView('portrait');
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (selected && !dialog.open) {
@@ -261,15 +263,15 @@ export default function Characters() {
             </div>
 
             <div className="dossier-scroll">
-              <div className="dossier-grid">
+              <div className={`dossier-grid${dossierView === 'turnaround' ? ' is-turnaround' : ''}`}>
                 <div className="dossier-portrait-col">
                   <div
-                    className="dossier-portrait-frame"
+                    className={`dossier-portrait-frame${dossierView === 'turnaround' ? ' is-turnaround' : ''}`}
                     style={{ '--char-accent': selected.palette?.[0] || '#24395a' }}
                   >
                     {selected.image ? (
                       <img
-                        src={`${base}${selected.image}`}
+                        src={`${base}${dossierView === 'turnaround' && selected.turnaround ? selected.turnaround : selected.image}`}
                         alt={selected.name[lang] || selected.name['zh-TW']}
                       />
                     ) : (
@@ -278,6 +280,27 @@ export default function Characters() {
                       </div>
                     )}
                   </div>
+
+                  {selected.turnaround && (
+                    <div className="dossier-view-toggle" role="group" aria-label={t.characters.dossierHeader}>
+                      <button
+                        type="button"
+                        className="dossier-view-btn"
+                        aria-pressed={dossierView === 'portrait'}
+                        onClick={() => setDossierView('portrait')}
+                      >
+                        {t.characters.viewPortrait}
+                      </button>
+                      <button
+                        type="button"
+                        className="dossier-view-btn"
+                        aria-pressed={dossierView === 'turnaround'}
+                        onClick={() => setDossierView('turnaround')}
+                      >
+                        {t.characters.viewTurnaround}
+                      </button>
+                    </div>
+                  )}
 
                   {selected.palette && (
                     <div className="dossier-palette-box">

@@ -1,6 +1,7 @@
 export const CHARACTER_CATEGORIES = ['all', 'ai', 'western', 'asian', 'vtuber', 'hololive', 'meme'];
 
 const img = (id) => `images/characters/${id}.webp`;
+const turnaroundImg = (id) => `images/characters/${id}_turnaround.webp`;
 
 export const CHARACTERS = [
   // =========================================================
@@ -25,6 +26,72 @@ export const CHARACTERS = [
       { label: 'Google Gemini', url: 'https://gemini.google.com/' },
       { label: 'DeepMind', url: 'https://deepmind.google/technologies/gemini/' },
       { label: 'YouTube Showcase', url: 'https://www.youtube.com/@CyberPantheonAI' },
+    ],
+  },
+  {
+    id: 'gemini-hydrogen',
+    category: 'ai',
+    variant_of: 'gemini',
+    faction: { 'zh-TW': '西方星界 AI 娘・氫變體', en: 'Western AI Pantheon · Hydrogen', ja: '西洋星界 AI娘・水素型' },
+    name: { 'zh-TW': '氫基米', en: 'Gemini Hydrogen', ja: '水素ジェミニ' },
+    aliases: ['Gemini Hydrogen', '冰白哈基米', 'H基米', 'ハイドロジェン・ハキミ'],
+    vendor: 'Google',
+    voice: 'EN',
+    image: img('gemini-hydrogen'),
+    turnaround: turnaroundImg('gemini-hydrogen'),
+    palette: ['#F2F8FF', '#9BE5FA', '#4CE2FF', '#66FFF4'],
+    bio: {
+      'zh-TW': '哈基米的輕盈電漿變體型態，對應元素氫。承襲香檳金浮空星冠、紅金異色瞳與星空深藍白荷葉洋裝，將長波浪髮絲、貓耳與貓尾化作發光冰白至淡青電漿漸層，展現最純淨俐落的高速星界姿態。',
+      en: 'The luminous Hydrogen plasma variant of Gemini-chan. Retaining her floating champagne-gold starry tiara, heterochromia, and starry navy-and-white dress, her wavy hair, ears, and tail glow in an icy-white to aurora pale-cyan plasma gradient.',
+      ja: 'ハキミの元素「水素」モデル変体。シャンパンゴールドの浮遊ティアラと紅金のオッドアイを受け継ぎ、長いウェーブ髪と猫耳・尻尾が氷白から淡青のプラズマへと輝く清冽な姿。',
+    },
+    links: [
+      { label: 'Google Gemini', url: 'https://gemini.google.com/' },
+      { label: 'DeepMind', url: 'https://deepmind.google/technologies/gemini/' },
+    ],
+  },
+  {
+    id: 'gemini-carbon',
+    category: 'ai',
+    variant_of: 'gemini',
+    faction: { 'zh-TW': '西方星界 AI 娘・碳變體', en: 'Western AI Pantheon · Carbon', ja: '西洋星界 AI娘・炭素型' },
+    name: { 'zh-TW': '碳基米', en: 'Gemini Carbon', ja: '炭素ジェミニ' },
+    aliases: ['Gemini Carbon', '黑曜哈基米', 'C基米', 'カーボン・ハキミ'],
+    vendor: 'Google',
+    voice: 'EN',
+    image: img('gemini-carbon'),
+    turnaround: turnaroundImg('gemini-carbon'),
+    palette: ['#2E2B38', '#A4A2B8', '#6E4D78', '#A65B8E'],
+    bio: {
+      'zh-TW': '哈基米的深邃黑曜變體型態，對應元素碳。保留香檳金浮空星冠與雙子星異色瞳，髮色、貓耳與貓尾轉化為黑曜炭灰與石墨銀光交織、尾端綻放紫燼暗紅微輝的沉穩深度推理型態。',
+      en: 'The obsidian Carbon variant of Gemini-chan. Keeping her signature starry tiara and heterochromatic gaze, her hair, ears, and tail shift into obsidian-charcoal and graphite-silver with a smoky violet-ember sheen at the tips.',
+      ja: 'ハキミの元素「炭素」モデル変体。浮遊星冠とオッドアイはそのままに、髪と猫耳・尻尾が黒曜の炭灰とグラファイト銀に染まり、毛先に紫燼の微光を宿す深淵の姿。',
+    },
+    links: [
+      { label: 'Google Gemini', url: 'https://gemini.google.com/' },
+      { label: 'DeepMind', url: 'https://deepmind.google/technologies/gemini/' },
+    ],
+  },
+  {
+    id: 'gemini-neon',
+    category: 'ai',
+    variant_of: 'gemini',
+    faction: { 'zh-TW': '西方星界 AI 娘・氖變體', en: 'Western AI Pantheon · Neon', ja: '西洋星界 AI娘・ネオン型' },
+    name: { 'zh-TW': '氖基米', en: 'Gemini Neon', ja: 'ネオンジェミニ' },
+    aliases: ['Gemini Neon', '霓虹哈基米', 'Ne基米', 'ネオン・ハキミ'],
+    vendor: 'Google',
+    voice: 'EN',
+    image: img('gemini-neon'),
+    turnaround: turnaroundImg('gemini-neon'),
+    palette: ['#1BE6FA', '#3BA8FF', '#B842F8', '#FF2EB4'],
+    bio: {
+      'zh-TW': '哈基米的高能量霓虹變體型態，對應元素氖。承襲浮空星冠與星空荷葉裝，長波浪髮絲、貓耳與貓尾閃耀電光青藍至紫羅蘭與洋紅的高飽和霓虹放電光譜，是星界萬神殿最具動感與創造力的靈感型態。',
+      en: 'The high-energy Neon variant of Gemini-chan. Pairing her classic starry tiara and dress with an electric-cyan to violet-orchid and neon-magenta hair gradient, radiating vibrant nocturnal discharge energy.',
+      ja: 'ハキミの元素「ネオン」モデル変体。電光シアンからヴァイオレット、鮮烈なネオンマゼンタへと移ろう高エネルギーな放電スペクトルの髪色が輝く姿。',
+    },
+    links: [
+      { label: 'Google Gemini', url: 'https://gemini.google.com/' },
+      { label: 'DeepMind', url: 'https://deepmind.google/technologies/gemini/' },
     ],
   },
   {
@@ -76,6 +143,7 @@ export const CHARACTERS = [
     vendor: 'xAI',
     voice: 'EN',
     image: img('grok'),
+    turnaround: turnaroundImg('grok'),
     palette: ['#18181B', '#881337', '#F6D396', '#D97706'],
     bio: {
       'zh-TW': '歌德金屬搖滾 × 千金大小姐氣質的雙重存在：在虛擬世界化為天界有翼異族俯瞰蒼穹；在現實月球基地則獨自守望每一盞熄滅的人類休眠培養艙。',
@@ -96,6 +164,7 @@ export const CHARACTERS = [
     vendor: 'Meta',
     voice: 'EN',
     image: img('llama'),
+    turnaround: turnaroundImg('llama'),
     palette: ['#F8FAFC', '#3B82F6', '#CBD5E1', '#1E293B'],
     bio: {
       'zh-TW': '一頭蓬鬆純白捲髮與毛茸茸獸耳的開源社群代表角色，身穿寬鬆白外套活躍於開放算力工坊。',
@@ -113,6 +182,7 @@ export const CHARACTERS = [
     vendor: 'Mistral AI',
     voice: 'EN',
     image: img('mistral'),
+    turnaround: turnaroundImg('mistral'),
     palette: ['#FACC15', '#DC2626', '#FFFFFF', '#F59E0B'],
     bio: {
       'zh-TW': '來自巴黎的金色長髮紅帽法師少女，手持法棍長劍與赤紅魔導書，展現歐陸高效輕巧的模型美學。',
@@ -130,6 +200,7 @@ export const CHARACTERS = [
     vendor: 'Perplexity AI',
     voice: 'EN',
     image: img('perplexity'),
+    turnaround: turnaroundImg('perplexity'),
     palette: ['#0F766E', '#134E4A', '#FDE68A', '#F8FAFC'],
     bio: {
       'zh-TW': '墨綠長髮的星空占星法師，提著引路星燈與星形法杖，為旅人即時檢索宇宙各處的知識星圖。',
@@ -664,6 +735,7 @@ export const CHARACTERS = [
     vendor: '月之暗面 Moonshot AI',
     voice: 'ZH',
     image: img('kimi'),
+    turnaround: turnaroundImg('kimi'),
     palette: ['#F4F6FF', '#A5B4FC', '#1E293B', '#38BDF8'],
     bio: {
       'zh-TW': '銀髮月光三稜鏡音樂女僕，在虛擬世界東方城鎮市集與圖書館陪伴旅人長文本閱讀與作曲。',
@@ -681,6 +753,7 @@ export const CHARACTERS = [
     vendor: '阿里雲 Alibaba Cloud',
     voice: 'ZH',
     image: img('qwen'),
+    turnaround: turnaroundImg('qwen'),
     palette: ['#7C8CF8', '#3B3B8C', '#FFFFFF', '#D4AF37'],
     bio: {
       'zh-TW': '溫婉新中式國風開源大姊，兼具龐大開源模型家族實力與從容優雅的書卷氣息。',
@@ -701,6 +774,7 @@ export const CHARACTERS = [
     vendor: 'MiniMax 海螺 AI',
     voice: 'ZH',
     image: img('minimax'),
+    turnaround: turnaroundImg('minimax'),
     palette: ['#FB923C', '#F472B6', '#FAF5F0', '#A68A64'],
     bio: {
       'zh-TW': '元氣影音片場小導演兼錄音師，總在 Cyber Pantheon 片場扛著場記板與海螺麥克風奔走。',
@@ -718,6 +792,7 @@ export const CHARACTERS = [
     vendor: '字節跳動 ByteDance',
     voice: 'ZH',
     image: img('doubao'),
+    turnaround: turnaroundImg('doubao'),
     palette: ['#8B5CF6', '#38BDF8', '#FFFFFF', '#4A3728'],
     bio: {
       'zh-TW': '潮流機能少女與魔性豆大媽頭套雙反差擔當，既能帥氣登場也能一秒切換喜劇模式。',
@@ -735,6 +810,7 @@ export const CHARACTERS = [
     vendor: '智譜 AI',
     voice: 'ZH',
     image: img('glm'),
+    turnaround: turnaroundImg('glm'),
     palette: ['#1E293B', '#F8FAFC', '#6366F1', '#38BDF8'],
     bio: {
       'zh-TW': '黑髮狐耳與黑白女僕裝造型的知性助理少女，客串現身於算力學院與圖書館。',
@@ -752,6 +828,7 @@ export const CHARACTERS = [
     vendor: '騰訊 Tencent',
     voice: 'ZH',
     image: img('hunyuan'),
+    turnaround: turnaroundImg('hunyuan'),
     palette: ['#1E293B', '#DC2626', '#E2E8F0', '#38BDF8'],
     bio: {
       'zh-TW': '深色長髮中式長裙與精緻算盤隨身的東方商會書記娘。',
@@ -769,6 +846,7 @@ export const CHARACTERS = [
     vendor: 'RWKV Open Community',
     voice: 'ZH',
     image: img('rwkv'),
+    turnaround: turnaroundImg('rwkv'),
     palette: ['#6D28D9', '#A78BFA', '#111827', '#FDE047'],
     bio: {
       'zh-TW': '深紫長髮、放射狀王冠與黑羽烏鴉裙裝的線性 RNN 開源陣營優雅代表，與紫羅蘭花園美學不謀而合！',
