@@ -2006,6 +2006,174 @@ dialog.dossier-dialog::backdrop {
   flex: 1;
 }
 
+/* ── Manga Catalog & In-Site Reader ─────────────────────────── */
+.manga-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: var(--sp-6);
+}
+
+.manga-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.manga-cover-wrap {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, var(--ink-800), var(--ink-950) 82%);
+  border-bottom: var(--border-hair);
+}
+
+.manga-cover-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 2px;
+  box-shadow: var(--shadow-2);
+  transition: transform var(--dur-3) var(--ease-quill);
+}
+
+.manga-card:hover .manga-cover-img {
+  transform: scale(1.025);
+}
+
+.manga-card-body {
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  flex: 1;
+}
+
+.manga-card-title {
+  margin: 0;
+  font: 600 var(--fs-xl) / 1.25 var(--font-display);
+}
+
+.manga-card-desc {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  line-height: 1.65;
+}
+
+.manga-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: var(--sp-1);
+}
+
+.manga-card-footer {
+  margin-top: auto;
+  padding-top: var(--sp-3);
+  border-top: var(--border-hair);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  position: relative;
+  z-index: 2;
+}
+
+.manga-reader-dialog {
+  width: min(880px, calc(100vw - 1.5rem));
+  max-width: calc(100vw - 1.5rem);
+  max-height: 92vh;
+}
+
+.manga-reader-frame {
+  max-height: 90vh;
+}
+
+.manga-reader-topbar {
+  flex-wrap: wrap;
+}
+
+.manga-reader-head-info {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  min-width: 0;
+  flex: 1;
+}
+
+.manga-reader-heading {
+  margin: 0;
+  font: 600 var(--fs-lg) / 1.25 var(--font-display);
+  color: var(--ink-text);
+  overflow-wrap: anywhere;
+}
+
+.manga-reader-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-shrink: 0;
+}
+
+.manga-lang-group {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.manga-lang-btn {
+  min-width: 34px;
+  padding: 0.28rem 0.5rem;
+}
+
+.manga-reader-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.manga-page-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: var(--ink-950);
+  padding: var(--sp-3);
+  border-radius: var(--radius-1);
+  box-shadow: var(--rule-double), var(--shadow-1);
+}
+
+.manga-page-img {
+  max-width: 100%;
+  width: min(760px, 100%);
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  border-radius: 1px;
+}
+
+.manga-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+}
+
+.manga-end-wall {
+  padding-top: var(--sp-4);
+  border-top: 1px solid rgba(158, 122, 60, 0.38);
+}
+
 /* ── Colophon Footer ────────────────────────────────────────── */
 .footer {
   margin-top: var(--sp-7);

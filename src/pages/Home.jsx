@@ -24,18 +24,24 @@ export default function Home() {
     },
     {
       num: 'II.',
+      to: '/manga',
+      title: t.home.pillarMangaTitle,
+      desc: t.home.pillarMangaDesc,
+    },
+    {
+      num: 'III.',
       to: '/plugins',
       title: t.home.pillarPluginsTitle,
       desc: t.home.pillarPluginsDesc,
     },
     {
-      num: 'III.',
+      num: 'IV.',
       to: '/characters',
       title: t.home.pillarCharsTitle,
       desc: t.home.pillarCharsDesc,
     },
     {
-      num: 'IV.',
+      num: 'V.',
       to: '/about',
       title: t.home.pillarAboutTitle,
       desc: t.home.pillarAboutDesc,
@@ -273,9 +279,14 @@ export default function Home() {
               <span className="tag-pill">{t.home.comicsTag2}</span>
               <span className="tag-pill">{t.home.comicsTag3}</span>
             </div>
-            <Link to="/about" className="ink-link">
-              {t.home.comicsReadMore} →
-            </Link>
+            <div className="hero-cta-row" style={{ alignItems: 'center' }}>
+              <Link to="/manga" className="btn-primary">
+                {t.home.comicsOpenManga}
+              </Link>
+              <Link to="/about" className="ink-link">
+                {t.home.comicsReadMore} →
+              </Link>
+            </div>
           </article>
         </div>
       </section>
