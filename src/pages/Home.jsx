@@ -5,6 +5,7 @@ import gamesManifest from '../../games.json';
 import { useLanguage } from '../i18n/LanguageContext';
 import { OFFICIAL_CHANNELS } from '../i18n/translations';
 import { CHARACTERS } from '../data/characters';
+import { PLUGINS } from '../data/plugins';
 
 const FEATURED_CAST_IDS = ['gemini', 'claude', 'chatgpt', 'deepseek'];
 
@@ -23,12 +24,18 @@ export default function Home() {
     },
     {
       num: 'II.',
+      to: '/plugins',
+      title: t.home.pillarPluginsTitle,
+      desc: t.home.pillarPluginsDesc,
+    },
+    {
+      num: 'III.',
       to: '/characters',
       title: t.home.pillarCharsTitle,
       desc: t.home.pillarCharsDesc,
     },
     {
-      num: 'III.',
+      num: 'IV.',
       to: '/about',
       title: t.home.pillarAboutTitle,
       desc: t.home.pillarAboutDesc,
@@ -155,6 +162,62 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      {/* Published IDE Plugins Highlight */}
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow">{t.home.pluginsEyebrow}</p>
+            <h2 className="section-title">{t.home.pluginsTitle}</h2>
+            <p className="t-lead">{t.home.pluginsDesc}</p>
+          </div>
+
+          <div className="home-plugins-grid">
+            {PLUGINS.map((plugin) => {
+              const name = plugin.name[lang] || plugin.name['zh-TW'];
+              return (
+                <article key={plugin.id} className="ve-card home-plugin-card">
+                  <figure className="home-plugin-art">
+                    <img
+                      src={`${base}${plugin.preview}`}
+                      alt={name}
+                      loading="lazy"
+                    />
+                    <span className="wax-seal lib-seal" aria-hidden="true">
+                      <span>{plugin.sealText}</span>
+                    </span>
+                  </figure>
+                  <div className="home-plugin-body">
+                    <p className="t-meta" style={{ margin: '0 0 0.25rem' }}>
+                      {plugin.version} · {plugin.platform}
+                    </p>
+                    <h3 className="t-card-title" style={{ marginBottom: '0.45rem' }}>
+                      {name}
+                    </h3>
+                    <p style={{ margin: '0 0 1.1rem', color: 'var(--text-2)', fontSize: 'var(--fs-sm)', flex: 1 }}>
+                      {plugin.tagline[lang] || plugin.tagline['zh-TW']}
+                    </p>
+                    <div className="hero-cta-row">
+                      <a
+                        href={plugin.links.openVsx}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-primary lib-play-btn"
+                      >
+                        <span>{t.plugins.openVsx}</span>
+                        <ExternalLink size={13} aria-hidden="true" />
+                      </a>
+                      <Link to="/plugins" className="btn-secondary lib-play-btn">
+                        {t.home.pluginsViewAll}
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       {/* Table of Contents Pillars */}
       <section className="section">

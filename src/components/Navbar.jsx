@@ -12,6 +12,7 @@ export default function Navbar() {
   const navItems = [
     { to: '/', label: t.nav.home, end: true },
     { to: '/games', label: t.nav.games },
+    { to: '/plugins', label: t.nav.plugins },
     { to: '/characters', label: t.nav.characters },
     { to: '/about', label: t.nav.about },
   ];

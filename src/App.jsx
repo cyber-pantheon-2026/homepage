@@ -7,6 +7,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Games from './pages/Games';
+import Plugins from './pages/Plugins';
 import Characters from './pages/Characters';
 import About from './pages/About';
 
@@ -35,6 +36,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/games" element={<Games />} />
+              <Route path="/plugins" element={<Plugins />} />
               <Route path="/characters" element={<Characters />} />
               <Route path="/about" element={<About />} />
               <Route path="*" element={<Home />} />

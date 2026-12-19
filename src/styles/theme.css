@@ -1699,6 +1699,114 @@ dialog.dossier-dialog::backdrop {
   color: var(--brass-500);
 }
 
+/* ── Plugins Page & Home Plugins Highlight ──────────────────── */
+.plugins-stack {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.plugin-card {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: var(--sp-6);
+  padding: var(--sp-5);
+  align-items: start;
+}
+
+.plugin-preview-btn {
+  all: unset;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  border-radius: var(--radius-1);
+  background: var(--ink-950);
+  box-shadow: inset 0 0 0 1px var(--rule), var(--shadow-1);
+  cursor: zoom-in;
+}
+
+.plugin-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  filter: saturate(0.95) brightness(0.96);
+  transition: transform var(--dur-3) var(--ease-quill), filter var(--dur-3);
+}
+
+.plugin-preview-btn:hover .plugin-preview-img,
+.plugin-preview-btn:focus-visible .plugin-preview-img {
+  transform: scale(1.03);
+  filter: saturate(1.04) brightness(1);
+}
+
+.plugin-features {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.35rem;
+  color: var(--parchment-50);
+  font-size: var(--fs-sm);
+}
+
+.plugin-features li::marker {
+  color: var(--brass-400);
+}
+
+.plugin-lightbox-dialog {
+  width: min(920px, calc(100vw - 2rem));
+}
+
+.plugin-lightbox-img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-1);
+  box-shadow: var(--shadow-1);
+}
+
+.home-plugins-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-5);
+}
+
+.home-plugin-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.home-plugin-art {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--ink-950);
+  border-bottom: var(--border-hair);
+}
+
+.home-plugin-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  filter: saturate(0.94) brightness(0.95);
+  transition: transform var(--dur-3) var(--ease-quill), filter var(--dur-3);
+}
+
+.home-plugin-card:hover .home-plugin-art img {
+  transform: scale(1.03);
+  filter: saturate(1.04) brightness(1);
+}
+
+.home-plugin-body {
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 /* ── Colophon Footer ────────────────────────────────────────── */
 .footer {
   margin-top: var(--sp-7);
@@ -1732,6 +1840,8 @@ dialog.dossier-dialog::backdrop {
 @media (max-width: 960px) {
   .hero-grid,
   .featured-game,
+  .plugin-card,
+  .home-plugins-grid,
   .field-notes,
   .timeline {
     grid-template-columns: 1fr;

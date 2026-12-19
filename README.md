@@ -9,7 +9,8 @@ Live Portal: **https://cyber-pantheon-2026.github.io/homepage/**
 - **Multi-Language i18n**: Instant switching across Traditional Chinese (`繁體中文`), English (`EN`), and Japanese (`日本語`).
 - **Routes**:
   - `/` — Observatory Hero, Core Cast Strip, Creative Pillars, Upcoming Comics/Manga Teaser & Official Channel Links.
-  - `/games` — Searchable & tag-filterable Mini-Games showcase powered by root `games.json`, with detail modals and direct new-tab launch links.
+  - `/games` — Steam Library-style Mini-Games showcase powered by root `games.json`, with parchment dossier modals and direct new-tab launch links.
+  - `/plugins` — Published Antigravity IDE / VS Code extensions (`Cyber Pantheon Office v2.4.1`, `Cyber Pantheon Pet v1.3.1`) with Open VSX & GitHub links.
   - `/characters` — Categorized Character Archive (`AI 娘`, `歐美`, `亞洲`, `Vtuber`, `Hololive`, `Meme 人物`) with curated link walls (including Urban Dictionary for Meme legends).
   - `/about` — Production Committee introduction, *The Last Testament (千禧方舟與金蝶之海)* dual-layer worldview, and Video × Games × Comics roadmap.
 
