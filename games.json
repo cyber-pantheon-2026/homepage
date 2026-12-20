@@ -75,6 +75,31 @@
       "tags": ["Board Game"],
       "status": "live",
       "cloneable": true
+    },
+    {
+      "id": "pantheon-classics",
+      "repo": "pantheon-classics",
+      "clone_url": "https://github.com/cyber-pantheon-2026/pantheon-classics.git",
+      "url": "https://cyber-pantheon-2026.github.io/pantheon-classics/",
+      "thumbnail": "images/games/pantheon-classics-thumb.webp",
+      "title": {
+        "zh-TW": "星界經典桌上沙龍",
+        "en": "Pantheon Classics",
+        "ja": "パンテオン・クラシックス"
+      },
+      "description": {
+        "zh-TW": "收錄 24 款完整可玩的經典棋類、撲克麻將花札與 60 FPS 桌上街機合輯！提供 6 位 AI 娘頭像、1 至 4 人滿房自動補齊電腦對手、3 首 Lyria 3.5 星界沙龍爵士原聲帶與 Google Drive 雲端存檔。",
+        "en": "A 24-in-1 tabletop salon featuring playable classics across board strategy, cards, Mahjong, Hanafuda, and 60 FPS arcade tables, complete with 6 AI girl avatars, 1-to-4 player AI auto-fill, 3 Lyria 3.5 jazz and chamber soundtracks, and Google Drive Cloud Save.",
+        "ja": "チェスや五目並べ、テキサスホールデム、日本麻雀、花札こいこい、60 FPSアーケード競技まで全24種の定番テーブルゲームを収録！6名のAI娘アバター、1〜4人満席AI自動補充、Lyria 3.5星界サロンBGM3曲、Google Driveクラウドセーブに対応。"
+      },
+      "longDescription": {
+        "zh-TW": "《星界經典桌上沙龍》是星界萬神殿打造的 24 合一經典桌上與街機遊戲合輯。一次收錄西洋棋、五子棋、德州撲克、日本麻將、花札來來、空氣曲棍球、9 號球撞球、保齡球、飛鏢與星海垂釣等 24 款完整可玩作品，並支援 6 位星界 AI 娘專屬頭像與 1 至 4 人滿房自動補齊電腦對手。伴隨 3 首 Lyria 3.5 打造的星界沙龍爵士、室內樂與電音搖擺原聲帶，以及本機與 Google Drive 雲端存檔同步，隨時推開沙龍大門輕鬆開局！",
+        "en": "Pantheon Classics is Cyber Pantheon's grand 24-in-1 tabletop and arcade salon collection. Enjoy fully playable classics including Chess, Gomoku, Texas Hold'em, Riichi Mahjong, Hanafuda Koi-Koi, Air Hockey, 9-Ball Pool, Bowling, Darts, and Starlight Fishing—paired with 6 AI girl avatars and seamless 1-to-4 player rooms with automatic AI fill. Set to 3 original Lyria 3.5 salon jazz, chamber, and electro-swing soundtracks with Google Drive Cloud Save, every table is open whenever you step into the parlor.",
+        "ja": "『パンテオン・クラシックス』は電脳万神殿がお届けする24作品収録の本格テーブル＆アーケードサロン合集です。チェス、五目並べ、テキサスホールデム、日本麻雀、花札こいこい、エアホッケー、ナインボールビリヤード、ボウリング、ダーツ、星海フィッシングなど全24種を完全プレイ可能。6名のAI娘アバターや1〜4人対戦のAI自動補充に加え、Lyria 3.5作曲の星界サロンジャズ・室内楽・エレクトロスウィングBGM3曲とGoogle Driveクラウドセーブを備え、いつでも気軽に一局楽しめます。"
+      },
+      "tags": ["Board Game"],
+      "status": "live",
+      "cloneable": true
     }
   ]
 }
