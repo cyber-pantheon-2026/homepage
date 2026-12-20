@@ -50,6 +50,31 @@
       "tags": ["Shooter"],
       "status": "live",
       "cloneable": true
+    },
+    {
+      "id": "pantheon-party",
+      "repo": "pantheon-party",
+      "clone_url": "https://github.com/cyber-pantheon-2026/pantheon-party.git",
+      "url": "https://cyber-pantheon-2026.github.io/pantheon-party/",
+      "thumbnail": "images/games/pantheon-party-thumb.webp",
+      "title": {
+        "zh-TW": "星界派對 3D",
+        "en": "Pantheon Party 3D",
+        "ja": "パンテオン・パーティー 3D"
+      },
+      "description": {
+        "zh-TW": "完全 3D 戰略視角與普普動漫風格的星界派對桌遊！在 Three.js 打造的 56 格多層高台棋盤上，操縱 6 位 3D 可動 Q 版角色迎戰黃仁勳首領、轉動 10 格命運大輪盤與 SSR 占卜事件。",
+        "en": "A full 3D pop-anime party board game built with Three.js! Command 6 articulated 3D chibi characters across a 56-tile multi-tier board, battle Boss Jensen Huang, spin the 10-slot Fate Wheel with SSR fortune events, and enjoy 3 original Lyria 3.5 tracks.",
+        "ja": "Three.jsによる完全3D戦略視点のポップアニメ風パーティボードゲーム！全56マスの多層ステージで6体の3D可動ちびキャラを操作し、ボス戦や10マス運命ルーレット、SSR占いイベント、3曲のオリジナル楽曲を満喫しよう。"
+      },
+      "longDescription": {
+        "zh-TW": "《星界派對 3D》是星界萬神殿打造的完全 3D 戰略視角派對桌遊大作。以 Three.js 建構 56 格多層高台派對棋盤，收錄 6 位 3D 可動 Q 版角色與黃仁勳首領強敵，搭配 10 格命運大輪盤、華麗 SSR 占卜突發事件、單人搭檔三位電腦對手的滿房對戰模式，並預留未來 Cloudflare Workers 多人連線架構與 3 首 Lyria 3.5 原創派對原聲帶，一鍵開局即刻狂歡！",
+        "en": "Pantheon Party 3D is Cyber Pantheon's full 3D strategic party board game crafted in Three.js. Traverse a 56-tile multi-tiered board with 6 articulated 3D chibi characters and Boss Jensen Huang, trigger dramatic 10-slot Fate Wheel spins and SSR fortune events, and jump straight into full 4-player matches with 1 player plus 3 AI rivals—backed by 3 original Lyria 3.5 soundtracks and an architecture ready for future Cloudflare Workers online multiplayer.",
+        "ja": "『パンテオン・パーティー 3D』は電脳万神殿が贈るThree.js製フル3D戦略パーティボードゲームです。56マスの立体高台ボードを舞台に、6体の3D可動ちびキャラとボス・ジェンスンが登場。10マス運命の大ルーレットやSSR占いイベント、1人＋AI3体でのフル対戦に加え、将来のCloudflare Workersマルチプレイ拡張対応とLyria 3.5作曲のオリジナルBGM3曲を収録しています。"
+      },
+      "tags": ["Board Game"],
+      "status": "live",
+      "cloneable": true
     }
   ]
 }

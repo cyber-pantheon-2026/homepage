@@ -153,6 +153,7 @@ export const translations = {
       genreNames: {
         Action: '動作遊戲',
         Shooter: '彈幕射擊',
+        'Board Game': '派對桌遊',
         Survival: '生存遊戲',
         RPG: '角色扮演',
         Strategy: '策略解謎',
@@ -364,6 +365,7 @@ export const translations = {
       genreNames: {
         Action: 'Action',
         Shooter: 'Shooter',
+        'Board Game': 'Board Game',
         Survival: 'Survival',
         RPG: 'RPG',
         Strategy: 'Strategy',
@@ -575,6 +577,7 @@ export const translations = {
       genreNames: {
         Action: 'アクション',
         Shooter: 'シューティング',
+        'Board Game': 'ボードゲーム',
         Survival: 'サバイバル',
         RPG: 'RPG',
         Strategy: 'ストラテジー',
