@@ -8,6 +8,8 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Games from './pages/Games';
 import Manga from './pages/Manga';
+import MangaSeries from './pages/MangaSeries';
+import MangaReader from './pages/MangaReader';
 import Plugins from './pages/Plugins';
 import Characters from './pages/Characters';
 import About from './pages/About';
@@ -38,6 +40,8 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/games" element={<Games />} />
               <Route path="/manga" element={<Manga />} />
+              <Route path="/manga/:seriesId" element={<MangaSeries />} />
+              <Route path="/manga/:seriesId/:chapterId" element={<MangaReader />} />
               <Route path="/plugins" element={<Plugins />} />
               <Route path="/characters" element={<Characters />} />
               <Route path="/about" element={<About />} />
