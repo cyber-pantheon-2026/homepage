@@ -70,10 +70,20 @@ export default function Plugins() {
                     <span className="tag-pill">{plugin.platform}</span>
                   </div>
 
-                  <h2 className="section-title" style={{ fontSize: 'var(--fs-xl)', marginBottom: '0.25rem' }}>
-                    {name}
-                  </h2>
-                  <p className="t-meta" style={{ color: 'var(--brass-300)', margin: '0 0 0.9rem' }}>
+                  <div className="plugin-title-row">
+                    {plugin.logo && (
+                      <img
+                        src={`${base}${plugin.logo}`}
+                        alt=""
+                        aria-hidden="true"
+                        className="plugin-emblem"
+                      />
+                    )}
+                    <h2 className="section-title" style={{ fontSize: 'var(--fs-xl)', marginBottom: 0 }}>
+                      {name}
+                    </h2>
+                  </div>
+                  <p className="t-meta" style={{ color: 'var(--brass-300)', margin: '0.3rem 0 0.9rem' }}>
                     {tagline}
                   </p>
 
@@ -90,22 +100,44 @@ export default function Plugins() {
                     ))}
                   </ul>
 
-                  <p className="t-meta" style={{ margin: '1rem 0 1.2rem' }}>
-                    Open VSX ID: <code>{plugin.openVsxId}</code>
-                  </p>
+                  {plugin.openVsxId && (
+                    <p className="t-meta" style={{ margin: '1rem 0 1.2rem' }}>
+                      Open VSX ID: <code>{plugin.openVsxId}</code>
+                    </p>
+                  )}
+
+                  {plugin.storeStatus && (
+                    <p className="t-meta plugin-store-status">
+                      {plugin.storeStatus[lang] || plugin.storeStatus['zh-TW']}
+                    </p>
+                  )}
 
                   <div className="hero-cta-row">
-                    <a
-                      href={plugin.links.openVsx}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-primary"
-                    >
-                      <span>{t.plugins.openVsx}</span>
-                      <ExternalLink size={14} aria-hidden="true" />
-                    </a>
+                    {plugin.links.openVsx ? (
+                      <a
+                        href={plugin.links.openVsx}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-primary"
+                      >
+                        <span>{t.plugins.openVsx}</span>
+                        <ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                    ) : (
+                      plugin.links.release && (
+                        <a
+                          href={plugin.links.release}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-primary"
+                        >
+                          <span>{t.plugins.downloadRelease}</span>
+                          <ExternalLink size={14} aria-hidden="true" />
+                        </a>
+                      )
+                    )}
 
-                    {plugin.links.release && (
+                    {plugin.links.openVsx && plugin.links.release && (
                       <a
                         href={plugin.links.release}
                         target="_blank"

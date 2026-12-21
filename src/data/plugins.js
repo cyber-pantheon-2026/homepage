@@ -1,8 +1,8 @@
 export const PLUGINS = [
   {
     id: 'cyber-pantheon-office',
-    version: 'v2.4.1',
-    sealText: '2.4',
+    version: 'v2.5.0',
+    sealText: '2.5',
     openVsxId: 'cyber-pantheon-2026.cyber-pantheon-office',
     platform: 'Antigravity IDE · VS Code',
     preview: 'images/plugins/office-preview.webp',
@@ -50,7 +50,7 @@ export const PLUGINS = [
     },
     links: {
       openVsx: 'https://open-vsx.org/extension/cyber-pantheon-2026/cyber-pantheon-office',
-      release: 'https://github.com/cyber-pantheon-2026/cyber_patheon_plugin/releases/tag/office-v2.4.1',
+      release: 'https://github.com/cyber-pantheon-2026/cyber_patheon_plugin/releases/tag/office-v2.5.0',
       repo: 'https://github.com/cyber-pantheon-2026/cyber_patheon_plugin/tree/main/cyber_pantheon_office',
     },
   },
@@ -100,6 +100,62 @@ export const PLUGINS = [
     links: {
       openVsx: 'https://open-vsx.org/extension/cyber-pantheon-2026/cyber-pantheon-pet',
       repo: 'https://github.com/cyber-pantheon-2026/cyber_patheon_plugin/tree/main/cyber_pantheon_pet',
+    },
+  },
+  {
+    id: 'cyber-pantheon-autoclicker',
+    version: 'v1.0.1',
+    sealText: '1.0',
+    platform: 'Chrome Extension (Manifest V3)',
+    preview: 'images/plugins/autoclicker-preview.webp',
+    logo: 'images/plugins/autoclicker-logo.webp',
+    name: {
+      'zh-TW': 'Cyber Pantheon Auto Clicker',
+      en: 'Cyber Pantheon Auto Clicker',
+      ja: 'Cyber Pantheon Auto Clicker',
+    },
+    tagline: {
+      'zh-TW': '單分頁嚴格隔離的瀏覽器自動連點與鍵鼠巨集錄製擴充套件',
+      en: 'Tab-Isolated Browser Auto Clicker & Mouse-Keyboard Macro Recorder',
+      ja: '単一タブ厳格隔離のブラウザ自動連打＆マウス・キーボードマクロ拡張機能',
+    },
+    summary: {
+      'zh-TW':
+        '專為瀏覽器打造的輕量級自動連點與巨集自動化擴充套件。採用單分頁嚴格隔離設計，背景執行連點絕不搶走焦點、不干擾其他分頁打字；內建滑鼠、鍵盤與等待步驟巨集清單、按住與放開時間戳錄製重播，並堅持百分之百本機執行零追蹤。',
+      en: 'A lightweight Manifest V3 browser auto clicker and macro automation extension built with strict single-tab isolation so background clicking never steals focus or interrupts typing in other tabs. Chain mouse, keyboard, and wait steps, record press-and-release timelines with infinite loop playback, and run 100% locally with zero tracking.',
+      ja: 'Manifest V3準拠の軽量ブラウザ自動連打＆マクロ自動化拡張機能。単一タブ厳格隔離設計により、バックグラウンド連打中でも他タブのフォーカスや文字入力を一切妨害しません。マウス・キーボード・待機ステップの連結や押下時間タイムスタンプ録画、完全ローカル動作・トラッキングゼロを実現します。',
+    },
+    highlights: {
+      'zh-TW': [
+        '單分頁嚴格隔離，背景連點絕不搶焦點、不干擾其他分頁輸入',
+        '自由串接滑鼠點擊、鍵盤操作與空等待步驟的巨集清單',
+        '支援滑鼠與鍵盤按住及放開時間戳錄製與無限循環重播',
+        '自訂快捷鍵、最上層橘黃十字準星與翠綠波紋點擊特效',
+        '失靈即時通知與百分之百本機執行零追蹤',
+      ],
+      en: [
+        'Strict single-tab isolation that never steals focus or disrupts typing elsewhere',
+        'Custom macro list builder chaining mouse clicks, keyboard actions, and dummy wait steps',
+        'Mouse and keyboard hold-and-release timestamp recording with infinite loop playback',
+        'Custom hotkeys, top-layer amber crosshair picker, and emerald click ripple effects',
+        'Instant failure alerts and 100% local execution with zero tracking',
+      ],
+      ja: [
+        '単一タブ厳格隔離により他タブのフォーカスや入力を一切妨害しない背景連打',
+        'マウスクリック・キーボード操作・待機ステップを自在に組めるマクロリスト',
+        'マウスとキーの押下・離上タイムスタンプ録画および無限ループ再生に対応',
+        'カスタムショートカット、最前面オレンジ照準クロスヘア、エメラルド波紋演出',
+        '異常時の即時通知と完全ローカル実行によるトラッキングゼロ設計',
+      ],
+    },
+    storeStatus: {
+      'zh-TW': 'Chrome 線上應用程式商店審查中 · 可先由 GitHub Release 下載壓縮檔手動載入安裝',
+      en: 'Chrome Web Store review in progress · Download the ready-to-load ZIP from GitHub Release now',
+      ja: 'Chrome ウェブストア審査中 · GitHub Release からZIPを入手して先行導入できます',
+    },
+    links: {
+      release: 'https://github.com/cyber-pantheon-2026/cyber_patheon_plugin/releases/tag/autoclicker-v1.0.1',
+      repo: 'https://github.com/cyber-pantheon-2026/cyber_patheon_plugin/tree/main/cyber_pantheon_autoclicker',
     },
   },
 ];
