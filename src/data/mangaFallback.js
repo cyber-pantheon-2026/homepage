@@ -131,7 +131,7 @@ export function normalizeChaptersManifest(raw, overrideBaseUrl = null) {
   return raw.chapters.map((ch, idx) => {
     const pages = normalizePages(ch.pages, baseUrl);
     const mobilePages = normalizePages(
-      ch.mobilePages || ch.carouselPages || ch.slides || ch.mobile_pages,
+      ch.mobile_slides || ch.mobileSlides || ch.mobilePages || ch.carouselPages || ch.slides || ch.mobile_pages,
       baseUrl
     );
     const cover = normalizeCover(ch.cover || ch.thumbnail, pages, baseUrl);
