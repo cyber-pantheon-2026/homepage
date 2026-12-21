@@ -1,7 +1,7 @@
 export const MANGA_PAGES_BASE = 'https://cyber-pantheon-2026.github.io/manga';
 export const MANGA_RAW_BASE = 'https://raw.githubusercontent.com/cyber-pantheon-2026/manga/main';
 
-export const MANGA_CDN_SOURCES = [MANGA_PAGES_BASE, MANGA_RAW_BASE];
+export const MANGA_CDN_SOURCES = [MANGA_RAW_BASE, MANGA_PAGES_BASE];
 
 export const FALLBACK_MANGA_MANIFEST = {
   org: 'cyber-pantheon-2026',
@@ -130,6 +130,10 @@ export function normalizeChaptersManifest(raw, overrideBaseUrl = null) {
   const baseUrl = overrideBaseUrl || raw.baseUrl || raw.base_url || raw.cdn_base || MANGA_RAW_BASE;
   return raw.chapters.map((ch, idx) => {
     const pages = normalizePages(ch.pages, baseUrl);
+    const mobilePages = normalizePages(
+      ch.mobilePages || ch.carouselPages || ch.slides || ch.mobile_pages,
+      baseUrl
+    );
     const cover = normalizeCover(ch.cover || ch.thumbnail, pages, baseUrl);
     const rawSocial = ch.links || ch.social || {};
     const social = {};
@@ -152,6 +156,7 @@ export function normalizeChaptersManifest(raw, overrideBaseUrl = null) {
       tags: Array.isArray(ch.tags) ? ch.tags : [],
       cover,
       pages,
+      mobilePages,
       social,
     };
   });
