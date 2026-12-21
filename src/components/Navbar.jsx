@@ -17,6 +17,7 @@ export default function Navbar() {
   };
   const navItems = [
     { to: '/', label: t.nav.home, end: true },
+    { to: '/videos', label: t.nav.videos },
     { to: '/games', label: t.nav.games },
     { to: '/manga', label: t.nav.manga },
     { to: '/plugins', label: t.nav.plugins },

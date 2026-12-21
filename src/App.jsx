@@ -6,6 +6,7 @@ import VioletCanvas from './components/VioletCanvas';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
+import Videos from './pages/Videos';
 import Games from './pages/Games';
 import Manga from './pages/Manga';
 import MangaSeries from './pages/MangaSeries';
@@ -38,6 +39,7 @@ export default function App() {
           <main ref={mainRef} id="main-content" className="main-content" tabIndex={-1}>
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/videos" element={<Videos />} />
               <Route path="/games" element={<Games />} />
               <Route path="/manga" element={<Manga />} />
               <Route path="/manga/:seriesId" element={<MangaSeries />} />

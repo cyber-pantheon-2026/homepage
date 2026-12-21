@@ -441,7 +441,7 @@ p {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: var(--sp-5);
+  gap: clamp(1rem, 1.75vw, 1.65rem);
 }
 
 .nav-link {
@@ -3031,6 +3031,195 @@ dialog.dossier-dialog::backdrop {
   gap: 0.5rem;
 }
 
+/* ── Official Videos Theater (/videos) ──────────────────────── */
+.video-toolbar {
+  padding: var(--sp-3) var(--sp-4);
+  margin-bottom: var(--sp-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.video-section-block {
+  margin-bottom: var(--sp-7);
+}
+
+.video-section-block:last-child {
+  margin-bottom: 0;
+}
+
+.video-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  padding-bottom: var(--sp-2);
+  border-bottom: var(--border-hair);
+}
+
+.video-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: var(--fs-xl);
+  margin: 0;
+}
+
+.video-mv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: var(--sp-5);
+}
+
+.video-shorts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  background: var(--ink-950);
+  border-bottom: var(--border-hair);
+  overflow: hidden;
+}
+
+.video-frame.is-mv {
+  aspect-ratio: 16 / 9;
+}
+
+.video-frame.is-short {
+  aspect-ratio: 9 / 16;
+}
+
+.video-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.video-poster-btn {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.video-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.92);
+  transition: transform var(--dur-3) var(--ease-quill), filter var(--dur-2);
+}
+
+.video-poster-btn:hover .video-poster-img,
+.video-poster-btn:focus-visible .video-poster-img {
+  transform: scale(1.03);
+  filter: brightness(1);
+}
+
+.video-play-medallion {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  color: var(--ink-950);
+  background: linear-gradient(180deg, var(--brass-200), var(--brass-400));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 250, 235, 0.7);
+  transition: transform var(--dur-2) var(--ease-quill);
+}
+
+.video-frame.is-short .video-play-medallion {
+  width: 48px;
+  height: 48px;
+}
+
+.video-poster-btn:hover .video-play-medallion {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.video-work-badge {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-1);
+  background: rgba(12, 10, 16, 0.84);
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+  font: 600 0.72rem / 1.1 var(--font-type);
+  color: var(--brass-200);
+}
+
+.video-card-body {
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.video-card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.video-card-title {
+  margin: 0;
+  font: 600 var(--fs-md) / 1.3 var(--font-display);
+  color: var(--parchment-50);
+}
+
+.video-card.is-mv .video-card-title {
+  font-size: var(--fs-lg);
+}
+
+.video-card-desc {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+.video-card-footer {
+  margin-top: auto;
+  padding-top: var(--sp-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.video-play-cta,
+.video-yt-link {
+  padding: 0.45rem 0.72rem;
+  font-size: var(--fs-xs);
+}
+
 /* ── Colophon Footer ────────────────────────────────────────── */
 .footer {
   margin-top: var(--sp-7);
@@ -3078,6 +3267,10 @@ dialog.dossier-dialog::backdrop {
 
   .dramatis-row {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .video-shorts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .dossier-grid,
@@ -3350,6 +3543,10 @@ dialog.dossier-dialog::backdrop {
   }
 
   .manga-bottom-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .video-shorts-grid {
     grid-template-columns: 1fr;
   }
 }
