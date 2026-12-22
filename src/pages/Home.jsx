@@ -99,7 +99,7 @@ export default function Home() {
             <p className="eyebrow">{t.hero.castTitle}</p>
             <div className="dramatis-row">
               {featuredCast.map((char) => (
-                <Link key={char.id} to={`/characters?focus=${char.id}`} className="dramatis-item">
+                <Link key={char.id} to={`/characters/${char.id}`} className="dramatis-item">
                   <img
                     src={`${base}${char.image}`}
                     alt={char.name[lang] || char.name['zh-TW']}

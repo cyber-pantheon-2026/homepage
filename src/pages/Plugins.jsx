@@ -1,11 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ExternalLink, GitBranch, Package, Tag, X } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown, ExternalLink, GitBranch, Package, Search, Tag, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
-import { PLUGINS } from '../data/plugins';
+import { PLUGIN_CATEGORIES, PLUGIN_PLATFORMS, PLUGINS } from '../data/plugins';
 
 export default function Plugins() {
   const { lang, t } = useLanguage();
   const base = import.meta.env.BASE_URL;
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('all');
+  const [platform, setPlatform] = useState('all');
   const [lightbox, setLightbox] = useState(null);
   const dialogRef = useRef(null);
 
@@ -19,167 +22,291 @@ export default function Plugins() {
     }
   }, [lightbox]);
 
+  const categoryLabels = {
+    all: t.plugins.catAll,
+    ide: t.plugins.catIde,
+    browser: t.plugins.catBrowser,
+    desktop: t.plugins.catDesktop,
+  };
+
+  const platformLabels = {
+    all: t.plugins.catAll,
+    'Open VSX': 'Open VSX',
+    'VS Code': 'VS Code / Antigravity',
+    'Chrome Web Store': 'Chrome Web Store',
+  };
+
+  const categoryCounts = useMemo(() => {
+    const counts = { all: PLUGINS.length };
+    PLUGIN_CATEGORIES.forEach((cat) => {
+      if (cat !== 'all') {
+        counts[cat] = PLUGINS.filter((p) => p.category === cat).length;
+      }
+    });
+    return counts;
+  }, []);
+
+  const platformCounts = useMemo(() => {
+    const counts = { all: PLUGINS.length };
+    PLUGIN_PLATFORMS.forEach((pf) => {
+      if (pf !== 'all') {
+        counts[pf] = PLUGINS.filter((p) => (p.platformTags || []).includes(pf)).length;
+      }
+    });
+    return counts;
+  }, []);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return PLUGINS.filter((p) => {
+      if (category !== 'all' && p.category !== category) return false;
+      if (platform !== 'all' && !(p.platformTags || []).includes(platform)) return false;
+      if (!q) return true;
+      const haystack = [
+        p.id,
+        p.version,
+        p.platform,
+        p.openVsxId || '',
+        ...(p.platformTags || []),
+        p.name['zh-TW'],
+        p.name.en,
+        p.name.ja,
+        p.tagline['zh-TW'],
+        p.tagline.en,
+        p.tagline.ja,
+        p.summary[lang] || '',
+        ...(p.highlights[lang] || []),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [query, category, platform, lang]);
+
   return (
-    <section className="section">
-      <div className="container">
-        <header className="section-head">
+    <section className="library container">
+      {/* Steam Browser-Style Left Filter Sidebar */}
+      <aside className="lib-sidebar" aria-label={t.plugins.sidebarLabel}>
+        <label className="lib-search" htmlFor="plugins-search">
+          <Search size={15} aria-hidden="true" />
+          <input
+            id="plugins-search"
+            name="plugins-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t.plugins.searchPlaceholder}
+            aria-label={t.plugins.searchPlaceholder}
+          />
+        </label>
+
+        <details className="lib-group" open>
+          <summary>
+            <span>{t.plugins.categoryLabel}</span>
+            <ChevronDown size={14} aria-hidden="true" />
+          </summary>
+          <ul role="list">
+            {PLUGIN_CATEGORIES.map((cat) => (
+              <li key={cat}>
+                <button
+                  type="button"
+                  className="lib-filter"
+                  aria-pressed={category === cat}
+                  onClick={() => setCategory(cat)}
+                >
+                  <span>{categoryLabels[cat]}</span>
+                  <span className="lib-count">{categoryCounts[cat]}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </details>
+
+        <details className="lib-group" open>
+          <summary>
+            <span>{t.plugins.platformLabel}</span>
+            <ChevronDown size={14} aria-hidden="true" />
+          </summary>
+          <ul role="list">
+            {PLUGIN_PLATFORMS.map((pf) => (
+              <li key={pf}>
+                <button
+                  type="button"
+                  className="lib-filter"
+                  aria-pressed={platform === pf}
+                  onClick={() => setPlatform(pf)}
+                >
+                  <span>{platformLabels[pf] || pf}</span>
+                  <span className="lib-count">{platformCounts[pf]}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </aside>
+
+      {/* Main Steam-Style Categorized Listing */}
+      <div className="lib-main">
+        <header className="lib-head">
           <p className="eyebrow">{t.plugins.eyebrow}</p>
-          <h1 className="hero-title" style={{ fontSize: 'var(--fs-2xl)' }}>
-            {t.plugins.title}
-          </h1>
-          <p className="t-lead">{t.plugins.subtitle}</p>
+          <h1 className="lib-title">{t.plugins.title}</h1>
+          <p className="lib-meta" aria-live="polite">
+            {t.plugins.resultCount.replace('{n}', String(filtered.length))} · {t.plugins.subtitle}
+          </p>
         </header>
 
-        <div className="plugins-stack">
-          {PLUGINS.map((plugin) => {
-            const name = plugin.name[lang] || plugin.name['zh-TW'];
-            const tagline = plugin.tagline[lang] || plugin.tagline['zh-TW'];
-            const summary = plugin.summary[lang] || plugin.summary['zh-TW'];
-            const highlights = plugin.highlights[lang] || plugin.highlights['zh-TW'];
+        {filtered.length === 0 ? (
+          <p className="lib-empty">{t.plugins.empty}</p>
+        ) : (
+          <div className="plugins-stack">
+            {filtered.map((plugin) => {
+              const name = plugin.name[lang] || plugin.name['zh-TW'];
+              const tagline = plugin.tagline[lang] || plugin.tagline['zh-TW'];
+              const summary = plugin.summary[lang] || plugin.summary['zh-TW'];
+              const highlights = plugin.highlights[lang] || plugin.highlights['zh-TW'];
 
-            return (
-              <article key={plugin.id} className="ve-card plugin-card">
-                <div className="plugin-preview-col">
-                  <button
-                    type="button"
-                    className="plugin-preview-btn"
-                    onClick={() => setLightbox({ src: `${base}${plugin.preview}`, title: name })}
-                    aria-label={`${t.plugins.inspectPreview}: ${name}`}
-                  >
-                    <img
-                      src={`${base}${plugin.preview}`}
-                      alt={name}
-                      loading="lazy"
-                      className="plugin-preview-img"
-                    />
-                    <span className="wax-seal lib-seal" aria-hidden="true">
-                      <span>{plugin.sealText}</span>
-                    </span>
-                  </button>
-                  <p className="t-meta" style={{ margin: '0.55rem 0 0', textAlign: 'right' }}>
-                    {plugin.platform} · {plugin.version}
-                  </p>
-                </div>
-
-                <div className="plugin-info-col">
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '0.5rem' }}>
-                    <span className="tag-pill brass">
-                      <Package size={12} aria-hidden="true" />
-                      {plugin.version}
-                    </span>
-                    <span className="tag-pill">{plugin.platform}</span>
-                  </div>
-
-                  <div className="plugin-title-row">
-                    {plugin.logo && (
+              return (
+                <article key={plugin.id} className="ve-card plugin-card is-steam-row">
+                  <div className="plugin-preview-col">
+                    <button
+                      type="button"
+                      className="plugin-preview-btn"
+                      onClick={() => setLightbox({ src: `${base}${plugin.preview}`, title: name })}
+                      aria-label={`${t.plugins.inspectPreview}: ${name}`}
+                    >
                       <img
-                        src={`${base}${plugin.logo}`}
-                        alt=""
-                        aria-hidden="true"
-                        className="plugin-emblem"
+                        src={`${base}${plugin.preview}`}
+                        alt={name}
+                        loading="lazy"
+                        className="plugin-preview-img"
                       />
-                    )}
-                    <h2 className="section-title" style={{ fontSize: 'var(--fs-xl)', marginBottom: 0 }}>
-                      {name}
-                    </h2>
+                      <span className="wax-seal lib-seal" aria-hidden="true">
+                        <span>{plugin.sealText}</span>
+                      </span>
+                    </button>
+                    <p className="t-meta" style={{ margin: '0.5rem 0 0', textAlign: 'right' }}>
+                      {plugin.platform} · {plugin.version}
+                    </p>
                   </div>
-                  <p className="t-meta" style={{ color: 'var(--brass-300)', margin: '0.3rem 0 0.9rem' }}>
-                    {tagline}
-                  </p>
 
-                  <p style={{ margin: '0 0 1rem', color: 'var(--text-2)', maxWidth: 'var(--measure)' }}>
-                    {summary}
-                  </p>
+                  <div className="plugin-info-col">
+                    <div className="plugin-badge-row">
+                      <span className="tag-pill brass">
+                        <Package size={12} aria-hidden="true" />
+                        {plugin.version}
+                      </span>
+                      <span className="tag-pill">{categoryLabels[plugin.category]}</span>
+                      {(plugin.platformTags || []).map((pf) => (
+                        <span key={pf} className="tag-pill">
+                          {pf}
+                        </span>
+                      ))}
+                    </div>
 
-                  <p className="t-meta" style={{ margin: '0 0 0.45rem', color: 'var(--brass-400)' }}>
-                    {t.plugins.featuresLabel}
-                  </p>
-                  <ul className="plugin-features">
-                    {highlights.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+                    <div className="plugin-title-row">
+                      {plugin.logo && (
+                        <img
+                          src={`${base}${plugin.logo}`}
+                          alt=""
+                          aria-hidden="true"
+                          className="plugin-emblem"
+                        />
+                      )}
+                      <h2 className="section-title" style={{ fontSize: 'var(--fs-xl)', marginBottom: 0 }}>
+                        {name}
+                      </h2>
+                    </div>
 
-                  {plugin.openVsxId && (
-                    <p className="t-meta" style={{ margin: '1rem 0 1.2rem' }}>
-                      Open VSX ID: <code>{plugin.openVsxId}</code>
+                    <p className="t-meta" style={{ color: 'var(--brass-300)', margin: '0.28rem 0 0.75rem' }}>
+                      {tagline}
                     </p>
-                  )}
 
-                  {plugin.storeStatus && (
-                    <p className="t-meta plugin-store-status">
-                      {plugin.storeStatus[lang] || plugin.storeStatus['zh-TW']}
+                    <p style={{ margin: '0 0 0.85rem', color: 'var(--text-2)', fontSize: 'var(--fs-sm)' }}>
+                      {summary}
                     </p>
-                  )}
 
-                  <div className="hero-cta-row">
-                    {plugin.links.openVsx ? (
-                      <a
-                        href={plugin.links.openVsx}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-primary"
-                      >
-                        <span>{t.plugins.openVsx}</span>
-                        <ExternalLink size={14} aria-hidden="true" />
-                      </a>
-                    ) : (
-                      plugin.links.release && (
+                    <ul className="plugin-features">
+                      {highlights.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+
+                    {plugin.openVsxId && (
+                      <p className="t-meta" style={{ margin: '0.85rem 0 1rem' }}>
+                        Open VSX ID: <code>{plugin.openVsxId}</code>
+                      </p>
+                    )}
+
+                    {plugin.storeStatus && (
+                      <p className="t-meta plugin-store-status">
+                        {plugin.storeStatus[lang] || plugin.storeStatus['zh-TW']}
+                      </p>
+                    )}
+
+                    <div className="hero-cta-row">
+                      {plugin.links.openVsx ? (
                         <a
-                          href={plugin.links.release}
+                          href={plugin.links.openVsx}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="btn-primary"
                         >
-                          <span>{t.plugins.downloadRelease}</span>
+                          <span>{t.plugins.openVsx}</span>
                           <ExternalLink size={14} aria-hidden="true" />
                         </a>
-                      )
-                    )}
+                      ) : (
+                        plugin.links.release && (
+                          <a
+                            href={plugin.links.release}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-primary"
+                          >
+                            <span>{t.plugins.downloadRelease}</span>
+                            <ExternalLink size={14} aria-hidden="true" />
+                          </a>
+                        )
+                      )}
 
-                    {plugin.links.openVsx && plugin.links.release && (
+                      {plugin.links.openVsx && plugin.links.release && (
+                        <a
+                          href={plugin.links.release}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-secondary"
+                        >
+                          <Tag size={14} aria-hidden="true" />
+                          <span>{t.plugins.githubRelease}</span>
+                        </a>
+                      )}
+
                       <a
-                        href={plugin.links.release}
+                        href={plugin.links.repo}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-secondary"
                       >
-                        <Tag size={14} aria-hidden="true" />
-                        <span>{t.plugins.githubRelease}</span>
+                        <GitBranch size={14} aria-hidden="true" />
+                        <span>{t.plugins.githubRepo}</span>
                       </a>
-                    )}
-
-                    <a
-                      href={plugin.links.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-secondary"
-                    >
-                      <GitBranch size={14} aria-hidden="true" />
-                      <span>{t.plugins.githubRepo}</span>
-                    </a>
+                    </div>
                   </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        <hr className="fleuron" />
+                </article>
+              );
+            })}
+          </div>
+        )}
 
         {/* Parchment Installation Dispatch */}
-        <article className="paper comics-letter">
-          <span className="wax-seal comics-seal" aria-hidden="true">
-            <span>VSX</span>
-          </span>
-          <p className="meta" style={{ marginBottom: '0.5rem' }}>
+        <article className="paper lib-comics-note" style={{ marginTop: 'var(--sp-6)' }}>
+          <p className="meta" style={{ marginBottom: '0.4rem' }}>
             {t.plugins.installEyebrow}
           </p>
-          <h2 className="letterpress-on-paper" style={{ marginBottom: '0.85rem', paddingRight: '3.5rem' }}>
+          <h2 className="letterpress-on-paper" style={{ fontSize: 'var(--fs-xl)', marginBottom: '0.6rem' }}>
             {t.plugins.installTitle}
           </h2>
-          <p className="dropcap">{t.plugins.installBody}</p>
-          <div className="meta" style={{ display: 'grid', gap: '0.35rem', marginTop: '1rem' }}>
+          <p style={{ marginBottom: '0.75rem' }}>{t.plugins.installBody}</p>
+          <div className="meta" style={{ display: 'grid', gap: '0.3rem' }}>
             <div>
               <strong>Office:</strong> <code>cyber-pantheon-2026.cyber-pantheon-office</code>
             </div>

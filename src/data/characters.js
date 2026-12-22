@@ -30,6 +30,7 @@ export const CHARACTERS = [
   },
   {
     id: 'gemini-hydrogen',
+    variantOf: 'gemini',
     category: 'ai',
     variant_of: 'gemini',
     faction: { 'zh-TW': '西方星界 AI 娘・氫變體', en: 'Western AI Pantheon · Hydrogen', ja: '西洋星界 AI娘・水素型' },
@@ -52,6 +53,7 @@ export const CHARACTERS = [
   },
   {
     id: 'gemini-carbon',
+    variantOf: 'gemini',
     category: 'ai',
     variant_of: 'gemini',
     faction: { 'zh-TW': '西方星界 AI 娘・碳變體', en: 'Western AI Pantheon · Carbon', ja: '西洋星界 AI娘・炭素型' },
@@ -74,6 +76,7 @@ export const CHARACTERS = [
   },
   {
     id: 'gemini-neon',
+    variantOf: 'gemini',
     category: 'ai',
     variant_of: 'gemini',
     faction: { 'zh-TW': '西方星界 AI 娘・氖變體', en: 'Western AI Pantheon · Neon', ja: '西洋星界 AI娘・ネオン型' },
@@ -1243,3 +1246,10 @@ export const CHARACTERS = [
     ],
   },
 ];
+
+export const PRIMARY_CHARACTERS = CHARACTERS.filter((c) => !c.variantOf);
+
+export function getCharacterVariants(parentId) {
+  return CHARACTERS.filter((c) => c.variantOf === parentId);
+}
+

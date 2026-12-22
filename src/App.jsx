@@ -13,6 +13,7 @@ import MangaSeries from './pages/MangaSeries';
 import MangaReader from './pages/MangaReader';
 import Plugins from './pages/Plugins';
 import Characters from './pages/Characters';
+import CharacterWiki from './pages/CharacterWiki';
 import About from './pages/About';
 
 function ScrollToTop({ mainRef }) {
@@ -46,6 +47,7 @@ export default function App() {
               <Route path="/manga/:seriesId/:chapterId" element={<MangaReader />} />
               <Route path="/plugins" element={<Plugins />} />
               <Route path="/characters" element={<Characters />} />
+              <Route path="/characters/:slug" element={<CharacterWiki />} />
               <Route path="/about" element={<About />} />
               <Route path="*" element={<Home />} />
             </Routes>

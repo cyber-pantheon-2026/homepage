@@ -1926,6 +1926,13 @@ dialog.dossier-dialog::backdrop {
   filter: saturate(1.04) brightness(1);
 }
 
+.plugin-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+
 .plugin-title-row {
   display: flex;
   align-items: center;
@@ -3220,6 +3227,385 @@ dialog.dossier-dialog::backdrop {
   font-size: var(--fs-xs);
 }
 
+/* ── Character Forms Chip & THBWiki Subpage (/characters/:slug) ── */
+.char-forms-chip {
+  position: absolute;
+  bottom: 0.65rem;
+  right: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.18rem 0.48rem;
+  border-radius: var(--radius-1);
+  background: rgba(12, 10, 16, 0.88);
+  box-shadow: inset 0 0 0 1px var(--brass-400);
+  font: 600 0.72rem / 1.1 var(--font-type);
+  color: var(--brass-200);
+}
+
+.wiki-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-areas: 'article infobox';
+  gap: var(--sp-6);
+  align-items: start;
+}
+
+.wiki-article {
+  grid-area: article;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.wiki-infobox {
+  grid-area: infobox;
+  position: sticky;
+  top: 84px;
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.wiki-infobox-head {
+  text-align: center;
+  padding-bottom: var(--sp-2);
+  border-bottom: var(--border-hair);
+}
+
+.wiki-infobox-title {
+  margin: 0.2rem 0 0;
+  font: 600 var(--fs-xl) / 1.2 var(--font-display);
+  color: var(--parchment-50);
+}
+
+.wiki-form-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.wiki-tab-btn {
+  border: 0;
+  border-radius: var(--radius-1);
+  padding: 0.26rem 0.55rem;
+  background: rgba(12, 10, 16, 0.75);
+  color: var(--text-2);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  font: 600 0.75rem / 1.2 var(--font-caps);
+  letter-spacing: 0.05em;
+  transition: color var(--dur-1), background-color var(--dur-1), box-shadow var(--dur-1);
+}
+
+.wiki-tab-btn:hover {
+  color: var(--parchment-50);
+  box-shadow: inset 0 0 0 1px var(--brass-300);
+}
+
+.wiki-tab-btn.active {
+  background: linear-gradient(180deg, var(--brass-200), var(--brass-400));
+  color: var(--ink-950);
+  box-shadow: inset 0 0 0 1px var(--brass-200);
+}
+
+.wiki-infobox-art {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  border-radius: var(--radius-1);
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--char-accent, #24395a) 26%, transparent), transparent 72%),
+    var(--ink-950);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  overflow: hidden;
+}
+
+.wiki-infobox-art.is-turnaround {
+  aspect-ratio: 16 / 10;
+}
+
+.wiki-infobox-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.wiki-infobox-dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.wiki-infobox-row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-top: var(--border-hair);
+  font-size: var(--fs-xs);
+}
+
+.wiki-infobox-row dt {
+  font-weight: 600;
+  color: var(--brass-400);
+}
+
+.wiki-infobox-row dd {
+  margin: 0;
+  color: var(--parchment-50);
+  overflow-wrap: anywhere;
+}
+
+.wiki-palette-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.wiki-swatch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.14rem 0.4rem;
+  border-radius: var(--radius-1);
+  background: rgba(12, 10, 16, 0.7);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  font: 500 0.7rem / 1.1 var(--font-type);
+}
+
+.wiki-swatch-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 1px;
+  display: inline-block;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.wiki-article-head {
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.wiki-title {
+  margin: 0 0 0.55rem;
+  font: 600 var(--fs-2xl) / 1.2 var(--font-display);
+  color: var(--parchment-50);
+}
+
+.wiki-lead {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--text-2);
+  max-width: var(--measure);
+}
+
+.wiki-toc {
+  padding: var(--sp-4) var(--sp-5);
+  max-width: 24rem;
+}
+
+.wiki-toc-title {
+  margin: 0 0 0.5rem;
+  font: 600 var(--fs-xs) / 1.2 var(--font-caps);
+  letter-spacing: 0.12em;
+  color: var(--brass-300);
+}
+
+.wiki-toc-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.28rem;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.wiki-toc-list a {
+  color: var(--parchment-50);
+}
+
+.wiki-section {
+  scroll-margin-top: 84px;
+}
+
+.wiki-h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 var(--sp-3);
+  padding-bottom: 0.4rem;
+  border-bottom: var(--border-hair);
+  font: 600 var(--fs-xl) / 1.25 var(--font-display);
+  color: var(--brass-300);
+}
+
+.wiki-body-p {
+  margin: 0;
+  color: var(--text-2);
+  max-width: var(--measure);
+  line-height: 1.85;
+}
+
+.wiki-flavors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: var(--sp-4);
+}
+
+.wiki-flavor-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.wiki-flavor-art {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem;
+  background:
+    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--char-accent, #24395a) 26%, transparent), transparent 72%),
+    var(--ink-950);
+  border-bottom: var(--border-hair);
+}
+
+.wiki-flavor-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.wiki-flavor-body {
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.wiki-flavor-name {
+  margin: 0 0 0.2rem;
+  font: 600 var(--fs-lg) / 1.25 var(--font-display);
+  color: var(--parchment-50);
+}
+
+.wiki-flavor-bio {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.wiki-flavor-preview-btn {
+  margin-top: var(--sp-3);
+  padding: 0.45rem 0.7rem;
+  font-size: var(--fs-xs);
+  width: 100%;
+}
+
+.wiki-quotes-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.wiki-quote-card {
+  margin: 0;
+  padding: var(--sp-4) var(--sp-5);
+  font-style: italic;
+}
+
+.wiki-quote-card::before {
+  transform: none;
+}
+
+.wiki-relations-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.wiki-relation-item {
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.wiki-relation-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--brass-300);
+  font: 600 var(--fs-md) / 1.25 var(--font-display);
+  margin-bottom: 0.25rem;
+}
+
+.wiki-relation-note {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.wiki-appearances-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--sp-3);
+}
+
+.wiki-appearance-card {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem 0.95rem;
+  font-size: var(--fs-sm);
+  color: var(--parchment-50);
+}
+
+.wiki-gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+}
+
+.wiki-gallery-card {
+  margin: 0;
+  padding: var(--sp-3);
+  overflow: hidden;
+}
+
+.wiki-gallery-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-1);
+  background: var(--ink-950);
+}
+
+.wiki-gallery-cap {
+  margin-top: 0.5rem;
+  text-align: right;
+}
+
+.wiki-bottom-nav {
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: var(--border-hair);
+}
+
 /* ── Colophon Footer ────────────────────────────────────────── */
 .footer {
   margin-top: var(--sp-7);
@@ -3276,6 +3662,17 @@ dialog.dossier-dialog::backdrop {
   .dossier-grid,
   .manga-series-lower {
     grid-template-columns: 1fr;
+  }
+
+  .wiki-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'infobox'
+      'article';
+  }
+
+  .wiki-infobox {
+    position: static;
   }
 }
 

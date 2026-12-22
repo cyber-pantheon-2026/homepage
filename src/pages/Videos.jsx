@@ -1,18 +1,18 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowDownWideNarrow, ArrowUpNarrowWide, ExternalLink, Film, Play, Smartphone } from 'lucide-react';
+import { ArrowDownWideNarrow, ArrowUpNarrowWide, ExternalLink, Film, Play } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { VIDEOS } from '../data/videos';
 
 function VideoCard({ video, lang, t, isPlaying, onPlay }) {
   const title = video.title[lang] || video.title['zh-TW'];
   const desc = video.description[lang] || video.description['zh-TW'];
-  const isShort = video.type === 'short';
-  const thumbUrl = `https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`;
+  const thumbUrl = `https://i.ytimg.com/vi/${video.youtubeId}/maxresdefault.jpg`;
+  const fallbackThumb = `https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`;
   const embedUrl = `https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`;
 
   return (
-    <article className={`ve-card video-card${isShort ? ' is-short' : ' is-mv'}`}>
-      <div className={`video-frame${isShort ? ' is-short' : ' is-mv'}`}>
+    <article className="ve-card video-card is-mv">
+      <div className="video-frame is-mv">
         {isPlaying ? (
           <iframe
             src={embedUrl}
@@ -34,9 +34,14 @@ function VideoCard({ video, lang, t, isPlaying, onPlay }) {
               alt={title}
               loading="lazy"
               className="video-poster-img"
+              onError={(e) => {
+                if (e.currentTarget.src !== fallbackThumb) {
+                  e.currentTarget.src = fallbackThumb;
+                }
+              }}
             />
             <span className="video-play-medallion" aria-hidden="true">
-              <Play size={isShort ? 22 : 28} fill="currentColor" />
+              <Play size={28} fill="currentColor" />
             </span>
             <span className="video-work-badge">#{video.workNumber}</span>
           </button>
@@ -45,10 +50,8 @@ function VideoCard({ video, lang, t, isPlaying, onPlay }) {
 
       <div className="video-card-body">
         <div className="video-card-meta-row">
-          <span className={`tag-pill${isShort ? '' : ' brass'}`}>
-            {isShort ? t.videos.badgeShort : t.videos.badgeMv}
-          </span>
-          <span className="t-meta">#{video.workNumber}</span>
+          <span className="tag-pill brass">{t.videos.badgeMv}</span>
+          <span className="t-meta">16:9 HD · #{video.workNumber}</span>
         </div>
 
         <h3 className="video-card-title">{title}</h3>
@@ -78,8 +81,7 @@ function VideoCard({ video, lang, t, isPlaying, onPlay }) {
 
 export default function Videos() {
   const { lang, t } = useLanguage();
-  const [filter, setFilter] = useState('all'); // 'all' | 'mv' | 'short'
-  const [sortOrder, setSortOrder] = useState('desc'); // 'desc' | 'asc'
+  const [sortOrder, setSortOrder] = useState('desc');
   const [playingIds, setPlayingIds] = useState(() => new Set());
 
   const playVideo = (id) => {
@@ -96,15 +98,6 @@ export default function Videos() {
     return list;
   }, [sortOrder]);
 
-  const mvList = useMemo(() => sortedVideos.filter((v) => v.type === 'mv'), [sortedVideos]);
-  const shortList = useMemo(() => sortedVideos.filter((v) => v.type === 'short'), [sortedVideos]);
-
-  const filterTabs = [
-    { key: 'all', label: `${t.videos.filterAll} (${VIDEOS.length})` },
-    { key: 'mv', label: `${t.videos.filterMv} (${mvList.length})` },
-    { key: 'short', label: `${t.videos.filterShort} (${shortList.length})` },
-  ];
-
   return (
     <section className="section">
       <div className="container">
@@ -116,20 +109,14 @@ export default function Videos() {
           <p className="t-lead">{t.videos.subtitle}</p>
         </header>
 
-        {/* Filter & Sort Bar */}
+        {/* Clean High-Res Theater Bar */}
         <div className="ve-card video-toolbar">
-          <div className="manga-filter-pills" role="group" aria-label={t.videos.filterLabel}>
-            {filterTabs.map((tab) => (
-              <button
-                key={tab.key}
-                type="button"
-                className={`manga-filter-btn${filter === tab.key ? ' active' : ''}`}
-                aria-pressed={filter === tab.key}
-                onClick={() => setFilter(tab.key)}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div className="video-section-title" style={{ fontSize: 'var(--fs-md)' }}>
+            <Film size={18} aria-hidden="true" />
+            <span>{t.videos.sectionMv}</span>
+            <span className="t-meta" style={{ marginLeft: '0.4rem' }}>
+              {t.videos.countLabel.replace('{n}', String(sortedVideos.length))}
+            </span>
           </div>
 
           <button
@@ -146,55 +133,19 @@ export default function Videos() {
           </button>
         </div>
 
-        {/* Section 1: 16:9 Long-Form Music MVs */}
-        {(filter === 'all' || filter === 'mv') && (
-          <div className="video-section-block">
-            <div className="video-section-head">
-              <h2 className="section-title video-section-title">
-                <Film size={20} aria-hidden="true" />
-                <span>{t.videos.sectionMv}</span>
-              </h2>
-              <span className="t-meta">16:9 · {mvList.length}</span>
-            </div>
-            <div className="video-mv-grid">
-              {mvList.map((v) => (
-                <VideoCard
-                  key={v.id}
-                  video={v}
-                  lang={lang}
-                  t={t}
-                  isPlaying={playingIds.has(v.id)}
-                  onPlay={() => playVideo(v.id)}
-                />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Section 2: 9:16 Vertical Shorts */}
-        {(filter === 'all' || filter === 'short') && (
-          <div className="video-section-block">
-            <div className="video-section-head">
-              <h2 className="section-title video-section-title">
-                <Smartphone size={20} aria-hidden="true" />
-                <span>{t.videos.sectionShorts}</span>
-              </h2>
-              <span className="t-meta">9:16 · {shortList.length}</span>
-            </div>
-            <div className="video-shorts-grid">
-              {shortList.map((v) => (
-                <VideoCard
-                  key={v.id}
-                  video={v}
-                  lang={lang}
-                  t={t}
-                  isPlaying={playingIds.has(v.id)}
-                  onPlay={() => playVideo(v.id)}
-                />
-              ))}
-            </div>
-          </div>
-        )}
+        {/* High-Definition 16:9 Official MVs */}
+        <div className="video-mv-grid">
+          {sortedVideos.map((v) => (
+            <VideoCard
+              key={v.id}
+              video={v}
+              lang={lang}
+              t={t}
+              isPlaying={playingIds.has(v.id)}
+              onPlay={() => playVideo(v.id)}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

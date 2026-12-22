@@ -1,45 +1,25 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { ChevronDown, ExternalLink, Search, X } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { ChevronDown, ExternalLink, Layers, Search } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
-import { CHARACTER_CATEGORIES, CHARACTERS } from '../data/characters';
+import {
+  CHARACTER_CATEGORIES,
+  PRIMARY_CHARACTERS,
+  getCharacterVariants,
+} from '../data/characters';
 
 export default function Characters() {
   const { lang, t } = useLanguage();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const [category, setCategory] = useState('all');
   const [query, setQuery] = useState('');
-  const [selected, setSelected] = useState(null);
-  const [dossierView, setDossierView] = useState('portrait');
-  const dialogRef = useRef(null);
   const base = import.meta.env.BASE_URL;
 
-  useEffect(() => {
-    const focusId = searchParams.get('focus');
-    if (focusId) {
-      const found = CHARACTERS.find((c) => c.id === focusId);
-      if (found) setSelected(found);
-    }
-  }, [searchParams]);
-
-  useEffect(() => {
-    setDossierView('portrait');
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (selected && !dialog.open) {
-      dialog.showModal();
-    } else if (!selected && dialog.open) {
-      dialog.close();
-    }
-  }, [selected]);
-
-  const closeModal = () => {
-    setSelected(null);
-    if (searchParams.has('focus')) {
-      searchParams.delete('focus');
-      setSearchParams(searchParams, { replace: true });
-    }
-  };
+  // Backward-compatible redirect from legacy /characters?focus=<id> URLs to Wiki subpage
+  const focusId = searchParams.get('focus');
+  if (focusId) {
+    return <Navigate to={`/characters/${focusId}`} replace />;
+  }
 
   const categoryLabels = {
     all: t.characters.all,
@@ -52,10 +32,10 @@ export default function Characters() {
   };
 
   const categoryCounts = useMemo(() => {
-    const counts = { all: CHARACTERS.length };
+    const counts = { all: PRIMARY_CHARACTERS.length };
     CHARACTER_CATEGORIES.forEach((cat) => {
       if (cat !== 'all') {
-        counts[cat] = CHARACTERS.filter((c) => c.category === cat).length;
+        counts[cat] = PRIMARY_CHARACTERS.filter((c) => c.category === cat).length;
       }
     });
     return counts;
@@ -63,9 +43,10 @@ export default function Characters() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return CHARACTERS.filter((c) => {
+    return PRIMARY_CHARACTERS.filter((c) => {
       if (category !== 'all' && c.category !== category) return false;
       if (!q) return true;
+      const variants = getCharacterVariants(c.id);
       const haystack = [
         c.id,
         c.name['zh-TW'],
@@ -77,6 +58,7 @@ export default function Characters() {
         c.vendor,
         ...(c.aliases || []),
         c.bio[lang] || '',
+        ...variants.flatMap((v) => [v.id, v.name['zh-TW'], v.name.en, v.name.ja, ...(v.aliases || [])]),
       ]
         .join(' ')
         .toLowerCase();
@@ -154,6 +136,7 @@ export default function Characters() {
             {filtered.map((char) => {
               const charName = char.name[lang] || char.name['zh-TW'];
               const accent = char.palette?.[0] || '#24395a';
+              const variants = getCharacterVariants(char.id);
               return (
                 <li key={char.id} className="ve-card char-card">
                   <div className="char-portrait-wrap" style={{ '--char-accent': accent }}>
@@ -172,6 +155,12 @@ export default function Characters() {
                     {char.voice && char.voice !== 'N/A' && (
                       <span className="char-voice-chip">{char.voice}</span>
                     )}
+                    {variants.length > 0 && (
+                      <span className="char-forms-chip">
+                        <Layers size={11} aria-hidden="true" />
+                        <span>+{variants.length}</span>
+                      </span>
+                    )}
                   </div>
 
                   <div className="char-body">
@@ -180,13 +169,9 @@ export default function Characters() {
                     </p>
 
                     <h2 style={{ margin: 0 }}>
-                      <button
-                        type="button"
-                        className="char-card-hit"
-                        onClick={() => setSelected(char)}
-                      >
+                      <Link to={`/characters/${char.id}`} className="char-card-hit">
                         {charName}
-                      </button>
+                      </Link>
                     </h2>
 
                     <p className="char-bio">{char.bio[lang] || char.bio['zh-TW']}</p>
@@ -228,152 +213,13 @@ export default function Characters() {
         {/* Parchment Archive Colophon */}
         <article className="paper lib-comics-note" style={{ padding: 'var(--sp-5) var(--sp-6)' }}>
           <p className="meta" style={{ marginBottom: '0.35rem' }}>
-            {t.characters.eyebrow} · ARCHIVE NOTE
+            {t.characters.eyebrow}
           </p>
           <p style={{ margin: 0 }}>
             {t.characters.hololiveNote} {t.characters.memeNote}
           </p>
         </article>
       </div>
-
-      {/* Native <dialog> Parchment Character Dossier */}
-      <dialog
-        ref={dialogRef}
-        className="dossier-dialog"
-        aria-labelledby="char-dossier-title"
-        onClose={closeModal}
-        onClick={(e) => {
-          if (e.target === dialogRef.current) closeModal();
-        }}
-      >
-        {selected && (
-          <div className="paper dossier-frame">
-            <div className="dossier-topbar">
-              <span className="meta">
-                {t.characters.dossierHeader} · {categoryLabels[selected.category]}
-              </span>
-              <button
-                type="button"
-                className="dossier-close-inline"
-                onClick={closeModal}
-                aria-label={t.characters.closeModal}
-              >
-                <X size={17} aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="dossier-scroll">
-              <div className={`dossier-grid${dossierView === 'turnaround' ? ' is-turnaround' : ''}`}>
-                <div className="dossier-portrait-col">
-                  <div
-                    className={`dossier-portrait-frame${dossierView === 'turnaround' ? ' is-turnaround' : ''}`}
-                    style={{ '--char-accent': selected.palette?.[0] || '#24395a' }}
-                  >
-                    {selected.image ? (
-                      <img
-                        src={`${base}${dossierView === 'turnaround' && selected.turnaround ? selected.turnaround : selected.image}`}
-                        alt={selected.name[lang] || selected.name['zh-TW']}
-                      />
-                    ) : (
-                      <div className="wax-seal" style={{ '--s': '5.5rem' }} aria-hidden="true">
-                        <span>{getSealGlyph(selected)}</span>
-                      </div>
-                    )}
-                  </div>
-
-                  {selected.turnaround && (
-                    <div className="dossier-view-toggle" role="group" aria-label={t.characters.dossierHeader}>
-                      <button
-                        type="button"
-                        className="dossier-view-btn"
-                        aria-pressed={dossierView === 'portrait'}
-                        onClick={() => setDossierView('portrait')}
-                      >
-                        {t.characters.viewPortrait}
-                      </button>
-                      <button
-                        type="button"
-                        className="dossier-view-btn"
-                        aria-pressed={dossierView === 'turnaround'}
-                        onClick={() => setDossierView('turnaround')}
-                      >
-                        {t.characters.viewTurnaround}
-                      </button>
-                    </div>
-                  )}
-
-                  {selected.palette && (
-                    <div className="dossier-palette-box">
-                      <p className="meta" style={{ margin: '0 0 0.4rem' }}>
-                        {t.characters.paletteLabel}
-                      </p>
-                      <div className="dossier-swatch-list">
-                        {selected.palette.map((hex) => (
-                          <span key={hex} className="tag-pill dossier-swatch-pill">
-                            <span
-                              className="swatch-chip"
-                              style={{ backgroundColor: hex, width: '11px', height: '10px' }}
-                            />
-                            {hex}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                <div className="dossier-info-col">
-                  <p className="meta" style={{ margin: '0 0 0.35rem' }}>
-                    {selected.faction[lang] || selected.faction['zh-TW']}
-                    {selected.voice && selected.voice !== 'N/A'
-                      ? ` · ${t.characters.voiceLabel}：${selected.voice}`
-                      : ''}
-                  </p>
-
-                  <h2
-                    id="char-dossier-title"
-                    className="letterpress-on-paper"
-                    style={{ margin: '0 0 0.45rem' }}
-                  >
-                    {selected.name[lang] || selected.name['zh-TW']}
-                  </h2>
-
-                  <p className="meta dossier-aliases" style={{ margin: '0 0 1rem' }}>
-                    {selected.vendor}
-                    {selected.aliases?.length ? ` · ${selected.aliases.join(' / ')}` : ''}
-                  </p>
-
-                  <hr className="dossier-divider" />
-
-                  <p className="dropcap dossier-bio-text">
-                    {selected.bio[lang] || selected.bio['zh-TW']}
-                  </p>
-
-                  <div className="dossier-links-block">
-                    <p className="meta" style={{ margin: '0 0 0.55rem' }}>
-                      {t.characters.linksLabel}
-                    </p>
-                    <div className="dossier-links-row">
-                      {selected.links.map((lk) => (
-                        <a
-                          key={lk.url}
-                          href={lk.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-secondary dossier-link-btn"
-                        >
-                          <span>{lk.label}</span>
-                          <ExternalLink size={12} aria-hidden="true" />
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-      </dialog>
     </section>
   );
 }

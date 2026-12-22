@@ -1,8 +1,13 @@
+export const PLUGIN_CATEGORIES = ['all', 'ide', 'browser', 'desktop'];
+export const PLUGIN_PLATFORMS = ['all', 'Open VSX', 'VS Code', 'Chrome Web Store'];
+
 export const PLUGINS = [
   {
     id: 'cyber-pantheon-office',
     version: 'v2.5.0',
     sealText: '2.5',
+    category: 'ide',
+    platformTags: ['Open VSX', 'VS Code'],
     openVsxId: 'cyber-pantheon-2026.cyber-pantheon-office',
     platform: 'Antigravity IDE · VS Code',
     preview: 'images/plugins/office-preview.webp',
@@ -58,6 +63,8 @@ export const PLUGINS = [
     id: 'cyber-pantheon-pet',
     version: 'v1.3.1',
     sealText: '1.3',
+    category: 'ide',
+    platformTags: ['Open VSX', 'VS Code'],
     openVsxId: 'cyber-pantheon-2026.cyber-pantheon-pet',
     platform: 'Antigravity IDE · VS Code',
     preview: 'images/plugins/pet-preview.webp',
@@ -106,6 +113,8 @@ export const PLUGINS = [
     id: 'cyber-pantheon-autoclicker',
     version: 'v1.0.1',
     sealText: '1.0',
+    category: 'browser',
+    platformTags: ['Chrome Web Store'],
     platform: 'Chrome Extension (Manifest V3)',
     preview: 'images/plugins/autoclicker-preview.webp',
     logo: 'images/plugins/autoclicker-logo.webp',
