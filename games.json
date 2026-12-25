@@ -100,6 +100,32 @@
       "tags": ["Board Game"],
       "status": "live",
       "cloneable": true
+    },
+    {
+      "id": "pantheon-chronicle",
+      "repo": "pantheon-chronicle",
+      "clone_url": "https://github.com/cyber-pantheon-2026/pantheon-chronicle.git",
+      "url": "https://cyber-pantheon-2026.github.io/pantheon-chronicle/",
+      "thumbnail": "images/games/pantheon-chronicle-thumb.webp",
+      "category": "game",
+      "title": {
+        "zh-TW": "神殿編年史",
+        "en": "Pantheon Chronicle",
+        "ja": "パンテオン・クロニクル"
+      },
+      "description": {
+        "zh-TW": "以 Godot 4.8 打造的奇幻生活模擬與 2.5D 俯視角暗黑地城角色扮演原型！選擇 AI 娘使徒、經營咖啡館／烘焙坊／點心店、招募公會冒險者，並深入 2.5D 地城展開戰鬥。",
+        "en": "A Godot 4.8 fantasy life-sim and 2.5D top-down dark dungeon RPG prototype — choose an AI-chan apostle, run a café, bakery, or snack shop, recruit guild adventurers, and battle through 2.5D dungeons.",
+        "ja": "Godot 4.8製のファンタジー生活シミュレーション＆2.5D見下ろし型ダークダンジョンRPGプロトタイプ！AI娘使徒を選び、カフェ・ベーカリー・軽食店を経営し、ギルド冒険者を仲間に迎えて2.5Dダンジョンに挑もう。"
+      },
+      "longDescription": {
+        "zh-TW": "《神殿編年史》是星界萬神殿以 Godot 4.8 打造的奇幻生活模擬與 2.5D 俯視角暗黑地城角色扮演原型作品。玩家可以挑選喜愛的 AI 娘使徒展開冒險，白日在城鎮中經營專屬咖啡館、烘焙坊或點心小舖並招募各具專長的公會冒險者，夜幕降臨時則率領隊伍深入 2.5D 暗黑地城迎戰強敵、收集珍稀素材與戰利品，譜寫屬於自己的神殿編年史。",
+        "en": "Pantheon Chronicle is Cyber Pantheon's Godot 4.8 fantasy life-sim and 2.5D top-down dark dungeon RPG prototype. Choose your AI-chan apostle to lead the frontier — manage a cozy café, bakery, or snack shop in town, recruit skilled adventurers at the guild hall, and descend into atmospheric 2.5D dark dungeons to battle foes and gather rare spoils.",
+        "ja": "『パンテオン・クロニクル』は、電脳万神殿がGodot 4.8で制作したファンタジー生活シミュレーション＆2.5D見下ろし型ダークダンジョンRPGプロトタイプです。お気に入りのAI娘使徒を選び、昼は街でカフェ・ベーカリー・軽食店を営みながらギルドで個性豊かな冒険者を勧誘し、出撃時は2.5Dダークダンジョンへ潜って強敵とのバトルや素材収集を楽しめます。"
+      },
+      "tags": ["RPG", "Simulation"],
+      "status": "live",
+      "cloneable": true
     }
   ]
 }
