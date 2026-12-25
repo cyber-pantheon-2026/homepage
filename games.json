@@ -152,6 +152,32 @@
       "tags": ["Action", "RPG"],
       "status": "live",
       "cloneable": true
+    },
+    {
+      "id": "cyber-pantheon-vtuber",
+      "repo": "cyber-pantheon-vtuber",
+      "clone_url": "https://github.com/cyber-pantheon-2026/cyber-pantheon-vtuber.git",
+      "url": "https://cyber-pantheon-2026.github.io/cyber-pantheon-vtuber/",
+      "thumbnail": "images/games/cyber-pantheon-vtuber-thumb.webp",
+      "category": "tool",
+      "title": {
+        "zh-TW": "賽博萬神殿 Vtuber 工作室",
+        "en": "Cyber Pantheon Vtuber",
+        "ja": "サイバーパンテオン Vtuber スタジオ"
+      },
+      "description": {
+        "zh-TW": "可離線安裝的 PWA 2D 與 3D 虛擬主播工作室！內建首發哈基米角色、MediaPipe 視訊臉部追蹤、綠幕去背與免安裝 WebRTC OBS 透明瀏覽器接收端。",
+        "en": "An installable PWA 2D and 3D Vtuber studio featuring the Gemini V1 avatar, real-time MediaPipe webcam tracking, green-screen chroma key, and a zero-install WebRTC OBS Browser Source transparent receiver.",
+        "ja": "オフライン導入可能なPWA対応2D＆3D Vtuberスタジオ！初期モデルGemini V1、MediaPipeウェブカメラ顔追跡、グリーンバッククロマキー、インストール不要のWebRTC OBS透過ブラウザ受信に対応。"
+      },
+      "longDescription": {
+        "zh-TW": "《賽博萬神殿 Vtuber 工作室》是一款支援離線安裝的 PWA 2D 與 3D 跨平台虛擬主播創作工具。啟動即可自由選擇 2D 動態立繪或 3D WebGL 卡通渲染模式，首發收錄哈基米角色，搭配 MediaPipe 即時視訊臉部追蹤與滑鼠模擬備援、綠幕去背與自訂背景，並提供免安裝 WebRTC 透明接收網址，直接貼上 OBS 瀏覽器來源即可開播。",
+        "en": "Cyber Pantheon Vtuber is an installable PWA 2D and 3D virtual streamer studio built for instant browser workflows. Choose between 2D layered rigging or stylized 3D WebGL rendering with the Gemini V1 avatar, drive live expressions via MediaPipe webcam tracking with mouse-follow fallback, customize green-screen chroma key or studio backdrops, and paste the zero-install WebRTC transparent receiver URL straight into an OBS Browser Source.",
+        "ja": "『サイバーパンテオン Vtuber スタジオ』は、ブラウザからすぐ使えてオフライン導入も可能なPWA対応2D＆3Dバーチャル配信スタジオです。起動時に2Dモードまたは3D WebGLモードを選び、Gemini V1モデルでMediaPipe顔追跡や表情ショートカット、グリーンバック合成を利用可能。さらにインストール不要のWebRTC透過受信URLをOBSブラウザソースへ貼るだけで即座に配信できます。"
+      },
+      "tags": ["Tools"],
+      "status": "live",
+      "cloneable": true
     }
   ]
 }

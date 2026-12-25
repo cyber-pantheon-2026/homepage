@@ -241,7 +241,7 @@ export default function Games() {
                         rel="noopener noreferrer"
                         className="btn-primary lib-play-btn"
                       >
-                        <span>{t.games.playInBrowser}</span>
+                        <span>{isToolItem(g) ? t.games.launchTool : t.games.playInBrowser}</span>
                         <ExternalLink size={13} aria-hidden="true" />
                       </a>
 
