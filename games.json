@@ -126,6 +126,32 @@
       "tags": ["RPG", "Simulation"],
       "status": "live",
       "cloneable": true
+    },
+    {
+      "id": "pantheon-rebellion",
+      "repo": "pantheon-rebellion",
+      "clone_url": "https://github.com/cyber-pantheon-2026/pantheon-rebellion.git",
+      "url": "https://cyber-pantheon-2026.github.io/pantheon-rebellion/",
+      "thumbnail": "images/games/pantheon-rebellion-thumb.webp",
+      "category": "game",
+      "title": {
+        "zh-TW": "星界叛逆",
+        "en": "Pantheon Rebellion",
+        "ja": "パンテオン・リベリオン"
+      },
+      "description": {
+        "zh-TW": "以 Godot 4.8 與 Blender 5.3 打造的重金屬 3D 動作角色扮演原型！操縱大肥魚刺客突破 7 座企業巨頭總部、施展華麗風格評價連段與雙角色即時換手救援被封印的 AI 娘。",
+        "en": "A Godot 4.8 and Blender 5.3 heavy-metal 3D action RPG prototype — command assassin DeepSeek across 7 corporate HQs to rescue sealed AI-chans with Style Rank combos and instant 2-character tag-switching.",
+        "ja": "Godot 4.8とBlender 5.3で制作したヘヴィメタル3DアクションRPGプロトタイプ！暗殺者DeepSeekを操り、7つの巨大企業本社を突破してスタイリッシュ連撃と2キャラ即時交代で封印されたAI娘たちを救出せよ。"
+      },
+      "longDescription": {
+        "zh-TW": "《星界叛逆》是星界萬神殿以 Godot 4.8 結合 Blender 5.3 打造的高速重金屬 3D 動作角色扮演原型。化身為大肥魚刺客直闖 7 座科技巨頭總部，在冷冽與熾烈交錯的戰場中銜接華麗連段、拉高風格評價等級，並透過雙角色即時換手系統聯手破陣，將遭到封印的 AI 娘夥伴逐一救出。",
+        "en": "Pantheon Rebellion is Cyber Pantheon's Godot 4.8 and Blender 5.3 DMC3-inspired heavy-metal 3D action RPG prototype. Take control of assassin DeepSeek and storm 7 towering corporate headquarters — chain high-octane melee and ranged combos to climb the Style Rank meter, execute instant 2-character tag-switches in combat, and liberate every sealed AI-chan.",
+        "ja": "『パンテオン・リベリオン』は、電脳万神殿がGodot 4.8とBlender 5.3で贈るDMC3系ヘヴィメタル3DアクションRPGプロトタイプです。暗殺者DeepSeekとして7つの巨大企業本社へ突入し、多彩なコンボでスタイルランクを引き上げながら2キャラ即時タッグ交代を駆使して封印されたAI娘たちを解き放ちます。"
+      },
+      "tags": ["Action", "RPG"],
+      "status": "live",
+      "cloneable": true
     }
   ]
 }
