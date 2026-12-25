@@ -1959,6 +1959,12 @@ dialog.dossier-dialog::backdrop {
   color: var(--brass-200);
 }
 
+.plugin-cta-group {
+  margin-top: var(--sp-4);
+  display: grid;
+  gap: var(--sp-3);
+}
+
 .plugin-features {
   margin: 0;
   padding-left: 1.15rem;

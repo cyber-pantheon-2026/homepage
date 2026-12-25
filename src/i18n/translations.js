@@ -171,6 +171,9 @@ export const translations = {
       subtitle:
         '點擊卡片展開完整羊皮紙企劃檔案，或直接按下遊玩按鈕於新分頁啟動。',
       libraryLabel: '遊戲書庫篩選',
+      categories: '作品類別',
+      categoryGames: '遊戲',
+      categoryTools: '工具',
       genres: '遊戲類型',
       status: '發佈狀態',
       allTags: '全部',
@@ -184,6 +187,7 @@ export const translations = {
       repoLabel: 'GitHub 程式碼庫',
       urlLabel: 'GitHub Pages 網址',
       empty: '書庫中沒有符合目前篩選條件的作品。',
+      toolsEmpty: '工具分類已準備就緒，敬請期待星界萬神殿創作工具陸續上架。',
       comicsBannerTitle: '同步籌備：原創漫畫企劃',
       comicsBannerDesc:
         '小遊戲與未來漫畫連載將共享同一套《千禧方舟與金蝶之海》設定集——讓玩家在遊戲裡探索的聖堂與月球基地，也在漫畫格線中綻放。',
@@ -196,6 +200,7 @@ export const translations = {
         RPG: '角色扮演',
         Strategy: '策略解謎',
         Rhythm: '節奏音樂',
+        Tools: '工具',
       },
     },
     plugins: {
@@ -215,6 +220,7 @@ export const translations = {
       empty: '找不到符合條件的外掛套件，請清除搜尋字詞或切換分類。',
       featuresLabel: '核心特色',
       openVsx: '前往 Open VSX 安裝',
+      chromeWebStore: '前往 Chrome 線上應用程式商店安裝',
       downloadRelease: '下載 GitHub Release',
       githubRelease: 'GitHub 版本發佈',
       githubRepo: '原始碼庫',
@@ -483,6 +489,9 @@ export const translations = {
       subtitle:
         'Click any title card to inspect its parchment dossier, or press Play to launch directly in a new tab.',
       libraryLabel: 'Game Library Filters',
+      categories: 'Category',
+      categoryGames: 'Games',
+      categoryTools: 'Tools',
       genres: 'Genres',
       status: 'Status',
       allTags: 'All',
@@ -496,6 +505,7 @@ export const translations = {
       repoLabel: 'GitHub Repository',
       urlLabel: 'GitHub Pages URL',
       empty: 'No titles match your current library filter.',
+      toolsEmpty: 'The Tools category is ready for upcoming Cyber Pantheon creative utilities.',
       comicsBannerTitle: 'In Development: Original Comics & Manga Series',
       comicsBannerDesc:
         'Our upcoming comics and browser games share the exact same Last Testament canon — letting you read the stories behind the cathedrals and lunar pods you explore.',
@@ -508,6 +518,7 @@ export const translations = {
         RPG: 'RPG',
         Strategy: 'Strategy',
         Rhythm: 'Rhythm',
+        Tools: 'Tools',
       },
     },
     plugins: {
@@ -527,6 +538,7 @@ export const translations = {
       empty: 'No extensions match your current filters.',
       featuresLabel: 'KEY FEATURES',
       openVsx: 'Install on Open VSX',
+      chromeWebStore: 'Install on Chrome Web Store',
       downloadRelease: 'Download GitHub Release',
       githubRelease: 'GitHub Release',
       githubRepo: 'Source Repo',
@@ -795,6 +807,9 @@ export const translations = {
       subtitle:
         'カードをクリックして詳細資料を開くか、プレイボタンから新しいタブで直接起動できます。',
       libraryLabel: 'ライブラリ絞り込み',
+      categories: 'カテゴリ',
+      categoryGames: 'ゲーム',
+      categoryTools: 'ツール',
       genres: 'ジャンル',
       status: 'ステータス',
       allTags: 'すべて',
@@ -808,6 +823,7 @@ export const translations = {
       repoLabel: 'GitHub リポジトリ',
       urlLabel: 'GitHub Pages URL',
       empty: '条件に一致するタイトルが見つかりませんでした。',
+      toolsEmpty: 'ツールカテゴリは準備完了です。今後のオリジナル制作ツールの公開をお待ちください。',
       comicsBannerTitle: '同時進行：オリジナル漫画企画',
       comicsBannerDesc:
         'ミニゲームと今後の漫画連載は『千年方舟と金蝶の海』の正史世界観を共有し、聖堂や月面基地の物語を多角的に描きます。',
@@ -820,6 +836,7 @@ export const translations = {
         RPG: 'RPG',
         Strategy: 'ストラテジー',
         Rhythm: 'リズム',
+        Tools: 'ツール',
       },
     },
     plugins: {
@@ -839,6 +856,7 @@ export const translations = {
       empty: '条件に一致するプラグインは見つかりませんでした。',
       featuresLabel: '主な機能',
       openVsx: 'Open VSXで入手',
+      chromeWebStore: 'Chrome ウェブストアで入手',
       downloadRelease: 'GitHub Releaseから入手',
       githubRelease: 'GitHub Release',
       githubRepo: 'ソースコード',

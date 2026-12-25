@@ -9,10 +9,13 @@ export default function Games() {
   const games = gamesManifest.games || [];
 
   const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('ALL');
   const [genre, setGenre] = useState('ALL');
   const [status, setStatus] = useState('ALL');
   const [selectedGame, setSelectedGame] = useState(null);
   const dialogRef = useRef(null);
+
+  const isToolItem = (g) => g.category === 'tool' || (g.tags || []).includes('Tools');
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -26,6 +29,15 @@ export default function Games() {
 
   const genreLabel = (tag) => t.games.genreNames?.[tag] || tag;
 
+  const categoryCounts = useMemo(() => {
+    const toolsCount = games.filter(isToolItem).length;
+    return {
+      ALL: games.length,
+      game: games.length - toolsCount,
+      tool: toolsCount,
+    };
+  }, [games]);
+
   const genreCounts = useMemo(() => {
     const m = new Map();
     games.forEach((g) => (g.tags || []).forEach((tag) => m.set(tag, (m.get(tag) || 0) + 1)));
@@ -35,6 +47,8 @@ export default function Games() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return games.filter((g) => {
+      if (category === 'game' && isToolItem(g)) return false;
+      if (category === 'tool' && !isToolItem(g)) return false;
       if (genre !== 'ALL' && !(g.tags || []).includes(genre)) return false;
       if (status !== 'ALL' && g.status !== status) return false;
       if (!q) return true;
@@ -54,7 +68,7 @@ export default function Games() {
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [games, query, genre, status, lang]);
+  }, [games, query, category, genre, status, lang]);
 
   const FilterBtn = ({ active, onClick, label, count }) => (
     <li>
@@ -81,6 +95,33 @@ export default function Games() {
             aria-label={t.games.searchPlaceholder}
           />
         </label>
+
+        <details className="lib-group" open>
+          <summary>
+            <span>{t.games.categories}</span>
+            <ChevronDown size={14} aria-hidden="true" />
+          </summary>
+          <ul role="list">
+            <FilterBtn
+              active={category === 'ALL'}
+              onClick={() => setCategory('ALL')}
+              label={t.games.allTags}
+              count={categoryCounts.ALL}
+            />
+            <FilterBtn
+              active={category === 'game'}
+              onClick={() => setCategory('game')}
+              label={t.games.categoryGames}
+              count={categoryCounts.game}
+            />
+            <FilterBtn
+              active={category === 'tool'}
+              onClick={() => setCategory('tool')}
+              label={t.games.categoryTools}
+              count={categoryCounts.tool}
+            />
+          </ul>
+        </details>
 
         <details className="lib-group" open>
           <summary>
@@ -144,7 +185,11 @@ export default function Games() {
         </header>
 
         {filtered.length === 0 ? (
-          <p className="lib-empty">{t.games.empty}</p>
+          <p className="lib-empty">
+            {category === 'tool' && !query.trim() && genre === 'ALL' && status === 'ALL'
+              ? t.games.toolsEmpty
+              : t.games.empty}
+          </p>
         ) : (
           <ul className="lib-grid" role="list">
             {filtered.map((g) => {

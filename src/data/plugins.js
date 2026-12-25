@@ -157,14 +157,10 @@ export const PLUGINS = [
         '異常時の即時通知と完全ローカル実行によるトラッキングゼロ設計',
       ],
     },
-    storeStatus: {
-      'zh-TW': 'Chrome 線上應用程式商店審查中 · 可先由 GitHub Release 下載壓縮檔手動載入安裝',
-      en: 'Chrome Web Store review in progress · Download the ready-to-load ZIP from GitHub Release now',
-      ja: 'Chrome ウェブストア審査中 · GitHub Release からZIPを入手して先行導入できます',
-    },
     links: {
       release: 'https://github.com/cyber-pantheon-2026/cyber_patheon_plugin/releases/tag/autoclicker-v1.0.1',
       repo: 'https://github.com/cyber-pantheon-2026/cyber_patheon_plugin/tree/main/cyber_pantheon_autoclicker',
+      chromeWebStore: 'https://chromewebstore.google.com/detail/cyber-pantheon-auto-click/nbdlebpaklkhecpeomgpeimbcailaijb',
     },
   },
 ];

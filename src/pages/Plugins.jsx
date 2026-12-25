@@ -243,52 +243,77 @@ export default function Plugins() {
                       </p>
                     )}
 
-                    <div className="hero-cta-row">
-                      {plugin.links.openVsx ? (
-                        <a
-                          href={plugin.links.openVsx}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-primary"
-                        >
-                          <span>{t.plugins.openVsx}</span>
-                          <ExternalLink size={14} aria-hidden="true" />
-                        </a>
-                      ) : (
-                        plugin.links.release && (
+                    <div className="plugin-cta-group">
+                      <div className="hero-cta-row">
+                        {plugin.links.openVsx ? (
                           <a
-                            href={plugin.links.release}
+                            href={plugin.links.openVsx}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn-primary"
                           >
-                            <span>{t.plugins.downloadRelease}</span>
+                            <span>{t.plugins.openVsx}</span>
                             <ExternalLink size={14} aria-hidden="true" />
                           </a>
-                        )
-                      )}
+                        ) : (
+                          plugin.links.release && (
+                            <a
+                              href={plugin.links.release}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={plugin.links.chromeWebStore ? 'btn-secondary' : 'btn-primary'}
+                            >
+                              {plugin.links.chromeWebStore ? (
+                                <>
+                                  <Tag size={14} aria-hidden="true" />
+                                  <span>{t.plugins.downloadRelease}</span>
+                                </>
+                              ) : (
+                                <>
+                                  <span>{t.plugins.downloadRelease}</span>
+                                  <ExternalLink size={14} aria-hidden="true" />
+                                </>
+                              )}
+                            </a>
+                          )
+                        )}
 
-                      {plugin.links.openVsx && plugin.links.release && (
+                        {plugin.links.openVsx && plugin.links.release && (
+                          <a
+                            href={plugin.links.release}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-secondary"
+                          >
+                            <Tag size={14} aria-hidden="true" />
+                            <span>{t.plugins.githubRelease}</span>
+                          </a>
+                        )}
+
                         <a
-                          href={plugin.links.release}
+                          href={plugin.links.repo}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="btn-secondary"
                         >
-                          <Tag size={14} aria-hidden="true" />
-                          <span>{t.plugins.githubRelease}</span>
+                          <GitBranch size={14} aria-hidden="true" />
+                          <span>{t.plugins.githubRepo}</span>
                         </a>
-                      )}
+                      </div>
 
-                      <a
-                        href={plugin.links.repo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-secondary"
-                      >
-                        <GitBranch size={14} aria-hidden="true" />
-                        <span>{t.plugins.githubRepo}</span>
-                      </a>
+                      {plugin.links.chromeWebStore && (
+                        <div className="hero-cta-row">
+                          <a
+                            href={plugin.links.chromeWebStore}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-primary"
+                          >
+                            <span>{t.plugins.chromeWebStore}</span>
+                            <ExternalLink size={14} aria-hidden="true" />
+                          </a>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </article>

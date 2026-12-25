@@ -205,12 +205,18 @@ export default function Home() {
                     </p>
                     <div className="hero-cta-row">
                       <a
-                        href={plugin.links.openVsx || plugin.links.release}
+                        href={plugin.links.openVsx || plugin.links.chromeWebStore || plugin.links.release}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-primary lib-play-btn"
                       >
-                        <span>{plugin.links.openVsx ? t.plugins.openVsx : t.plugins.downloadRelease}</span>
+                        <span>
+                          {plugin.links.openVsx
+                            ? t.plugins.openVsx
+                            : plugin.links.chromeWebStore
+                              ? t.plugins.chromeWebStore
+                              : t.plugins.downloadRelease}
+                        </span>
                         <ExternalLink size={13} aria-hidden="true" />
                       </a>
                       <Link to="/plugins" className="btn-secondary lib-play-btn">
