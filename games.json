@@ -339,6 +339,32 @@
       "clone_url": "https://github.com/cyber-pantheon-2026/cyber-pantheon-remote.git",
       "url": "https://github.com/cyber-pantheon-2026/cyber-pantheon-remote",
       "thumbnail": "images/games/cyber-pantheon-remote-thumb.webp",
+      "screenshots": [
+        {
+          "src": "images/games/remote/phone_screenshot_01_dashboard.webp",
+          "caption": {
+            "zh-TW": "總覽儀表板 · Pinned 與專案分組",
+            "en": "Dashboard · Pinned & Project Folders",
+            "ja": "ダッシュボード・ピン留め＆プロジェクト別"
+          }
+        },
+        {
+          "src": "images/games/remote/phone_screenshot_02_chat.webp",
+          "caption": {
+            "zh-TW": "Markdown 對話 · 圖片與檔案上傳",
+            "en": "Markdown Chat · Image & File Upload",
+            "ja": "Markdownチャット・画像＆ファイル送信"
+          }
+        },
+        {
+          "src": "images/games/remote/phone_screenshot_03_connect.webp",
+          "caption": {
+            "zh-TW": "掃碼配對 · 區網與自訂埠號直連",
+            "en": "QR Pairing · Direct LAN & Custom Port",
+            "ja": "QRペアリング・LAN＆カスタムポート直結"
+          }
+        }
+      ],
       "category": "tool",
       "engine": "Flutter · Antigravity Extension",
       "platforms": ["Android", "iOS", "Antigravity IDE / VS Code"],

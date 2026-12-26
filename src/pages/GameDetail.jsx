@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -9,10 +9,12 @@ import {
   ExternalLink,
   GitBranch,
   Globe,
+  Image as ImageIcon,
   Monitor,
   Play,
   ShieldCheck,
   Wrench,
+  X,
 } from 'lucide-react';
 import gamesManifest from '../../games.json';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -49,6 +51,8 @@ export default function GameDetail() {
   const longDesc = item.longDescription?.[lang] || item.longDescription?.['zh-TW'] || shortDesc;
   const features = item.features?.[lang] || item.features?.['zh-TW'] || [];
   const downloads = Array.isArray(item.downloads) ? item.downloads : [];
+  const screenshots = Array.isArray(item.screenshots) ? item.screenshots : [];
+  const [lightboxShot, setLightboxShot] = useState(null);
   const thumbPath = item.thumbnail || item.thumb;
   const repoUrl = `https://github.com/${gamesManifest.org}/${item.repo}`;
   const isLive = item.status === 'live';
@@ -253,8 +257,78 @@ export default function GameDetail() {
 
         {/* Lower Detail 2-Column */}
         <div className="store-lower-grid">
-          {/* Left: About + Key Features + Quick Start */}
+          {/* Left: About + UI Screenshots + Key Features + Quick Start */}
           <article className="store-detail-main">
+            {screenshots.length > 0 && (
+              <section className="ve-card store-detail-section">
+                <h2 className="wiki-h2" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <ImageIcon size={18} aria-hidden="true" />
+                  <span>
+                    {lang === 'en'
+                      ? 'Interface Previews'
+                      : lang === 'ja'
+                      ? '画面プレビュー'
+                      : '介面實機預覽'}
+                  </span>
+                </h2>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+                    gap: 'var(--sp-3)',
+                    marginTop: '0.85rem',
+                  }}
+                >
+                  {screenshots.map((shot, i) => {
+                    const cap = shot.caption?.[lang] || shot.caption?.['zh-TW'] || '';
+                    const fullSrc = `${base}${shot.src}`;
+                    return (
+                      <button
+                        key={shot.src || i}
+                        type="button"
+                        onClick={() => setLightboxShot({ src: fullSrc, caption: cap })}
+                        style={{
+                          padding: 0,
+                          border: '1px solid var(--rule)',
+                          borderRadius: 'var(--radius-1)',
+                          overflow: 'hidden',
+                          background: 'rgba(10, 9, 18, 0.72)',
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                          display: 'flex',
+                          flexDirection: 'column',
+                        }}
+                      >
+                        <img
+                          src={fullSrc}
+                          alt={cap || title}
+                          loading="lazy"
+                          style={{
+                            width: '100%',
+                            aspectRatio: '9 / 16',
+                            objectFit: 'cover',
+                            display: 'block',
+                          }}
+                        />
+                        {cap && (
+                          <span
+                            style={{
+                              padding: '0.5rem 0.65rem',
+                              fontSize: 'var(--fs-xs)',
+                              color: 'var(--text-2)',
+                              lineHeight: 1.4,
+                            }}
+                          >
+                            {cap}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+
             <section className="ve-card store-detail-section">
               <h2 className="wiki-h2">
                 {isTool ? t.store.aboutTool : t.store.aboutGame}
@@ -346,6 +420,52 @@ export default function GameDetail() {
           </aside>
         </div>
       </div>
+
+      {lightboxShot && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLightboxShot(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 1200,
+            background: 'rgba(6, 5, 12, 0.88)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1.5rem',
+            gap: '0.75rem',
+          }}
+        >
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={() => setLightboxShot(null)}
+            className="btn-secondary"
+            style={{ position: 'absolute', top: '1rem', right: '1rem' }}
+          >
+            <X size={16} aria-hidden="true" />
+          </button>
+          <img
+            src={lightboxShot.src}
+            alt={lightboxShot.caption || title}
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              maxHeight: '84dvh',
+              maxWidth: '92vw',
+              borderRadius: 'var(--radius-1)',
+              boxShadow: '0 20px 60px rgba(0,0,0,0.65)',
+            }}
+          />
+          {lightboxShot.caption && (
+            <p className="t-meta" style={{ color: 'var(--text-1)', margin: 0 }}>
+              {lightboxShot.caption}
+            </p>
+          )}
+        </div>
+      )}
     </section>
   );
 }
