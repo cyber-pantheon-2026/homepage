@@ -231,7 +231,7 @@ export default function PrivacyRemote() {
             <div className="hero-cta-row" style={{ marginTop: '0.85rem' }}>
               <a href="mailto:e87870823@gmail.com" className="btn-primary">
                 <Mail size={14} aria-hidden="true" />
-                <span>{c.contactLabel}: e87870823@gmail.com</span>
+                <span>{c.contactLabel}</span>
               </a>
               <a
                 href="https://github.com/cyber-pantheon-2026/cyber-pantheon-remote"
