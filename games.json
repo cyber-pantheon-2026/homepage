@@ -224,6 +224,7 @@
       },
       "tags": ["RPG", "Simulation"],
       "status": "live",
+      "beta": true,
       "cloneable": true
     },
     {
@@ -269,6 +270,7 @@
       },
       "tags": ["Action", "RPG"],
       "status": "live",
+      "beta": true,
       "cloneable": true
     },
     {
@@ -331,6 +333,7 @@
       ],
       "tags": ["Tools"],
       "status": "live",
+      "beta": true,
       "cloneable": true
     },
     {

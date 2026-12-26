@@ -56,6 +56,14 @@ export default function GameDetail() {
   const thumbPath = item.thumbnail || item.thumb;
   const repoUrl = `https://github.com/${gamesManifest.org}/${item.repo}`;
   const isLive = item.status === 'live';
+  const isBeta = Boolean(item.beta);
+  const betaLabel = lang === 'en' ? 'BETA' : lang === 'ja' ? 'ベータ版' : 'BETA 測試中';
+  const betaNoticeText =
+    lang === 'en'
+      ? 'Public Beta — This title is actively being polished and expanded. You can launch and try it in your browser right now!'
+      : lang === 'ja'
+      ? '公開ベータ版 — 現在も積極的にブラッシュアップ・機能追加を行っています。ブラウザから今すぐ先行体験できます！'
+      : '公開測試版 — 本作品目前正持續積極打磨與擴充內容，您仍可直接點擊上方按鈕立即搶先體驗！';
   const genreLabel = (tag) => t.games.genreNames?.[tag] || tag;
 
   const supportedLangRows = [
@@ -85,9 +93,16 @@ export default function GameDetail() {
           <div className="store-title-block">
             <p className="eyebrow">
               {isTool ? t.games.categoryTools : t.games.categoryGames} ·{' '}
-              {isLive ? t.games.statusLive : t.games.statusUpcoming}
+              {isBeta ? betaLabel : isLive ? t.games.statusLive : t.games.statusUpcoming}
             </p>
-            <h1 className="store-title">{title}</h1>
+            <h1 className="store-title" style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
+              <span>{title}</span>
+              {isBeta && (
+                <span className="beta-pill is-lg" data-testid="detail-beta-badge">
+                  {betaLabel}
+                </span>
+              )}
+            </h1>
           </div>
           <Link to="/games" className="btn-secondary store-back-btn">
             <ArrowLeft size={14} aria-hidden="true" />
@@ -111,6 +126,11 @@ export default function GameDetail() {
                   {title}
                 </div>
               )}
+              {isBeta && (
+                <span className="beta-ribbon-badge">
+                  {betaLabel}
+                </span>
+              )}
               <span className={`wax-seal lib-seal${isLive ? '' : ' is-draft'}`} aria-hidden="true">
                 <span>{isLive ? 'live' : 'soon'}</span>
               </span>
@@ -130,7 +150,7 @@ export default function GameDetail() {
             <dl className="store-meta-dl">
               <div className="store-meta-row">
                 <dt>{t.store.metaStatus}</dt>
-                <dd>{isLive ? t.games.statusLive : t.games.statusUpcoming}</dd>
+                <dd>{isBeta ? betaLabel : isLive ? t.games.statusLive : t.games.statusUpcoming}</dd>
               </div>
               <div className="store-meta-row">
                 <dt>{t.store.metaCategory}</dt>
@@ -216,6 +236,13 @@ export default function GameDetail() {
               )}
             </div>
           </div>
+
+          {isBeta && (
+            <div className="store-beta-notice" role="note" data-testid="detail-beta-notice">
+              <span className="beta-pill">{betaLabel}</span>
+              <span>{betaNoticeText}</span>
+            </div>
+          )}
 
           {downloads.length > 0 && (
             <div className="store-downloads-section">

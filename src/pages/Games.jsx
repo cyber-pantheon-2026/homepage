@@ -185,9 +185,11 @@ export default function Games() {
             {filtered.map((g) => {
               const title = g.title[lang] || g.title['zh-TW'];
               const live = g.status === 'live';
+              const isBeta = Boolean(g.beta);
+              const betaLabel = lang === 'en' ? 'BETA' : lang === 'ja' ? 'ベータ版' : 'BETA 測試中';
               const thumbPath = g.thumbnail || g.thumb;
               return (
-                <li key={g.id} className="lib-card">
+                <li key={g.id} className="lib-card" data-beta={isBeta ? 'true' : undefined}>
                   <figure className="lib-art">
                     {thumbPath ? (
                       <img
@@ -202,6 +204,11 @@ export default function Games() {
                         {title}
                       </div>
                     )}
+                    {isBeta && (
+                      <span className="beta-ribbon-badge" data-testid={`beta-badge-${g.id}`}>
+                        {betaLabel}
+                      </span>
+                    )}
                     <span className={`wax-seal lib-seal${live ? '' : ' is-draft'}`} aria-hidden="true">
                       <span>{live ? 'live' : 'soon'}</span>
                     </span>
@@ -212,6 +219,7 @@ export default function Games() {
                       <Link to={`/games/${g.id}`} className="lib-card-trigger">
                         {title}
                       </Link>
+                      {isBeta && <span className="beta-pill">{betaLabel}</span>}
                     </h2>
 
                     <p className="lib-genres">
