@@ -1,7 +1,19 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, ExternalLink, GitBranch, Package, Search, Tag, X } from 'lucide-react';
+import { ChevronDown, ExternalLink, GitBranch, LayoutGrid, LayoutList, Package, Search, Tag, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PLUGIN_CATEGORIES, PLUGIN_PLATFORMS, PLUGINS } from '../data/plugins';
+
+const VIEW_STORAGE_KEY = 'cp-plugins-view-mode';
+
+function readInitialViewMode() {
+  try {
+    const saved = localStorage.getItem(VIEW_STORAGE_KEY);
+    if (saved === 'wide' || saved === 'compact') return saved;
+  } catch {
+    // ignore storage restrictions
+  }
+  return 'wide';
+}
 
 export default function Plugins() {
   const { lang, t } = useLanguage();
@@ -9,8 +21,18 @@ export default function Plugins() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const [platform, setPlatform] = useState('all');
+  const [viewMode, setViewMode] = useState(readInitialViewMode);
   const [lightbox, setLightbox] = useState(null);
   const dialogRef = useRef(null);
+
+  const changeViewMode = (next) => {
+    setViewMode(next);
+    try {
+      localStorage.setItem(VIEW_STORAGE_KEY, next);
+    } catch {
+      // ignore storage restrictions
+    }
+  };
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -100,6 +122,32 @@ export default function Plugins() {
           />
         </label>
 
+        <div className="lib-view-block">
+          <p className="lib-view-label">{t.plugins.viewModeLabel}</p>
+          <div className="plugin-view-toggle" role="group" aria-label={t.plugins.viewModeLabel}>
+            <button
+              type="button"
+              className={`plugin-view-btn${viewMode === 'wide' ? ' active' : ''}`}
+              aria-pressed={viewMode === 'wide'}
+              onClick={() => changeViewMode('wide')}
+              data-testid="plugins-view-wide"
+            >
+              <LayoutList size={14} aria-hidden="true" />
+              <span>{t.plugins.viewWide}</span>
+            </button>
+            <button
+              type="button"
+              className={`plugin-view-btn${viewMode === 'compact' ? ' active' : ''}`}
+              aria-pressed={viewMode === 'compact'}
+              onClick={() => changeViewMode('compact')}
+              data-testid="plugins-view-compact"
+            >
+              <LayoutGrid size={14} aria-hidden="true" />
+              <span>{t.plugins.viewCompact}</span>
+            </button>
+          </div>
+        </div>
+
         <details className="lib-group" open>
           <summary>
             <span>{t.plugins.categoryLabel}</span>
@@ -157,8 +205,55 @@ export default function Plugins() {
 
         {filtered.length === 0 ? (
           <p className="lib-empty">{t.plugins.empty}</p>
+        ) : viewMode === 'compact' ? (
+          <ul className="plugins-compact-grid" role="list" data-testid="plugins-compact-list">
+            {filtered.map((plugin) => {
+              const name = plugin.name[lang] || plugin.name['zh-TW'];
+              const tagline = plugin.tagline[lang] || plugin.tagline['zh-TW'];
+              const primaryHref = plugin.links.openVsx || plugin.links.release || plugin.links.repo;
+              const primaryLabel = plugin.links.openVsx ? t.plugins.openVsx : t.plugins.downloadRelease;
+              const thumbSrc = `${base}${plugin.logo || plugin.preview}`;
+              return (
+                <li key={plugin.id} className="ve-card plugin-compact-card">
+                  <img
+                    src={thumbSrc}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className={`plugin-compact-icon${plugin.logo ? ' is-pixel' : ''}`}
+                  />
+                  <div className="plugin-compact-text">
+                    <h2 className="plugin-compact-title">{name}</h2>
+                    <p className="plugin-compact-sub">{tagline}</p>
+                  </div>
+                  <div className="plugin-compact-actions">
+                    <a
+                      href={primaryHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="nav-icon-link"
+                      aria-label={`${primaryLabel}: ${name}`}
+                      title={primaryLabel}
+                    >
+                      <ExternalLink size={14} aria-hidden="true" />
+                    </a>
+                    <a
+                      href={plugin.links.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="nav-icon-link"
+                      aria-label={`${t.plugins.githubRepo}: ${name}`}
+                      title={t.plugins.githubRepo}
+                    >
+                      <GitBranch size={14} aria-hidden="true" />
+                    </a>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         ) : (
-          <div className="plugins-stack">
+          <div className="plugins-stack" data-testid="plugins-wide-list">
             {filtered.map((plugin) => {
               const name = plugin.name[lang] || plugin.name['zh-TW'];
               const tagline = plugin.tagline[lang] || plugin.tagline['zh-TW'];
