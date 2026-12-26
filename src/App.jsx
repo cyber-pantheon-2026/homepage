@@ -16,6 +16,7 @@ import Plugins from './pages/Plugins';
 import Characters from './pages/Characters';
 import CharacterWiki from './pages/CharacterWiki';
 import About from './pages/About';
+import PrivacyRemote from './pages/PrivacyRemote';
 
 function ScrollToTop({ mainRef }) {
   const { pathname } = useLocation();
@@ -51,6 +52,7 @@ export default function App() {
               <Route path="/characters" element={<Characters />} />
               <Route path="/characters/:slug" element={<CharacterWiki />} />
               <Route path="/about" element={<About />} />
+              <Route path="/privacy/remote" element={<PrivacyRemote />} />
               <Route path="*" element={<Home />} />
             </Routes>
           </main>

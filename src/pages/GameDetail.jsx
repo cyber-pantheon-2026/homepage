@@ -11,6 +11,7 @@ import {
   Globe,
   Monitor,
   Play,
+  ShieldCheck,
   Wrench,
 } from 'lucide-react';
 import gamesManifest from '../../games.json';
@@ -192,6 +193,23 @@ export default function GameDetail() {
                 <GitBranch size={14} aria-hidden="true" />
                 <span>{t.store.githubRepo}</span>
               </a>
+
+              {item.id === 'cyber-pantheon-remote' && (
+                <Link
+                  to="/privacy/remote"
+                  className="btn-secondary"
+                  data-testid="remote-privacy-link"
+                >
+                  <ShieldCheck size={14} aria-hidden="true" />
+                  <span>
+                    {lang === 'en'
+                      ? 'Privacy Policy'
+                      : lang === 'ja'
+                      ? 'プライバシーポリシー'
+                      : '隱私權政策'}
+                  </span>
+                </Link>
+              )}
             </div>
           </div>
 
