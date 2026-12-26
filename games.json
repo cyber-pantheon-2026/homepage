@@ -2,6 +2,51 @@
   "org": "cyber-pantheon-2026",
   "games": [
     {
+      "id": "gemini-academy",
+      "repo": "gemini-academy",
+      "clone_url": "https://github.com/cyber-pantheon-2026/gemini-academy.git",
+      "url": "https://cyber-pantheon-2026.github.io/gemini-academy/",
+      "thumbnail": "assets/covers/gemini-academy.webp",
+      "category": "game",
+      "engine": "React · HTML5 2.5D Isometric Canvas",
+      "platforms": ["Web Browser", "Desktop & Mobile"],
+      "title": {
+        "zh-TW": "哈基米魔法學院",
+        "en": "Gemini Magic Academy",
+        "ja": "ハジミ魔法学院"
+      },
+      "description": {
+        "zh-TW": "放置經營大亨新作！培育哈基米、碳基米、氫基米、氖基米等 8 種元素毛色貓咪魔法學生，在 2.5D 等角校園擴建魔法教室與哈基米魔法食堂，支援真實世界時間離線收益、即時日夜天色與 Google Drive 雲端存檔。",
+        "en": "A cozy 2.5D isometric idle magic school tycoon! Raise 8 elemental Gemini cat wizard variants (Starlight, Carbon, Hydrogen, Neon & rare colors), expand classrooms and the Cat Snack Bar, with real-world offline earnings, live day-night skies, and Google Drive Cloud Save.",
+        "ja": "2.5Dクォータービュー放置経営タイクーン新作！ハジミ・カーボンミ・ハイドロミ・ネオンミなど全8色の猫魔導士を育て、魔法教室とハジミ魔法食堂を拡張しよう。実時間オフライン収益・リアルタイム空模様・Google Driveクラウド同期対応。"
+      },
+      "longDescription": {
+        "zh-TW": "《哈基米魔法學院》是星界萬神殿打造的 2.5D 等角放置經營大亨遊戲。率領哈基米、碳基米、氫基米、氖基米四大創始學院與稀有元素貓咪學生，親眼看著小貓們排隊入學、在元素咒語、魔藥溫室、星界召喚、Prompt 煉金與量子天文台施法上課、前往貓耳星光宿舍與副業「哈基米魔法食堂」品嚐星光拉麵與小魚乾濃湯，最後戴上巫師帽華麗畢業！內建嚴格真實時間（Date.now）24 小時離線掛機結算、即時晨曦白晝黃昏星空光照與 Google Drive 雲端存檔。",
+        "en": "Gemini Magic Academy is Cyber Pantheon's 2.5D isometric idle tycoon game. Lead the 4 Founding Gemini Houses—Starlight, Carbon, Hydrogen, and Neon—plus unlockable rare elemental cat variants as adorable students queue at the gate, cast spells in magical classrooms, recharge at the dorm, dine at the bustling Cat Snack Bar, and graduate in wizard hats! Built with a real-world Date.now() 24-hour offline earnings clock, live local day-night lighting, trilingual UI, and Google Drive Cloud Save.",
+        "ja": "『ハジミ魔法学院』は電脳万神殿が贈る2.5Dクォータービュー放置経営タイクーンです。ハジミ・カーボンミ・ハイドロミ・ネオンミの4創設寮と希少カラーの猫生徒たちが登校し、各種魔法教室での詠唱授業、星光寮での休憩、魔法食堂での星光ラーメン提供を経て立派な魔導士へと卒業していきます。実時間（Date.now）24時間オフライン収益精算、ローカル時刻に連動する空模様、Google Driveクラウドセーブを完備。"
+      },
+      "features": {
+        "zh-TW": [
+          "即時 2.5D 等角互動校園：拖曳縮放、排隊擁擠警示與點擊建築直接升級",
+          "4 大創始 Gemini 貓咪花色＋4 種稀有元素色收集，搭配導師團與魔法食堂副業",
+          "真實世界時間 24 小時離線掛機結算、即時日夜天色與 Google Drive 雲端存檔"
+        ],
+        "en": [
+          "Interactive 2.5D isometric campus with drag-pan, zoom, queue alerts & instant upgrades",
+          "4 Founding Gemini cat houses + 4 rare elemental variants, Faculty mentors & Cat Snack Bar",
+          "Real-world Date.now() 24h offline earnings, live day-night skies & Google Drive Cloud Save"
+        ],
+        "ja": [
+          "ドラッグ・ズーム対応2.5D等角キャンパスと行列混雑アラート＆直感強化UI",
+          "4創設寮＋4希少カラーのジェミニ猫図鑑、講師陣育成、魔法食堂サイドビジネス",
+          "実時間24時間オフライン精算、ローカル時刻連動の空模様＆Google Drive同期"
+        ]
+      },
+      "tags": ["Simulation", "Idle"],
+      "status": "live",
+      "cloneable": true
+    },
+    {
       "id": "pantheon-survivors",
       "repo": "pantheon-survivors",
       "clone_url": "https://github.com/cyber-pantheon-2026/pantheon-survivors.git",
