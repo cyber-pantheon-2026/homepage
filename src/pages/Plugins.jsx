@@ -205,63 +205,23 @@ export default function Plugins() {
 
         {filtered.length === 0 ? (
           <p className="lib-empty">{t.plugins.empty}</p>
-        ) : viewMode === 'compact' ? (
-          <ul className="plugins-compact-grid" role="list" data-testid="plugins-compact-list">
-            {filtered.map((plugin) => {
-              const name = plugin.name[lang] || plugin.name['zh-TW'];
-              const tagline = plugin.tagline[lang] || plugin.tagline['zh-TW'];
-              const primaryHref = plugin.links.openVsx || plugin.links.release || plugin.links.repo;
-              const primaryLabel = plugin.links.openVsx ? t.plugins.openVsx : t.plugins.downloadRelease;
-              const thumbSrc = `${base}${plugin.logo || plugin.preview}`;
-              return (
-                <li key={plugin.id} className="ve-card plugin-compact-card">
-                  <img
-                    src={thumbSrc}
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    className={`plugin-compact-icon${plugin.logo ? ' is-pixel' : ''}`}
-                  />
-                  <div className="plugin-compact-text">
-                    <h2 className="plugin-compact-title">{name}</h2>
-                    <p className="plugin-compact-sub">{tagline}</p>
-                  </div>
-                  <div className="plugin-compact-actions">
-                    <a
-                      href={primaryHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="nav-icon-link"
-                      aria-label={`${primaryLabel}: ${name}`}
-                      title={primaryLabel}
-                    >
-                      <ExternalLink size={14} aria-hidden="true" />
-                    </a>
-                    <a
-                      href={plugin.links.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="nav-icon-link"
-                      aria-label={`${t.plugins.githubRepo}: ${name}`}
-                      title={t.plugins.githubRepo}
-                    >
-                      <GitBranch size={14} aria-hidden="true" />
-                    </a>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
         ) : (
-          <div className="plugins-stack" data-testid="plugins-wide-list">
+          <div
+            className={`plugins-stack${viewMode === 'compact' ? ' is-compact' : ''}`}
+            data-testid={viewMode === 'compact' ? 'plugins-compact-list' : 'plugins-wide-list'}
+          >
             {filtered.map((plugin) => {
+              const isCompact = viewMode === 'compact';
               const name = plugin.name[lang] || plugin.name['zh-TW'];
               const tagline = plugin.tagline[lang] || plugin.tagline['zh-TW'];
               const summary = plugin.summary[lang] || plugin.summary['zh-TW'];
               const highlights = plugin.highlights[lang] || plugin.highlights['zh-TW'];
 
               return (
-                <article key={plugin.id} className="ve-card plugin-card is-steam-row">
+                <article
+                  key={plugin.id}
+                  className={`ve-card plugin-card is-steam-row${isCompact ? ' is-compact' : ''}`}
+                >
                   <div className="plugin-preview-col">
                     <button
                       type="button"
@@ -279,9 +239,11 @@ export default function Plugins() {
                         <span>{plugin.sealText}</span>
                       </span>
                     </button>
-                    <p className="t-meta" style={{ margin: '0.5rem 0 0', textAlign: 'right' }}>
-                      {plugin.platform} · {plugin.version}
-                    </p>
+                    {!isCompact && (
+                      <p className="t-meta" style={{ margin: '0.5rem 0 0', textAlign: 'right' }}>
+                        {plugin.platform} · {plugin.version}
+                      </p>
+                    )}
                   </div>
 
                   <div className="plugin-info-col">
@@ -307,38 +269,54 @@ export default function Plugins() {
                           className="plugin-emblem"
                         />
                       )}
-                      <h2 className="section-title" style={{ fontSize: 'var(--fs-xl)', marginBottom: 0 }}>
+                      <h2
+                        className="section-title"
+                        style={{
+                          fontSize: isCompact ? 'var(--fs-lg)' : 'var(--fs-xl)',
+                          marginBottom: 0,
+                        }}
+                      >
                         {name}
                       </h2>
                     </div>
 
-                    <p className="t-meta" style={{ color: 'var(--brass-300)', margin: '0.28rem 0 0.75rem' }}>
+                    <p
+                      className="t-meta"
+                      style={{
+                        color: 'var(--brass-300)',
+                        margin: isCompact ? '0.25rem 0 0.7rem' : '0.28rem 0 0.75rem',
+                      }}
+                    >
                       {tagline}
                     </p>
 
-                    <p style={{ margin: '0 0 0.85rem', color: 'var(--text-2)', fontSize: 'var(--fs-sm)' }}>
-                      {summary}
-                    </p>
+                    {!isCompact && (
+                      <>
+                        <p style={{ margin: '0 0 0.85rem', color: 'var(--text-2)', fontSize: 'var(--fs-sm)' }}>
+                          {summary}
+                        </p>
 
-                    <ul className="plugin-features">
-                      {highlights.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
+                        <ul className="plugin-features">
+                          {highlights.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
 
-                    {plugin.openVsxId && (
-                      <p className="t-meta" style={{ margin: '0.85rem 0 1rem' }}>
-                        Open VSX ID: <code>{plugin.openVsxId}</code>
-                      </p>
+                        {plugin.openVsxId && (
+                          <p className="t-meta" style={{ margin: '0.85rem 0 1rem' }}>
+                            Open VSX ID: <code>{plugin.openVsxId}</code>
+                          </p>
+                        )}
+
+                        {plugin.storeStatus && (
+                          <p className="t-meta plugin-store-status">
+                            {plugin.storeStatus[lang] || plugin.storeStatus['zh-TW']}
+                          </p>
+                        )}
+                      </>
                     )}
 
-                    {plugin.storeStatus && (
-                      <p className="t-meta plugin-store-status">
-                        {plugin.storeStatus[lang] || plugin.storeStatus['zh-TW']}
-                      </p>
-                    )}
-
-                    <div className="plugin-cta-group">
+                    <div className={`plugin-cta-group${isCompact ? ' is-compact' : ''}`}>
                       <div className="hero-cta-row">
                         {plugin.links.openVsx ? (
                           <a
@@ -394,9 +372,21 @@ export default function Plugins() {
                           <GitBranch size={14} aria-hidden="true" />
                           <span>{t.plugins.githubRepo}</span>
                         </a>
+
+                        {isCompact && plugin.links.chromeWebStore && (
+                          <a
+                            href={plugin.links.chromeWebStore}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-primary"
+                          >
+                            <span>{t.plugins.chromeWebStore}</span>
+                            <ExternalLink size={14} aria-hidden="true" />
+                          </a>
+                        )}
                       </div>
 
-                      {plugin.links.chromeWebStore && (
+                      {!isCompact && plugin.links.chromeWebStore && (
                         <div className="hero-cta-row">
                           <a
                             href={plugin.links.chromeWebStore}
