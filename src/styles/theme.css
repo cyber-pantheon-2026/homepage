@@ -3612,6 +3612,336 @@ dialog.dossier-dialog::backdrop {
   border-top: var(--border-hair);
 }
 
+/* ── Steam Store Item Page (/games/:slug) ───────────────────── */
+.store-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.store-title-block {
+  min-width: 0;
+}
+
+.store-title {
+  margin: 0;
+  font: 600 var(--fs-2xl) / 1.2 var(--font-display);
+  color: var(--parchment-50);
+}
+
+.store-back-btn {
+  padding: 0.48rem 0.85rem;
+  font-size: var(--fs-xs);
+}
+
+.store-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: stretch;
+  margin-bottom: var(--sp-5);
+}
+
+.store-media-card {
+  padding: var(--sp-3);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.store-hero-media {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-1);
+  background: var(--ink-950);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+
+.store-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.store-summary-card {
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.store-mini-header {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  border-radius: var(--radius-1);
+  background: var(--ink-950);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+
+.store-mini-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.store-short-desc {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  line-height: 1.65;
+}
+
+.store-meta-dl {
+  margin: 0;
+  border-top: var(--border-hair);
+}
+
+.store-meta-row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.42rem 0;
+  border-bottom: var(--border-hair);
+  font-size: var(--fs-xs);
+}
+
+.store-meta-row dt {
+  font-weight: 600;
+  color: var(--brass-400);
+}
+
+.store-meta-row dd {
+  margin: 0;
+  color: var(--parchment-50);
+  overflow-wrap: anywhere;
+}
+
+.store-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: auto;
+}
+
+.store-action-box {
+  padding: var(--sp-4) var(--sp-5);
+  margin-bottom: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.store-launch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+
+.store-launch-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.store-launch-heading {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 600 var(--fs-xl) / 1.2 var(--font-display);
+  color: var(--parchment-50);
+}
+
+.store-launch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.store-primary-cta {
+  padding-inline: 1.6rem;
+}
+
+.store-downloads-section {
+  padding-top: var(--sp-4);
+  border-top: var(--border-hair);
+}
+
+.store-downloads-label {
+  margin: 0 0 var(--sp-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font: 600 var(--fs-xs) / 1.2 var(--font-caps);
+  letter-spacing: 0.12em;
+  color: var(--brass-300);
+}
+
+.store-downloads-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.store-download-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-1);
+  background: rgba(12, 10, 16, 0.65);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+
+.store-download-info {
+  min-width: 0;
+  flex: 1 1 16rem;
+}
+
+.store-download-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  color: var(--parchment-50);
+  font-size: var(--fs-sm);
+}
+
+.store-download-btn {
+  padding: 0.55rem 1rem;
+  font-size: var(--fs-xs);
+  flex-shrink: 0;
+}
+
+.store-lower-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+.store-detail-main,
+.store-detail-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  min-width: 0;
+}
+
+.store-detail-section,
+.store-aside-card {
+  padding: var(--sp-5);
+}
+
+.store-features-list {
+  gap: 0.55rem;
+  font-size: var(--fs-md);
+}
+
+.store-aside-heading {
+  margin: 0 0 var(--sp-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font: 600 var(--fs-md) / 1.2 var(--font-display);
+  color: var(--brass-300);
+}
+
+.store-lang-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-xs);
+}
+
+.store-lang-table th,
+.store-lang-table td {
+  padding: 0.48rem 0.35rem;
+  border-bottom: var(--border-hair);
+  text-align: center;
+}
+
+.store-lang-table th:first-child,
+.store-lang-table td:first-child {
+  text-align: left;
+  color: var(--parchment-50);
+}
+
+.store-lang-table th {
+  color: var(--brass-400);
+  font-weight: 600;
+}
+
+.store-check {
+  color: var(--brass-300);
+  vertical-align: middle;
+}
+
+.store-more-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.store-more-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem;
+  border-radius: var(--radius-1);
+  background: rgba(12, 10, 16, 0.55);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  color: var(--parchment-50);
+  transition: box-shadow var(--dur-1), background-color var(--dur-1);
+}
+
+.store-more-item:hover {
+  background: rgba(195, 157, 87, 0.1);
+  box-shadow: inset 0 0 0 1px var(--brass-300);
+}
+
+.store-more-thumb {
+  width: 72px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.store-more-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.store-more-name {
+  font: 600 var(--fs-sm) / 1.25 var(--font-display);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* ── Colophon Footer ────────────────────────────────────────── */
 .footer {
   margin-top: var(--sp-7);
@@ -3666,8 +3996,14 @@ dialog.dossier-dialog::backdrop {
   }
 
   .dossier-grid,
-  .manga-series-lower {
+  .manga-series-lower,
+  .store-hero-grid,
+  .store-lower-grid {
     grid-template-columns: 1fr;
+  }
+
+  .store-mini-header {
+    display: none;
   }
 
   .wiki-layout {
@@ -3951,6 +4287,18 @@ dialog.dossier-dialog::backdrop {
 
   .video-shorts-grid {
     grid-template-columns: 1fr;
+  }
+
+  .store-launch-actions,
+  .store-launch-actions a,
+  .store-download-btn {
+    width: 100%;
+  }
+
+  .store-action-box,
+  .store-detail-section,
+  .store-aside-card {
+    padding: var(--sp-4);
   }
 }
 

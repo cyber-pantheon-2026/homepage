@@ -4,8 +4,8 @@ export const PLUGIN_PLATFORMS = ['all', 'Open VSX', 'VS Code', 'Chrome Web Store
 export const PLUGINS = [
   {
     id: 'cyber-pantheon-office',
-    version: 'v2.5.0',
-    sealText: '2.5',
+    version: 'v2.6.0',
+    sealText: '2.6',
     category: 'ide',
     platformTags: ['Open VSX', 'VS Code'],
     openVsxId: 'cyber-pantheon-2026.cyber-pantheon-office',
@@ -55,14 +55,14 @@ export const PLUGINS = [
     },
     links: {
       openVsx: 'https://open-vsx.org/extension/cyber-pantheon-2026/cyber-pantheon-office',
-      release: 'https://github.com/cyber-pantheon-2026/cyber_patheon_plugin/releases/tag/office-v2.5.0',
+      release: 'https://github.com/cyber-pantheon-2026/cyber_patheon_plugin/releases/tag/office-v2.6.0',
       repo: 'https://github.com/cyber-pantheon-2026/cyber_patheon_plugin/tree/main/cyber_pantheon_office',
     },
   },
   {
     id: 'cyber-pantheon-pet',
-    version: 'v1.3.1',
-    sealText: '1.3',
+    version: 'v1.4.0',
+    sealText: '1.4',
     category: 'ide',
     platformTags: ['Open VSX', 'VS Code'],
     openVsxId: 'cyber-pantheon-2026.cyber-pantheon-pet',
@@ -107,6 +107,54 @@ export const PLUGINS = [
     links: {
       openVsx: 'https://open-vsx.org/extension/cyber-pantheon-2026/cyber-pantheon-pet',
       repo: 'https://github.com/cyber-pantheon-2026/cyber_patheon_plugin/tree/main/cyber_pantheon_pet',
+    },
+  },
+  {
+    id: 'cyber-pantheon-remote',
+    version: 'v1.0.0',
+    sealText: '1.0',
+    category: 'ide',
+    platformTags: ['Open VSX', 'VS Code'],
+    openVsxId: 'cyber-pantheon-2026.cyber-pantheon-remote',
+    platform: 'Antigravity IDE · VS Code · Flutter',
+    preview: 'images/games/cyber-pantheon-remote-thumb.webp',
+    name: {
+      'zh-TW': 'Cyber Pantheon Remote',
+      en: 'Cyber Pantheon Remote',
+      ja: 'Cyber Pantheon Remote',
+    },
+    tagline: {
+      'zh-TW': '跨平台 Flutter 手機遠端遙控與 Antigravity IDE 代理指令擴充套件',
+      en: 'Cross-Platform Flutter Mobile Remote & Antigravity IDE Agent Control Extension',
+      ja: 'クロスプラットフォームFlutterモバイル遠隔操作＆Antigravity IDE拡張機能',
+    },
+    summary: {
+      'zh-TW':
+        '將本機 Antigravity IDE 與 Flutter 跨平台手機應用程式無縫配對，隨時隨地監控 AI 代理工作進度、發送指令並遠端掌控開發工作區。已正式上架 Open VSX 商店並提供 `.vsix` 直連下載。',
+      en: 'Pair your local Antigravity IDE or VS Code workspace with the cross-platform Flutter mobile client to monitor AI agent runs and send remote commands from anywhere. Published on Open VSX with direct .vsix downloads.',
+      ja: 'ローカルのAntigravity IDEやVS CodeとFlutterモバイルアプリを連携させ、外出先からでもAIエージェントの稼働監視と遠隔コマンド送信を実現します。Open VSX公開済み・.vsix直接配布対応。',
+    },
+    highlights: {
+      'zh-TW': [
+        '已正式上架 Open VSX 商店，支援一鍵安裝與自動更新',
+        '搭配 Flutter Android / iOS 手機端即時監控與遠端發送指令',
+        '同時提供 `.vsix` 離線安裝包與 GitHub Actions 自動化手機建置產物',
+      ],
+      en: [
+        'Published on Open VSX for instant install and automatic updates',
+        'Pairs with Flutter Android & iOS companion app for remote monitoring and commands',
+        'Includes direct .vsix offline package and GitHub Actions mobile builds',
+      ],
+      ja: [
+        'Open VSXストア公開済み・ワンクリック導入と自動更新に対応',
+        'Flutter製Android / iOSアプリと連携したリアルタイム遠隔監視＆操作',
+        '.vsixオフラインパッケージとGitHub Actionsモバイルビルドも併せて提供',
+      ],
+    },
+    links: {
+      openVsx: 'https://open-vsx.org/extension/cyber-pantheon-2026/cyber-pantheon-remote',
+      release: 'https://github.com/cyber-pantheon-2026/cyber-pantheon-remote/raw/main/extension/cyber-pantheon-remote-1.0.0.vsix',
+      repo: 'https://github.com/cyber-pantheon-2026/cyber-pantheon-remote',
     },
   },
   {

@@ -8,6 +8,7 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Videos from './pages/Videos';
 import Games from './pages/Games';
+import GameDetail from './pages/GameDetail';
 import Manga from './pages/Manga';
 import MangaSeries from './pages/MangaSeries';
 import MangaReader from './pages/MangaReader';
@@ -42,6 +43,7 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/videos" element={<Videos />} />
               <Route path="/games" element={<Games />} />
+              <Route path="/games/:slug" element={<GameDetail />} />
               <Route path="/manga" element={<Manga />} />
               <Route path="/manga/:seriesId" element={<MangaSeries />} />
               <Route path="/manga/:seriesId/:chapterId" element={<MangaReader />} />

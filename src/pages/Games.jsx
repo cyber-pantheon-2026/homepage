@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, ExternalLink, GitBranch, Search, X } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ChevronDown, ExternalLink, GitBranch, Search } from 'lucide-react';
 import gamesManifest from '../../games.json';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -12,21 +13,8 @@ export default function Games() {
   const [category, setCategory] = useState('ALL');
   const [genre, setGenre] = useState('ALL');
   const [status, setStatus] = useState('ALL');
-  const [selectedGame, setSelectedGame] = useState(null);
-  const dialogRef = useRef(null);
 
   const isToolItem = (g) => g.category === 'tool' || (g.tags || []).includes('Tools');
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (selectedGame && !dialog.open) {
-      dialog.showModal();
-    } else if (!selectedGame && dialog.open) {
-      dialog.close();
-    }
-  }, [selectedGame]);
-
   const genreLabel = (tag) => t.games.genreNames?.[tag] || tag;
 
   const categoryCounts = useMemo(() => {
@@ -55,6 +43,8 @@ export default function Games() {
       const haystack = [
         g.id,
         g.repo,
+        g.engine || '',
+        ...(g.platforms || []),
         g.title?.['zh-TW'],
         g.title?.en,
         g.title?.ja,
@@ -219,13 +209,9 @@ export default function Games() {
 
                   <div className="lib-body">
                     <h2 className="lib-card-title">
-                      <button
-                        type="button"
-                        className="lib-card-trigger"
-                        onClick={() => setSelectedGame(g)}
-                      >
+                      <Link to={`/games/${g.id}`} className="lib-card-trigger">
                         {title}
-                      </button>
+                      </Link>
                     </h2>
 
                     <p className="lib-genres">
@@ -274,92 +260,6 @@ export default function Games() {
           <p style={{ marginBottom: 0 }}>{t.games.comicsBannerDesc}</p>
         </article>
       </div>
-
-      {/* Native <dialog> Parchment Dossier Modal */}
-      <dialog
-        ref={dialogRef}
-        className="dossier-dialog"
-        aria-labelledby="game-dossier-title"
-        onClose={() => setSelectedGame(null)}
-        onClick={(e) => {
-          if (e.target === dialogRef.current) setSelectedGame(null);
-        }}
-      >
-        {selectedGame && (
-          <div className="paper dossier-frame">
-            <div className="dossier-topbar">
-              <span className="meta">
-                {selectedGame.status === 'live' ? t.games.statusLive : t.games.statusUpcoming} ·{' '}
-                {(selectedGame.tags || []).map((tag) => genreLabel(tag)).join(' · ')}
-              </span>
-              <button
-                type="button"
-                className="dossier-close-inline"
-                onClick={() => setSelectedGame(null)}
-                aria-label={t.games.closeModal}
-              >
-                <X size={17} aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="dossier-scroll">
-              {(selectedGame.thumbnail || selectedGame.thumb) && (
-                <img
-                  src={`${base}${selectedGame.thumbnail || selectedGame.thumb}`}
-                  alt=""
-                  className="dossier-game-thumb"
-                />
-              )}
-
-              <h2
-                id="game-dossier-title"
-                className="letterpress-on-paper"
-                style={{ marginBottom: '0.9rem' }}
-              >
-                {selectedGame.title[lang] || selectedGame.title['zh-TW']}
-              </h2>
-
-              <p className="dropcap">
-                {selectedGame.longDescription?.[lang] ||
-                  selectedGame.description[lang] ||
-                  selectedGame.description['zh-TW']}
-              </p>
-
-              <div className="meta dossier-aliases" style={{ margin: '1.25rem 0 1.4rem', display: 'grid', gap: '0.35rem' }}>
-                <div>
-                  <strong>{t.games.repoLabel}: </strong>
-                  https://github.com/{gamesManifest.org}/{selectedGame.repo}
-                </div>
-                <div>
-                  <strong>{t.games.urlLabel}: </strong>
-                  {selectedGame.url}
-                </div>
-              </div>
-
-              <div className="hero-cta-row">
-                <a
-                  href={selectedGame.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary"
-                >
-                  <span>{t.games.openGame}</span>
-                  <ExternalLink size={15} aria-hidden="true" />
-                </a>
-                <a
-                  href={`https://github.com/${gamesManifest.org}/${selectedGame.repo}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary"
-                >
-                  <GitBranch size={15} aria-hidden="true" />
-                  <span>GitHub</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        )}
-      </dialog>
     </section>
   );
 }
