@@ -348,30 +348,30 @@
         "ja": "電脳万神殿 リモートコントロール"
       },
       "description": {
-        "zh-TW": "以 Flutter 與 Antigravity 擴充套件打造的跨平台遠端控制工具！讓你透過手機即時監控並遠端操控開發環境與 AI 代理任務。",
-        "en": "A cross-platform Flutter mobile app paired with an Antigravity IDE extension for monitoring and remotely controlling your studio workspace and AI agent runs from anywhere.",
-        "ja": "Flutter製モバイルアプリとAntigravity IDE拡張機能を連携させたクロスプラットフォーム遠隔操作ツール。スマートフォンから開発環境とAIエージェントの稼働を即座に制御できます。"
+        "zh-TW": "以 Flutter 與 Antigravity 擴充套件打造的跨平台遠端控制工具！由用戶自訂家用路由器連接埠轉發與防火牆規則直連本機擴充套件，預設可自訂冷門埠號 48731，純手機端與擴充套件獨立運作。",
+        "en": "A standalone Flutter mobile app and Antigravity IDE extension for remote workspace control. Connect directly to your local extension through custom router port forwarding and firewall rules using configurable non-standard port 48731.",
+        "ja": "Flutter製モバイルアプリとAntigravity IDE拡張機能のみで完結する遠隔操作ツール。ルーターのポートフォワーディングとファイアウォール設定でローカル拡張機能へ直接接続でき、既定ポート48731も自由にカスタマイズ可能です。"
       },
       "longDescription": {
-        "zh-TW": "《星界萬神殿遠端遙控》整合 Flutter 跨平台手機應用程式與 Antigravity IDE 擴充套件，專為多代理自動化開發流程設計。無論離開座位或在通勤途中，皆可透過手機即時檢視任務進度、觸發指令與遠端操控本機工作區，搭配開源 `.vsix` 擴充套件與自動化 CI 建置流程，開箱即用。",
-        "en": "Cyber Pantheon Remote combines a cross-platform Flutter mobile client with a dedicated Antigravity IDE extension tailored for autonomous agent workflows. Monitor live task progress, send prompts, and control your local workspace directly from Android or iOS, backed by a ready-to-install .vsix extension package and automated GitHub Actions mobile builds.",
-        "ja": "『電脳万神殿 リモートコントロール』は、Flutter製モバイルクライアントと専用Antigravity IDE拡張機能を統合した自律エージェント運用向け遠隔操作ツールです。席を離れていてもAndroid / iOS端末から作業状況の確認やコマンド送信が可能で、導入用.vsixパッケージとCI自動ビルドを備えています。"
+        "zh-TW": "《星界萬神殿遠端遙控》整合 Flutter 跨平台手機應用程式與 Antigravity IDE 擴充套件，完全無需中繼伺服器，純由手機端與本機擴充套件獨立運作。由用戶自行於家用路由器設定連接埠轉發與防火牆規則直連本機 Antigravity Extension（內建可自訂冷門預設埠號 48731），即可隨時隨地透過手機即時監控 AI 代理工作進度與發送遠端指令。",
+        "en": "Cyber Pantheon Remote pairs a cross-platform Flutter mobile client directly with a dedicated Antigravity IDE extension as a pure standalone App-plus-Extension workflow. Configure your own home router port forwarding and firewall rules to connect straight to your local Antigravity Extension on customizable non-standard default port 48731, giving you full private remote control over AI agent runs from Android or iOS.",
+        "ja": "『電脳万神殿 リモートコントロール』は、中継サーバー不要でFlutter製モバイルアプリとAntigravity IDE拡張機能だけで独立動作する遠隔操作ツールです。ご自宅のルーターのポートフォワーディングとファイアウォール設定でローカル拡張機能へ直接接続し、変更可能な既定ポート48731を通じて外出先からでも安全にAIエージェントの監視と操作が行えます。"
       },
       "features": {
         "zh-TW": [
-          "Flutter 跨平台 Android 與 iOS 遠端監控及指令發送介面",
-          "專屬 Antigravity IDE / VS Code `.vsix` 擴充套件快速配對連線",
-          "GitHub Actions 自動化建置最新手機安裝檔與完全開源程式碼"
+          "純手機 App 與 Antigravity 擴充套件獨立運作，不依賴任何第三方中繼服務",
+          "由用戶自訂家用路由器連接埠轉發與防火牆規則直連本機，支援自訂冷門預設埠號 48731",
+          "已上架 Open VSX 商店並於 GitHub Releases 提供 Android APK 與 .vsix 安裝檔"
         ],
         "en": [
-          "Cross-platform Flutter Android & iOS companion for live monitoring and remote commands",
-          "Dedicated Antigravity IDE / VS Code .vsix extension for fast local pairing",
-          "Automated GitHub Actions CI builds alongside full open-source repository access"
+          "Pure standalone App + Extension architecture with zero third-party relay servers",
+          "Direct local connection via user-configured router port forwarding and firewall rules on customizable port 48731",
+          "Published on Open VSX with ready-to-install Android APK and .vsix packages on GitHub Releases"
         ],
         "ja": [
-          "Android / iOS対応のFlutter製リアルタイム監視・遠隔操作クライアント",
-          "Antigravity IDE / VS Code用.vsix拡張機能によるスムーズなローカル連携",
-          "GitHub Actionsによる自動ビルド配布と完全オープンソース設計"
+          "外部リレー不要の純アプリ＋拡張機能による完全独立動作アーキテクチャ",
+          "ルーターのポートフォワーディングとファイアウォール設定でローカルへ直接接続、既定ポート48731は変更可能",
+          "Open VSXストア公開済み・GitHub ReleasesからAndroid APKおよび.vsixを直接入手可能"
         ]
       },
       "downloads": [
@@ -392,32 +392,17 @@
         },
         {
           "label": {
-            "zh-TW": "直接下載 Antigravity 擴充套件 (.vsix)",
-            "en": "Download Extension Package (.vsix)",
-            "ja": "拡張機能パッケージ (.vsix) を直接入手"
+            "zh-TW": "前往 GitHub Releases 下載 Android APK 與 .vsix",
+            "en": "Download Android APK & .vsix on GitHub Releases",
+            "ja": "GitHub Releases から Android APK・.vsix を入手"
           },
-          "platform": "Antigravity IDE / VS Code (.vsix)",
-          "version": "v1.0.0",
-          "url": "https://github.com/cyber-pantheon-2026/cyber-pantheon-remote/raw/main/extension/cyber-pantheon-remote-1.0.0.vsix",
+          "platform": "Android APK · Antigravity .vsix",
+          "version": "Latest Release",
+          "url": "https://github.com/cyber-pantheon-2026/cyber-pantheon-remote/releases/latest",
           "note": {
-            "zh-TW": "直接下載 .vsix 並於編輯器選擇「從 VSIX 安裝」",
-            "en": "Direct .vsix package — install via Extensions -> Install from VSIX",
-            "ja": ".vsixを直接入手し、拡張機能メニューから「VSIXからインストール」を選択"
-          }
-        },
-        {
-          "label": {
-            "zh-TW": "Flutter Android / iOS 建置下載頁",
-            "en": "Flutter Android / iOS CI Builds",
-            "ja": "Flutter Android / iOS ビルド入手"
-          },
-          "platform": "Android APK / iOS (GitHub Actions)",
-          "version": "CI Latest",
-          "url": "https://github.com/cyber-pantheon-2026/cyber-pantheon-remote/actions",
-          "note": {
-            "zh-TW": "前往 GitHub Actions 最新成功建置下載手機安裝產物",
-            "en": "Grab the latest Android APK and iOS build artifacts from GitHub Actions",
-            "ja": "GitHub Actionsの最新成功ビルドからモバイル用成果物をダウンロード"
+            "zh-TW": "直接下載最新正式發布的 Android 手機安裝檔與離線 .vsix 套件",
+            "en": "Download the latest official Android APK and offline .vsix extension release",
+            "ja": "最新の公式Android APKおよびオフライン導入用.vsixパッケージを直接ダウンロード"
           }
         }
       ],

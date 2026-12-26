@@ -130,30 +130,30 @@ export const PLUGINS = [
     },
     summary: {
       'zh-TW':
-        '將本機 Antigravity IDE 與 Flutter 跨平台手機應用程式無縫配對，隨時隨地監控 AI 代理工作進度、發送指令並遠端掌控開發工作區。已正式上架 Open VSX 商店並提供 `.vsix` 直連下載。',
-      en: 'Pair your local Antigravity IDE or VS Code workspace with the cross-platform Flutter mobile client to monitor AI agent runs and send remote commands from anywhere. Published on Open VSX with direct .vsix downloads.',
-      ja: 'ローカルのAntigravity IDEやVS CodeとFlutterモバイルアプリを連携させ、外出先からでもAIエージェントの稼働監視と遠隔コマンド送信を実現します。Open VSX公開済み・.vsix直接配布対応。',
+        '純由 Flutter 手機 App 與本機 Antigravity 擴充套件獨立運作的遠端控制工具。由用戶自訂家用路由器連接埠轉發與防火牆規則直連本機擴充套件（可自訂冷門預設埠號 48731），已上架 Open VSX 並於 GitHub Releases 提供 Android APK 與 .vsix 下載。',
+      en: 'A pure standalone Flutter mobile app and Antigravity IDE extension for remote workspace control. Connect directly to your local extension through custom router port forwarding and firewall rules on customizable port 48731, available on Open VSX and GitHub Releases.',
+      ja: '外部リレー不要でFlutterアプリとAntigravity拡張機能だけで独立動作する遠隔操作ツール。ルーターのポートフォワーディングとファイアウォール設定で既定ポート48731へ直接接続でき、Open VSXとGitHub Releasesで配布中です。',
     },
     highlights: {
       'zh-TW': [
-        '已正式上架 Open VSX 商店，支援一鍵安裝與自動更新',
-        '搭配 Flutter Android / iOS 手機端即時監控與遠端發送指令',
-        '同時提供 `.vsix` 離線安裝包與 GitHub Actions 自動化手機建置產物',
+        '純 App 與擴充套件獨立運作，由用戶自訂路由器連接埠轉發與防火牆直連（預設埠號 48731 可自訂）',
+        '已正式上架 Open VSX 商店，支援 Antigravity IDE 與 VS Code 一鍵安裝更新',
+        '於 GitHub Releases 同步提供 Android APK 與離線 .vsix 安裝檔',
       ],
       en: [
+        'Pure standalone App + Extension direct connection via custom router port forwarding & firewall rules (default port 48731)',
         'Published on Open VSX for instant install and automatic updates',
-        'Pairs with Flutter Android & iOS companion app for remote monitoring and commands',
-        'Includes direct .vsix offline package and GitHub Actions mobile builds',
+        'Android APK and offline .vsix packages available directly on GitHub Releases',
       ],
       ja: [
+        'ルーターのポートフォワーディングとファイアウォール設定による純アプリ＋拡張機能の直接接続（既定ポート48731は変更可能）',
         'Open VSXストア公開済み・ワンクリック導入と自動更新に対応',
-        'Flutter製Android / iOSアプリと連携したリアルタイム遠隔監視＆操作',
-        '.vsixオフラインパッケージとGitHub Actionsモバイルビルドも併せて提供',
+        'GitHub ReleasesにてAndroid APKとオフライン.vsixパッケージを配布',
       ],
     },
     links: {
       openVsx: 'https://open-vsx.org/extension/cyber-pantheon-2026/cyber-pantheon-remote',
-      release: 'https://github.com/cyber-pantheon-2026/cyber-pantheon-remote/raw/main/extension/cyber-pantheon-remote-1.0.0.vsix',
+      release: 'https://github.com/cyber-pantheon-2026/cyber-pantheon-remote/releases/latest',
       repo: 'https://github.com/cyber-pantheon-2026/cyber-pantheon-remote',
     },
   },
