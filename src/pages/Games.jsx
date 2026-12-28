@@ -13,28 +13,37 @@ export default function Games() {
   const [category, setCategory] = useState('ALL');
   const [genre, setGenre] = useState('ALL');
   const [status, setStatus] = useState('ALL');
+  const [showBeta, setShowBeta] = useState(false);
 
   const isToolItem = (g) => g.category === 'tool' || (g.tags || []).includes('Tools');
   const genreLabel = (tag) => t.games.genreNames?.[tag] || tag;
+  const betaToggleLabel =
+    lang === 'en' ? 'Show Beta Games' : lang === 'ja' ? 'ベータ版を表示' : '顯示 Beta 測試中作品';
+
+  const betaTotalCount = useMemo(() => games.filter((g) => Boolean(g.beta)).length, [games]);
+  const visibleGames = useMemo(
+    () => (showBeta ? games : games.filter((g) => !g.beta)),
+    [games, showBeta]
+  );
 
   const categoryCounts = useMemo(() => {
-    const toolsCount = games.filter(isToolItem).length;
+    const toolsCount = visibleGames.filter(isToolItem).length;
     return {
-      ALL: games.length,
-      game: games.length - toolsCount,
+      ALL: visibleGames.length,
+      game: visibleGames.length - toolsCount,
       tool: toolsCount,
     };
-  }, [games]);
+  }, [visibleGames]);
 
   const genreCounts = useMemo(() => {
     const m = new Map();
-    games.forEach((g) => (g.tags || []).forEach((tag) => m.set(tag, (m.get(tag) || 0) + 1)));
+    visibleGames.forEach((g) => (g.tags || []).forEach((tag) => m.set(tag, (m.get(tag) || 0) + 1)));
     return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  }, [games]);
+  }, [visibleGames]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return games.filter((g) => {
+    return visibleGames.filter((g) => {
       if (category === 'game' && isToolItem(g)) return false;
       if (category === 'tool' && !isToolItem(g)) return false;
       if (genre !== 'ALL' && !(g.tags || []).includes(genre)) return false;
@@ -58,7 +67,7 @@ export default function Games() {
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [games, query, category, genre, status, lang]);
+  }, [visibleGames, query, category, genre, status, lang]);
 
   const FilterBtn = ({ active, onClick, label, count }) => (
     <li>
@@ -85,6 +94,20 @@ export default function Games() {
             aria-label={t.games.searchPlaceholder}
           />
         </label>
+
+        {betaTotalCount > 0 && (
+          <label className="lib-beta-toggle" htmlFor="toggle-beta-games">
+            <input
+              id="toggle-beta-games"
+              type="checkbox"
+              checked={showBeta}
+              onChange={(e) => setShowBeta(e.target.checked)}
+              data-testid="toggle-beta-games"
+            />
+            <span className="lib-beta-toggle-text">{betaToggleLabel}</span>
+            <span className="lib-count">{betaTotalCount}</span>
+          </label>
+        )}
 
         <details className="lib-group" open>
           <summary>
@@ -123,7 +146,7 @@ export default function Games() {
               active={genre === 'ALL'}
               onClick={() => setGenre('ALL')}
               label={t.games.allTags}
-              count={games.length}
+              count={visibleGames.length}
             />
             {genreCounts.map(([tag, n]) => (
               <FilterBtn
@@ -156,7 +179,7 @@ export default function Games() {
                       : t.games.statusUpcoming
                 }
                 count={
-                  s === 'ALL' ? games.length : games.filter((g) => g.status === s).length
+                  s === 'ALL' ? visibleGames.length : visibleGames.filter((g) => g.status === s).length
                 }
               />
             ))}
