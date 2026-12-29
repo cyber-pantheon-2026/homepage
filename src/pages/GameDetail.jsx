@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   Check,
+  ChevronLeft,
   ChevronRight,
   Cpu,
   Download,
@@ -10,6 +11,7 @@ import {
   GitBranch,
   Globe,
   Image as ImageIcon,
+  Maximize2,
   Monitor,
   Play,
   ShieldCheck,
@@ -30,6 +32,28 @@ export default function GameDetail() {
     () => allGames.filter((g) => g.id !== slug).slice(0, 4),
     [allGames, slug]
   );
+  const screenshots = useMemo(
+    () => (Array.isArray(item?.screenshots) ? item.screenshots : []),
+    [item]
+  );
+  const [activeShotIdx, setActiveShotIdx] = useState(0);
+  const [lightboxIdx, setLightboxIdx] = useState(null);
+
+  useEffect(() => {
+    setActiveShotIdx(0);
+    setLightboxIdx(null);
+  }, [slug]);
+
+  useEffect(() => {
+    if (lightboxIdx === null || screenshots.length === 0) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxIdx(null);
+      else if (e.key === 'ArrowRight') setLightboxIdx((idx) => (idx + 1) % screenshots.length);
+      else if (e.key === 'ArrowLeft') setLightboxIdx((idx) => (idx - 1 + screenshots.length) % screenshots.length);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxIdx, screenshots.length]);
 
   if (!item) {
     return (
@@ -51,8 +75,10 @@ export default function GameDetail() {
   const longDesc = item.longDescription?.[lang] || item.longDescription?.['zh-TW'] || shortDesc;
   const features = item.features?.[lang] || item.features?.['zh-TW'] || [];
   const downloads = Array.isArray(item.downloads) ? item.downloads : [];
-  const screenshots = Array.isArray(item.screenshots) ? item.screenshots : [];
-  const [lightboxShot, setLightboxShot] = useState(null);
+  const isPortraitGallery = item.screenshotAspect === '9 / 16' || item.id === 'cyber-pantheon-remote';
+  const safeActiveIdx = screenshots.length > 0 ? Math.min(activeShotIdx, screenshots.length - 1) : 0;
+  const activeShot = screenshots[safeActiveIdx] || null;
+  const lightboxShot = lightboxIdx !== null ? screenshots[lightboxIdx] || null : null;
   const thumbPath = item.thumbnail || item.thumb;
   const repoUrl = `https://github.com/${gamesManifest.org}/${item.repo}`;
   const isLive = item.status === 'live';
@@ -287,72 +313,243 @@ export default function GameDetail() {
           {/* Left: About + UI Screenshots + Key Features + Quick Start */}
           <article className="store-detail-main">
             {screenshots.length > 0 && (
-              <section className="ve-card store-detail-section">
-                <h2 className="wiki-h2" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <ImageIcon size={18} aria-hidden="true" />
-                  <span>
-                    {lang === 'en'
-                      ? 'Interface Previews'
-                      : lang === 'ja'
-                      ? '画面プレビュー'
-                      : '介面實機預覽'}
+              <section className="ve-card store-detail-section" data-testid="screenshot-gallery">
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                  <h2 className="wiki-h2" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', margin: 0 }}>
+                    <ImageIcon size={18} aria-hidden="true" />
+                    <span>
+                      {lang === 'en'
+                        ? 'Gameplay & Interface Previews'
+                        : lang === 'ja'
+                        ? '実機スクリーンショット'
+                        : '實機畫面預覽'}
+                    </span>
+                  </h2>
+                  <span className="t-meta">
+                    {safeActiveIdx + 1} / {screenshots.length}
                   </span>
-                </h2>
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-                    gap: 'var(--sp-3)',
-                    marginTop: '0.85rem',
-                  }}
-                >
-                  {screenshots.map((shot, i) => {
-                    const cap = shot.caption?.[lang] || shot.caption?.['zh-TW'] || '';
-                    const fullSrc = `${base}${shot.src}`;
-                    return (
-                      <button
-                        key={shot.src || i}
-                        type="button"
-                        onClick={() => setLightboxShot({ src: fullSrc, caption: cap })}
+                </div>
+
+                {isPortraitGallery ? (
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+                      gap: 'var(--sp-3)',
+                      marginTop: '0.85rem',
+                    }}
+                  >
+                    {screenshots.map((shot, i) => {
+                      const cap = shot.caption?.[lang] || shot.caption?.['zh-TW'] || '';
+                      const fullSrc = `${base}${shot.src}`;
+                      return (
+                        <button
+                          key={shot.src || i}
+                          type="button"
+                          onClick={() => {
+                            setActiveShotIdx(i);
+                            setLightboxIdx(i);
+                          }}
+                          style={{
+                            padding: 0,
+                            border: '1px solid var(--rule)',
+                            borderRadius: 'var(--radius-1)',
+                            overflow: 'hidden',
+                            background: 'rgba(10, 9, 18, 0.72)',
+                            cursor: 'pointer',
+                            textAlign: 'left',
+                            display: 'flex',
+                            flexDirection: 'column',
+                          }}
+                        >
+                          <img
+                            src={fullSrc}
+                            alt={cap || title}
+                            loading="lazy"
+                            style={{
+                              width: '100%',
+                              aspectRatio: '9 / 16',
+                              objectFit: 'cover',
+                              display: 'block',
+                            }}
+                          />
+                          {cap && (
+                            <span
+                              style={{
+                                padding: '0.5rem 0.65rem',
+                                fontSize: 'var(--fs-xs)',
+                                color: 'var(--text-2)',
+                                lineHeight: 1.4,
+                              }}
+                            >
+                              {cap}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div style={{ marginTop: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                    {activeShot && (
+                      <div
                         style={{
-                          padding: 0,
-                          border: '1px solid var(--rule)',
+                          position: 'relative',
                           borderRadius: 'var(--radius-1)',
                           overflow: 'hidden',
-                          background: 'rgba(10, 9, 18, 0.72)',
-                          cursor: 'pointer',
-                          textAlign: 'left',
-                          display: 'flex',
-                          flexDirection: 'column',
+                          border: '1px solid var(--rule)',
+                          background: 'rgba(10, 9, 18, 0.82)',
                         }}
                       >
-                        <img
-                          src={fullSrc}
-                          alt={cap || title}
-                          loading="lazy"
+                        <button
+                          type="button"
+                          data-testid="gallery-hero-zoom"
+                          onClick={() => setLightboxIdx(safeActiveIdx)}
+                          aria-label={lang === 'en' ? 'Zoom screenshot' : '放大檢視截圖'}
                           style={{
+                            padding: 0,
+                            border: 0,
+                            background: 'transparent',
                             width: '100%',
-                            aspectRatio: '9 / 16',
-                            objectFit: 'cover',
                             display: 'block',
+                            cursor: 'zoom-in',
                           }}
-                        />
-                        {cap && (
-                          <span
+                        >
+                          <img
+                            src={`${base}${activeShot.src}`}
+                            alt={activeShot.caption?.[lang] || activeShot.caption?.['zh-TW'] || title}
                             style={{
-                              padding: '0.5rem 0.65rem',
-                              fontSize: 'var(--fs-xs)',
-                              color: 'var(--text-2)',
-                              lineHeight: 1.4,
+                              width: '100%',
+                              aspectRatio: '16 / 9',
+                              objectFit: 'cover',
+                              display: 'block',
+                            }}
+                          />
+                        </button>
+                        {screenshots.length > 1 && (
+                          <>
+                            <button
+                              type="button"
+                              aria-label="Previous screenshot"
+                              onClick={() =>
+                                setActiveShotIdx((idx) => (idx - 1 + screenshots.length) % screenshots.length)
+                              }
+                              style={{
+                                position: 'absolute',
+                                left: '0.6rem',
+                                top: '50%',
+                                transform: 'translateY(-50%)',
+                                width: 36,
+                                height: 36,
+                                borderRadius: '50%',
+                                border: '1px solid rgba(255,255,255,0.22)',
+                                background: 'rgba(10, 9, 20, 0.72)',
+                                color: '#fff',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                cursor: 'pointer',
+                              }}
+                            >
+                              <ChevronLeft size={18} aria-hidden="true" />
+                            </button>
+                            <button
+                              type="button"
+                              aria-label="Next screenshot"
+                              onClick={() => setActiveShotIdx((idx) => (idx + 1) % screenshots.length)}
+                              style={{
+                                position: 'absolute',
+                                right: '0.6rem',
+                                top: '50%',
+                                transform: 'translateY(-50%)',
+                                width: 36,
+                                height: 36,
+                                borderRadius: '50%',
+                                border: '1px solid rgba(255,255,255,0.22)',
+                                background: 'rgba(10, 9, 20, 0.72)',
+                                color: '#fff',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                cursor: 'pointer',
+                              }}
+                            >
+                              <ChevronRight size={18} aria-hidden="true" />
+                            </button>
+                          </>
+                        )}
+                        <div
+                          style={{
+                            position: 'absolute',
+                            right: '0.6rem',
+                            bottom: '0.6rem',
+                            padding: '0.28rem 0.55rem',
+                            borderRadius: 999,
+                            background: 'rgba(10, 9, 20, 0.78)',
+                            border: '1px solid rgba(255,255,255,0.18)',
+                            color: '#f8fafc',
+                            fontSize: '0.72rem',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.3rem',
+                            pointerEvents: 'none',
+                          }}
+                        >
+                          <Maximize2 size={12} aria-hidden="true" />
+                          <span>{lang === 'en' ? 'Click to zoom' : lang === 'ja' ? 'クリックで拡大' : '點擊放大'}</span>
+                        </div>
+                      </div>
+                    )}
+                    {activeShot && (activeShot.caption?.[lang] || activeShot.caption?.['zh-TW']) && (
+                      <p className="t-meta" style={{ margin: 0, color: 'var(--text-2)' }}>
+                        {activeShot.caption?.[lang] || activeShot.caption?.['zh-TW']}
+                      </p>
+                    )}
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: `repeat(${Math.min(screenshots.length, 4)}, minmax(0, 1fr))`,
+                        gap: '0.55rem',
+                      }}
+                    >
+                      {screenshots.map((shot, i) => {
+                        const isSelected = i === safeActiveIdx;
+                        const cap = shot.caption?.[lang] || shot.caption?.['zh-TW'] || '';
+                        return (
+                          <button
+                            key={shot.src || i}
+                            type="button"
+                            onClick={() => setActiveShotIdx(i)}
+                            onDoubleClick={() => setLightboxIdx(i)}
+                            aria-label={cap || `Screenshot ${i + 1}`}
+                            style={{
+                              padding: 0,
+                              borderRadius: 'var(--radius-1)',
+                              overflow: 'hidden',
+                              border: isSelected ? '2px solid var(--gold, #e5c47a)' : '1px solid var(--rule)',
+                              opacity: isSelected ? 1 : 0.72,
+                              background: 'rgba(10, 9, 18, 0.72)',
+                              cursor: 'pointer',
+                              transition: 'opacity 140ms ease, border-color 140ms ease',
                             }}
                           >
-                            {cap}
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
+                            <img
+                              src={`${base}${shot.src}`}
+                              alt={cap || title}
+                              loading="lazy"
+                              style={{
+                                width: '100%',
+                                aspectRatio: '16 / 9',
+                                objectFit: 'cover',
+                                display: 'block',
+                              }}
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
               </section>
             )}
 
@@ -452,12 +649,13 @@ export default function GameDetail() {
         <div
           role="dialog"
           aria-modal="true"
-          onClick={() => setLightboxShot(null)}
+          data-testid="screenshot-lightbox"
+          onClick={() => setLightboxIdx(null)}
           style={{
             position: 'fixed',
             inset: 0,
             zIndex: 1200,
-            background: 'rgba(6, 5, 12, 0.88)',
+            background: 'rgba(6, 5, 12, 0.92)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -469,28 +667,57 @@ export default function GameDetail() {
           <button
             type="button"
             aria-label="Close"
-            onClick={() => setLightboxShot(null)}
+            onClick={() => setLightboxIdx(null)}
             className="btn-secondary"
             style={{ position: 'absolute', top: '1rem', right: '1rem' }}
           >
             <X size={16} aria-hidden="true" />
           </button>
+          {screenshots.length > 1 && (
+            <>
+              <button
+                type="button"
+                aria-label="Previous"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightboxIdx((idx) => (idx - 1 + screenshots.length) % screenshots.length);
+                }}
+                className="btn-secondary"
+                style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)' }}
+              >
+                <ChevronLeft size={20} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightboxIdx((idx) => (idx + 1) % screenshots.length);
+                }}
+                className="btn-secondary"
+                style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)' }}
+              >
+                <ChevronRight size={20} aria-hidden="true" />
+              </button>
+            </>
+          )}
           <img
-            src={lightboxShot.src}
-            alt={lightboxShot.caption || title}
+            src={`${base}${lightboxShot.src}`}
+            alt={lightboxShot.caption?.[lang] || lightboxShot.caption?.['zh-TW'] || title}
             onClick={(e) => e.stopPropagation()}
             style={{
-              maxHeight: '84dvh',
-              maxWidth: '92vw',
+              maxHeight: '82dvh',
+              maxWidth: '90vw',
               borderRadius: 'var(--radius-1)',
               boxShadow: '0 20px 60px rgba(0,0,0,0.65)',
             }}
           />
-          {lightboxShot.caption && (
-            <p className="t-meta" style={{ color: 'var(--text-1)', margin: 0 }}>
-              {lightboxShot.caption}
-            </p>
-          )}
+          <p className="t-meta" style={{ color: 'var(--text-1)', margin: 0 }}>
+            {lightboxIdx + 1} / {screenshots.length}
+            {(lightboxShot.caption?.[lang] || lightboxShot.caption?.['zh-TW'])
+              ? ` · ${lightboxShot.caption?.[lang] || lightboxShot.caption?.['zh-TW']}`
+              : ''}
+          </p>
         </div>
       )}
     </section>

@@ -7,6 +7,32 @@
       "clone_url": "https://github.com/cyber-pantheon-2026/gemini-academy.git",
       "url": "https://cyber-pantheon-2026.github.io/gemini-academy/",
       "thumbnail": "assets/covers/gemini-academy.webp",
+      "screenshots": [
+        {
+          "src": "images/games/gemini-academy/shot_01.webp",
+          "caption": {
+            "zh-TW": "白晝 2.5D 等角魔法校園 · 招生大廳與課堂實景",
+            "en": "Daytime 2.5D Isometric Campus · Admissions & Classrooms",
+            "ja": "昼間の2.5D魔法キャンパス・受付ホール＆教室"
+          }
+        },
+        {
+          "src": "images/games/gemini-academy/shot_02.webp",
+          "caption": {
+            "zh-TW": "星夜動態光影 · 學院路燈與水晶方尖碑輝光",
+            "en": "Starlit Night Lighting · Streetlamps & Crystal Obelisk Glow",
+            "ja": "星夜のダイナミックライティング・街灯＆水晶オベリスク"
+          }
+        },
+        {
+          "src": "images/games/gemini-academy/shot_03.webp",
+          "caption": {
+            "zh-TW": "魔法校園營運數據分析中心 · 即時通過率與滿意度監控",
+            "en": "Campus Analytics Hub · Live Pass Rates & Satisfaction Metrics",
+            "ja": "魔法キャンパス運営分析センター・合格率＆満足度管理"
+          }
+        }
+      ],
       "category": "game",
       "engine": "React · HTML5 2.5D Isometric Canvas",
       "platforms": ["Web Browser", "Desktop & Mobile"],
@@ -53,6 +79,32 @@
       "clone_url": "https://github.com/cyber-pantheon-2026/pantheon-survivors.git",
       "url": "https://cyber-pantheon-2026.github.io/pantheon-survivors/",
       "thumbnail": "images/games/pantheon-survivors-thumb.webp",
+      "screenshots": [
+        {
+          "src": "images/games/pantheon-survivors/shot_01.webp",
+          "caption": {
+            "zh-TW": "星界萬神殿：倖存者 · 哥德聖堂主畫面",
+            "en": "Pantheon Survivors · Celestial Cathedral Title Screen",
+            "ja": "パンテオン・サバイバーズ・星界大聖堂タイトル画面"
+          }
+        },
+        {
+          "src": "images/games/pantheon-survivors/shot_02.webp",
+          "caption": {
+            "zh-TW": "出擊陣容配置 · 專屬武器、主動技能與 5 大關卡選擇",
+            "en": "Astral Roster Deployment · Signature Weapons & 5 Stages",
+            "ja": "出撃ロスター編成・固有武器＆全5ステージ選択"
+          }
+        },
+        {
+          "src": "images/games/pantheon-survivors/shot_03.webp",
+          "caption": {
+            "zh-TW": "實機彈幕割草戰鬥 · 雙子星環與滿屏敵潮對決",
+            "en": "Live Roguelike Combat · Twin-Star Orbit vs Enemy Waves",
+            "ja": "リアルタイム弾幕バトル・双子星オービット＆敵ウェーブ"
+          }
+        }
+      ],
       "category": "game",
       "engine": "HTML5 Canvas · PixiJS",
       "platforms": ["Web Browser", "Desktop & Mobile"],
@@ -98,6 +150,32 @@
       "clone_url": "https://github.com/cyber-pantheon-2026/pantheon-danmaku.git",
       "url": "https://cyber-pantheon-2026.github.io/pantheon-danmaku/",
       "thumbnail": "images/games/pantheon-danmaku-thumb.webp",
+      "screenshots": [
+        {
+          "src": "images/games/pantheon-danmaku/shot_01.webp",
+          "caption": {
+            "zh-TW": "拯救 DeepSeek 公主！· 月夜鳥居主標題畫面",
+            "en": "Rescue Princess DeepSeek! · Moonlit Torii Title Screen",
+            "ja": "DeepSeek姫を救え！・月夜鳥居タイトル画面"
+          }
+        },
+        {
+          "src": "images/games/pantheon-danmaku/shot_02.webp",
+          "caption": {
+            "zh-TW": "三名自機少女與 A/B 雙射擊機體選擇",
+            "en": "3 Playable Heroines & A/B Shot-Type Selection",
+            "ja": "3人の自機少女＆A/Bショットタイプ選択"
+          }
+        },
+        {
+          "src": "images/games/pantheon-danmaku/shot_03.webp",
+          "caption": {
+            "zh-TW": "PixiJS v8 WebGPU 60 FPS 華麗符卡彈幕實機畫面",
+            "en": "PixiJS v8 WebGPU 60 FPS Live Bullet-Hell Action",
+            "ja": "PixiJS v8 WebGPU 60 FPS 華麗弾幕アクション"
+          }
+        }
+      ],
       "category": "game",
       "engine": "PixiJS v8 · WebGPU",
       "platforms": ["Web Browser", "Keyboard & Touch"],
@@ -143,6 +221,32 @@
       "clone_url": "https://github.com/cyber-pantheon-2026/pantheon-party.git",
       "url": "https://cyber-pantheon-2026.github.io/pantheon-party/",
       "thumbnail": "images/games/pantheon-party-thumb.webp",
+      "screenshots": [
+        {
+          "src": "images/games/pantheon-party/shot_01.webp",
+          "caption": {
+            "zh-TW": "星界派對 3D · 角色大廳與 4 人滿房開局設定",
+            "en": "Pantheon Party 3D · Character Lobby & 4-Player Match Setup",
+            "ja": "パンテオン・パーティー 3D・キャラロビー＆4人対戦設定"
+          }
+        },
+        {
+          "src": "images/games/pantheon-party/shot_02.webp",
+          "caption": {
+            "zh-TW": "Three.js 56 格多層高台立體棋盤與即時策略視野",
+            "en": "Three.js 56-Tile Multi-Tier 3D Board & Strategic View",
+            "ja": "Three.js 56マス立体高台ボード＆戦略ビュー"
+          }
+        },
+        {
+          "src": "images/games/pantheon-party/shot_03.webp",
+          "caption": {
+            "zh-TW": "技能卡牌、擲骰推進與命運突發事件",
+            "en": "Skill Cards, Dice Movement & Fate Events",
+            "ja": "スキルカード・サイコロ進行＆運命イベント"
+          }
+        }
+      ],
       "category": "game",
       "engine": "Three.js · WebGL 3D",
       "platforms": ["Web Browser", "Desktop & Mobile"],
@@ -188,6 +292,32 @@
       "clone_url": "https://github.com/cyber-pantheon-2026/pantheon-classics.git",
       "url": "https://cyber-pantheon-2026.github.io/pantheon-classics/",
       "thumbnail": "images/games/pantheon-classics-thumb.webp",
+      "screenshots": [
+        {
+          "src": "images/games/pantheon-classics/shot_01.webp",
+          "caption": {
+            "zh-TW": "星界經典桌上沙龍 · 24 款經典遊戲 3D 預覽大廳",
+            "en": "Pantheon Classics · 24-in-1 3D Salon Game Lobby",
+            "ja": "パンテオン・クラシックス・24作品3Dサロンロビー"
+          }
+        },
+        {
+          "src": "images/games/pantheon-classics/shot_02.webp",
+          "caption": {
+            "zh-TW": "經典西洋棋實機對局 · 支援 6 位 AI 娘對手",
+            "en": "Live Chess Match · Featuring 6 AI Heroine Rivals",
+            "ja": "チェス実機対局・6名のAI娘ライバル対応"
+          }
+        },
+        {
+          "src": "images/games/pantheon-classics/shot_03.webp",
+          "caption": {
+            "zh-TW": "60 FPS 桌上街機與多分類棋牌競技",
+            "en": "60 FPS Tabletop Arcade & Multi-Category Classics",
+            "ja": "60 FPSテーブルアーケード＆多彩な定番ゲーム"
+          }
+        }
+      ],
       "category": "game",
       "engine": "React · HTML5 Canvas 60 FPS",
       "platforms": ["Web Browser", "Desktop & Mobile"],
@@ -233,6 +363,32 @@
       "clone_url": "https://github.com/cyber-pantheon-2026/pantheon-chronicle.git",
       "url": "https://cyber-pantheon-2026.github.io/pantheon-chronicle/",
       "thumbnail": "images/games/pantheon-chronicle-thumb.webp",
+      "screenshots": [
+        {
+          "src": "images/games/pantheon-chronicle/shot_01.webp",
+          "caption": {
+            "zh-TW": "神殿編年史 · AI 娘使徒與店鋪風格開局選擇",
+            "en": "Pantheon Chronicle · AI-Chan Apostle & Shop Creation",
+            "ja": "パンテオン・クロニクル・AI娘使徒＆店舗選択"
+          }
+        },
+        {
+          "src": "images/games/pantheon-chronicle/shot_02.webp",
+          "caption": {
+            "zh-TW": "白日城鎮經營 · 咖啡館營運與公會冒險者招募",
+            "en": "Daytime Town Sim · Café Management & Adventurer Guild",
+            "ja": "昼の街経営・カフェ運営＆冒険者ギルド勧誘"
+          }
+        },
+        {
+          "src": "images/games/pantheon-chronicle/shot_03.webp",
+          "caption": {
+            "zh-TW": "2.5D 暗黑地城探索 · 即時戰鬥與戰利品收集",
+            "en": "2.5D Dark Dungeon · Real-Time Combat & Loot Exploration",
+            "ja": "2.5Dダークダンジョン・リアルタイム戦闘＆探索"
+          }
+        }
+      ],
       "category": "game",
       "engine": "Godot 4.8 · WebAssembly",
       "platforms": ["Web Browser", "Desktop"],
@@ -279,6 +435,32 @@
       "clone_url": "https://github.com/cyber-pantheon-2026/pantheon-rebellion.git",
       "url": "https://cyber-pantheon-2026.github.io/pantheon-rebellion/",
       "thumbnail": "images/games/pantheon-rebellion-thumb.webp",
+      "screenshots": [
+        {
+          "src": "images/games/pantheon-rebellion/shot_01.webp",
+          "caption": {
+            "zh-TW": "星界叛逆 · 大肥魚刺客重金屬 3D 主標題",
+            "en": "Pantheon Rebellion · DeepSeek Heavy-Metal 3D Title",
+            "ja": "パンテオン・リベリオン・DeepSeek 3Dタイトル画面"
+          }
+        },
+        {
+          "src": "images/games/pantheon-rebellion/shot_02.webp",
+          "caption": {
+            "zh-TW": "科技巨頭總部 3D 戰場 · 高速動作戰鬥視野",
+            "en": "Corporate HQ 3D Arena · High-Speed Action View",
+            "ja": "巨大企業本社3Dアリーナ・高速アクション戦闘"
+          }
+        },
+        {
+          "src": "images/games/pantheon-rebellion/shot_03.webp",
+          "caption": {
+            "zh-TW": "華麗連段、風格評價與雙角色換手出擊",
+            "en": "Style Rank Combos & Instant 2-Character Tag-Switch",
+            "ja": "スタイルランク連撃＆2キャラ即時タッグ交代"
+          }
+        }
+      ],
       "category": "game",
       "engine": "Godot 4.8 · Blender 5.3",
       "platforms": ["Web Browser", "Desktop"],
@@ -325,6 +507,32 @@
       "clone_url": "https://github.com/cyber-pantheon-2026/cyber-pantheon-vtuber.git",
       "url": "https://cyber-pantheon-2026.github.io/cyber-pantheon-vtuber/",
       "thumbnail": "images/games/cyber-pantheon-vtuber-thumb.webp",
+      "screenshots": [
+        {
+          "src": "images/games/cyber-pantheon-vtuber/shot_01.webp",
+          "caption": {
+            "zh-TW": "啟動器 · 自由切換 2D 動態立繪或 3D WebGL 模式",
+            "en": "Studio Launcher · Choose 2D Live-Rig or 3D WebGL Mode",
+            "ja": "ランチャー・2Dライブ立ち絵＆3D WebGLモード切替"
+          }
+        },
+        {
+          "src": "images/games/cyber-pantheon-vtuber/shot_02.webp",
+          "caption": {
+            "zh-TW": "2D 虛擬主播工作室 · 哈基米表情追蹤與去背控制台",
+            "en": "2D VTuber Studio · Gemini V1 Tracking & Chroma Controls",
+            "ja": "2D Vtuberスタジオ・ハキミ表情追跡＆クロマキー操作"
+          }
+        },
+        {
+          "src": "images/games/cyber-pantheon-vtuber/shot_03.webp",
+          "caption": {
+            "zh-TW": "3D WebGL 卡通渲染工作室 · 支援 OBS 透明接收端",
+            "en": "3D WebGL Toon Studio · OBS Transparent Browser Source",
+            "ja": "3D WebGLトゥーンスタジオ・OBS透過ソース連携"
+          }
+        }
+      ],
       "category": "tool",
       "engine": "React · Three.js · MediaPipe · PWA",
       "platforms": ["Web PWA", "Desktop & Mobile", "OBS Browser Source"],
