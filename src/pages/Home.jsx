@@ -8,12 +8,25 @@ import { CHARACTERS } from '../data/characters';
 import { PLUGINS } from '../data/plugins';
 
 const FEATURED_CAST_IDS = ['gemini', 'claude', 'chatgpt', 'deepseek'];
+const FEATURED_GAME_ID = 'pantheon-survivors';
+const FEATURED_GAME_ART = 'images/games/pantheon-survivors-keyart.webp';
+
+/** Per-heroine aura tint for the luxury waist-up cast cards */
+const CAST_AURA = {
+  gemini: '#a78bfa',
+  claude: '#ea580c',
+  chatgpt: '#e2e8f0',
+  deepseek: '#3b82f6',
+};
 
 export default function Home() {
   const { lang, t } = useLanguage();
   const base = import.meta.env.BASE_URL;
   const featuredCast = FEATURED_CAST_IDS.map((id) => CHARACTERS.find((c) => c.id === id)).filter(Boolean);
-  const featuredGame = (gamesManifest.games || []).find((g) => g.status === 'live') || gamesManifest.games?.[0];
+  // Homepage strictly excludes every BETA title (BETA games live only in /games)
+  const nonBetaLive = (gamesManifest.games || []).filter((g) => !g.beta && g.status === 'live');
+  const featuredGame = nonBetaLive.find((g) => g.id === FEATURED_GAME_ID) || nonBetaLive[0];
+  const isSurvivorsFeatured = featuredGame?.id === FEATURED_GAME_ID;
 
   const chapters = [
     {
@@ -94,21 +107,40 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Dramatis Personae Cast Strip */}
+          {/* Dramatis Personae — Luxury 4:5 Waist-Up Cast Cards */}
           <div className="dramatis-wrap">
             <p className="eyebrow">{t.hero.castTitle}</p>
-            <div className="dramatis-row">
-              {featuredCast.map((char) => (
-                <Link key={char.id} to={`/characters/${char.id}`} className="dramatis-item">
-                  <img
-                    src={`${base}${char.image}`}
-                    alt={char.name[lang] || char.name['zh-TW']}
-                    className="dramatis-portrait"
-                  />
-                  <span className="dramatis-name">{char.name[lang] || char.name['zh-TW']}</span>
-                  <span className="dramatis-role">{char.faction[lang] || char.faction['zh-TW']}</span>
-                </Link>
-              ))}
+            <div className="cast-card-grid" data-testid="home-cast-grid">
+              {featuredCast.map((char, idx) => {
+                const name = char.name[lang] || char.name['zh-TW'];
+                return (
+                  <Link
+                    key={char.id}
+                    to={`/characters/${char.id}`}
+                    className={`cast-card cast-card--${char.id}`}
+                    style={{ '--cast-aura': CAST_AURA[char.id] || '#dcbd7e' }}
+                    data-testid={`home-cast-${char.id}`}
+                  >
+                    <span className="cast-card-index" aria-hidden="true">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="cast-card-aura" aria-hidden="true" />
+                    <img
+                      src={`${base}images/cast_waistup_${char.id}.webp`}
+                      alt={name}
+                      className="cast-card-portrait"
+                      loading="lazy"
+                      width="1024"
+                      height="1280"
+                    />
+                    <span className="cast-card-footer">
+                      <span className="cast-card-name">{name}</span>
+                      <span className="cast-card-role">{char.faction[lang] || char.faction['zh-TW']}</span>
+                      <span className="cast-card-cta">{t.home.castCta} →</span>
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -126,8 +158,9 @@ export default function Home() {
             <div className="ve-card featured-game">
               <figure className="featured-game-art">
                 <img
-                  src={`${base}${featuredGame.thumbnail || featuredGame.thumb}`}
-                  alt=""
+                  src={`${base}${isSurvivorsFeatured ? FEATURED_GAME_ART : featuredGame.thumbnail || featuredGame.thumb}`}
+                  alt={isSurvivorsFeatured ? t.home.featuredGameTitle : ''}
+                  data-testid="home-featured-art"
                   loading="lazy"
                   width="1600"
                   height="900"
@@ -139,15 +172,21 @@ export default function Home() {
 
               <div>
                 <p className="t-meta" style={{ margin: '0 0 0.4rem' }}>
-                  {(featuredGame.tags || [])
-                    .map((tag) => t.games.genreNames?.[tag] || tag)
-                    .join(' · ')}
+                  {isSurvivorsFeatured
+                    ? t.home.featuredGameGenre
+                    : (featuredGame.tags || [])
+                        .map((tag) => t.games.genreNames?.[tag] || tag)
+                        .join(' · ')}
                 </p>
-                <h3 className="t-card-title" style={{ marginBottom: '0.75rem' }}>
-                  {featuredGame.title[lang] || featuredGame.title['zh-TW']}
+                <h3 className="t-card-title" style={{ marginBottom: '0.75rem' }} data-testid="home-featured-title">
+                  {isSurvivorsFeatured
+                    ? t.home.featuredGameTitle
+                    : featuredGame.title[lang] || featuredGame.title['zh-TW']}
                 </h3>
                 <p className="t-lead" style={{ fontSize: 'var(--fs-md)', marginBottom: '1.35rem' }}>
-                  {featuredGame.description[lang] || featuredGame.description['zh-TW']}
+                  {isSurvivorsFeatured
+                    ? t.home.featuredGameDesc
+                    : featuredGame.description[lang] || featuredGame.description['zh-TW']}
                 </p>
                 <div className="hero-cta-row">
                   <a

@@ -4496,3 +4496,210 @@ dialog.dossier-dialog::backdrop {
   flex: 1;
   line-height: 1.3;
 }
+
+/* ── Home: Luxury 4:5 Waist-Up Cast Cards (HSR / Genshin-style showcase) ── */
+.cast-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 26px);
+  padding-top: var(--sp-3);
+}
+
+.cast-card {
+  --cast-aura: var(--brass-300);
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 4px;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 80% at 50% 18%, color-mix(in srgb, var(--cast-aura) 30%, transparent) 0%, transparent 62%),
+    linear-gradient(180deg, #1b1424 0%, #120d18 55%, #0b0810 100%);
+  border: 1px solid color-mix(in srgb, var(--brass-300) 55%, transparent);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 6px rgba(11, 8, 16, 0.55),
+    inset 0 0 0 7px color-mix(in srgb, var(--brass-300) 22%, transparent),
+    0 18px 40px rgba(0, 0, 0, 0.45);
+  transition:
+    transform var(--dur-2, 0.35s) var(--ease-quill, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--dur-2, 0.35s) ease,
+    border-color var(--dur-2, 0.35s) ease;
+  text-decoration: none;
+}
+
+/* Velvet grain */
+.cast-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 5px);
+  pointer-events: none;
+}
+
+/* Champagne-gold corner filigree */
+.cast-card::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--brass-300), var(--brass-300)) top left / 22px 1px no-repeat,
+    linear-gradient(var(--brass-300), var(--brass-300)) top left / 1px 22px no-repeat,
+    linear-gradient(var(--brass-300), var(--brass-300)) top right / 22px 1px no-repeat,
+    linear-gradient(var(--brass-300), var(--brass-300)) top right / 1px 22px no-repeat,
+    linear-gradient(var(--brass-300), var(--brass-300)) bottom left / 22px 1px no-repeat,
+    linear-gradient(var(--brass-300), var(--brass-300)) bottom left / 1px 22px no-repeat,
+    linear-gradient(var(--brass-300), var(--brass-300)) bottom right / 22px 1px no-repeat,
+    linear-gradient(var(--brass-300), var(--brass-300)) bottom right / 1px 22px no-repeat;
+  opacity: 0.8;
+}
+
+.cast-card-aura {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  z-index: 1;
+  width: 86%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--cast-aura) 42%, transparent) 0%, transparent 68%);
+  filter: blur(12px);
+  opacity: 0.75;
+  transition: opacity var(--dur-2, 0.35s) ease, transform var(--dur-2, 0.35s) ease;
+  pointer-events: none;
+}
+
+.cast-card-portrait {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform-origin: 50% 80%;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
+  transition: transform 0.6s var(--ease-quill, cubic-bezier(0.22, 1, 0.36, 1)), filter 0.4s ease;
+}
+
+.cast-card-index {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  z-index: 5;
+  font: 500 0.78rem / 1 var(--font-caps);
+  letter-spacing: 0.22em;
+  color: color-mix(in srgb, var(--brass-200) 85%, transparent);
+}
+
+.cast-card-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 56px 22px 20px;
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 7, 14, 0.78) 42%, rgba(10, 7, 14, 0.96) 100%);
+}
+
+.cast-card-footer::before {
+  content: '';
+  width: 34px;
+  height: 1px;
+  margin-bottom: 8px;
+  background: linear-gradient(90deg, var(--brass-300), transparent);
+}
+
+.cast-card-name {
+  font: 600 clamp(1.15rem, 1.5vw, 1.45rem) / 1.15 var(--font-display);
+  letter-spacing: 0.06em;
+  color: var(--parchment-50);
+}
+
+.cast-card-role {
+  font: 400 var(--fs-xs, 0.78rem) / 1.35 var(--font-type, inherit);
+  color: var(--text-3, #a89f90);
+}
+
+.cast-card-cta {
+  margin-top: 6px;
+  font: 500 0.72rem / 1 var(--font-caps);
+  letter-spacing: 0.16em;
+  color: var(--brass-300);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.cast-card:hover,
+.cast-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: var(--brass-200);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 6px rgba(11, 8, 16, 0.55),
+    inset 0 0 0 7px color-mix(in srgb, var(--brass-300) 40%, transparent),
+    0 24px 48px rgba(0, 0, 0, 0.55),
+    0 0 34px color-mix(in srgb, var(--cast-aura) 38%, transparent);
+  outline: none;
+}
+
+.cast-card:hover .cast-card-portrait,
+.cast-card:focus-visible .cast-card-portrait {
+  transform: scale(1.045);
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.6)) saturate(1.08);
+}
+
+.cast-card:hover .cast-card-aura,
+.cast-card:focus-visible .cast-card-aura {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.cast-card:hover .cast-card-cta,
+.cast-card:focus-visible .cast-card-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .cast-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .cast-card-footer {
+    padding: 40px 14px 14px;
+  }
+
+  .cast-card-index {
+    top: 14px;
+    left: 16px;
+  }
+
+  .cast-card::after {
+    inset: 8px;
+  }
+
+  .cast-card-cta {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cast-card,
+  .cast-card-portrait,
+  .cast-card-aura,
+  .cast-card-cta {
+    transition: none;
+  }
+}

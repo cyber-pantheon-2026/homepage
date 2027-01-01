@@ -74,6 +74,11 @@ export const translations = {
     home: {
       featuredEyebrow: '現正開放遊玩 · 精選作品',
       featuredTitle: '立即於瀏覽器啟程',
+      featuredGameTitle: '星界生存者',
+      featuredGameGenre: '動作生存 · Roguelite',
+      featuredGameDesc:
+        '星界萬神殿旗艦作！操控 8 位 AI 少女迎戰 9 大動態 Boss 與無盡敵潮，武器三段進化、四池抽卡與 UR 造型、Flow Music 原創 BGM 與 VOICEVOX 全角色語音，並支援 Google Drive 雲端存檔——打開瀏覽器即可開戰。',
+      castCta: '查看角色檔案',
       pillarsEyebrow: '卷目導覽',
       pillarsTitle: '萬神殿三大創作支柱',
       pillarsDesc: '從影音動畫出發，逐步拓展至網頁互動遊戲與深度世界觀漫畫企劃。',
@@ -421,6 +426,11 @@ export const translations = {
     home: {
       featuredEyebrow: 'NOW PLAYABLE · FEATURED RELEASE',
       featuredTitle: 'Launch Directly in Your Browser',
+      featuredGameTitle: 'Pantheon Survivors',
+      featuredGameGenre: 'Action Survival · Roguelite',
+      featuredGameDesc:
+        'Our flagship release. Command 8 playable AI heroines against 9 animated bosses and endless swarms, with 3-stage weapon evolutions, a 4-banner Gacha with UR skins, original Flow Music BGM, full VOICEVOX voice lines, and Google Drive Cloud Save — right in your browser.',
+      castCta: 'View Profile',
       pillarsEyebrow: 'TABLE OF CONTENTS',
       pillarsTitle: 'Three Pillars of Cyber Pantheon',
       pillarsDesc: 'Expanding from anime music videos and comedy shorts into playable browser games and serialized manga.',
@@ -768,6 +778,11 @@ export const translations = {
     home: {
       featuredEyebrow: 'NOW PLAYABLE · 公開中タイトル',
       featuredTitle: 'ブラウザからすぐに出撃',
+      featuredGameTitle: 'パンテオン・サバイバーズ',
+      featuredGameGenre: 'アクションサバイバル · ローグライト',
+      featuredGameDesc:
+        '電脳万神殿のフラッグシップ作品。8人のAIヒロインを操り、9体のアニメーションボスと無限の敵群に挑もう。武器3段階進化、4種ガチャとURスキン、Flow Musicオリジナル BGM、VOICEVOX 全キャラボイス、Google Drive クラウドセーブに対応。',
+      castCta: 'プロフィールを見る',
       pillarsEyebrow: 'TABLE OF CONTENTS · 目次',
       pillarsTitle: '万神殿の三大クリエイティブ柱',
       pillarsDesc: 'アニメ映像からブラウザミニゲーム、そして重厚な世界観のオリジナル漫画へと拡張中。',
